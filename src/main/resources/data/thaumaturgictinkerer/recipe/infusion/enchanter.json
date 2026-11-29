@@ -1,0 +1,62 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:enchanting_table"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:obsidian_tile"
+    },
+    {
+      "item": "thaumaturge:obsidian_tile"
+    },
+    {
+      "item": "thaumaturge:obsidian_tile"
+    },
+    {
+      "item": "thaumaturge:obsidian_tile"
+    },
+    {
+      "item": "thaumaturge:obsidian_tile"
+    },
+    {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    {
+      "item": "thaumaturgictinkerer:spell_cloth"
+    }
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgictinkerer:enchanter"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:enchanter",
+    "count": 1
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.transvector_dislocator.title",
+  "column": -6,
+  "row": 1,
+  "icons": [
+    "thaumaturgictinkerer:transvector_dislocator"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.transvector_dislocator.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.transvector_dislocator.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/transvector_dislocator"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:transvector_interface"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

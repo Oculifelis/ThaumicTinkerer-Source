@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:tenebrae",
+  "behavior": {
+    "type": "thaumaturgictinkerer:shadowbeam",
+    "steps": 300, "step_length": 0.5, "max_bounces": 6, "damage_per_power": 8.0, "sound": "minecraft:entity.evoker.cast_spell"
+  },
+  "color": 7019613,
+  "complexity": 6,
+  "fx": "thaumaturge:flux",
+  "icon": "thaumaturgictinkerer:textures/foci/shadowbeam.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_shadowbeam"
+  },
+  "vis": 2.05,
+  "cooldown_multiplier": 0.67
+}

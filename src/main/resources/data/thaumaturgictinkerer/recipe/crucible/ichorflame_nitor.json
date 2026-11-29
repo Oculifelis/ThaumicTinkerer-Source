@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichor"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorflame"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorflame_nitor",
+    "count": 4
+  }
+}

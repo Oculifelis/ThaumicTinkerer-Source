@@ -1,0 +1,23 @@
+{
+  "parent": "thaumaturgictinkerer:item/awakened_ichorium_hoe_inactive",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:hoe_mode": 1
+      },
+      "model": "thaumaturgictinkerer:item/awakened_ichorium_hoe_red"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:hoe_mode": 2
+      },
+      "model": "thaumaturgictinkerer:item/awakened_ichorium_hoe_green"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:hoe_mode": 3
+      },
+      "model": "thaumaturgictinkerer:item/awakened_ichorium_hoe_blue"
+    }
+  ]
+}

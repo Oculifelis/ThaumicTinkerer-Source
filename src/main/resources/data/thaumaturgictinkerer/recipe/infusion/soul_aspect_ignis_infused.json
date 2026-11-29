@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_ignis_condensed"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_ignis_infused",
+    "count": 1
+  }
+}

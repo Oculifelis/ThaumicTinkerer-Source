@@ -1,0 +1,41 @@
+{
+  "parent": "thaumaturgictinkerer:item/infused_seeds_generic",
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 1
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_aer"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 2
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_ignis"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 3
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_aqua"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 4
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_terra"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 5
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_ordo"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:crop_aspect": 6
+      },
+      "model": "thaumaturgictinkerer:item/infused_seeds_perditio"
+    }
+  ]
+}

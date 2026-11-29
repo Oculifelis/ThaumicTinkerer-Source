@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumaturgictinkerer:item/block_talisman"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:active": 1
+      },
+      "model": "thaumaturgictinkerer:item/block_talisman_active"
+    }
+  ]
+}

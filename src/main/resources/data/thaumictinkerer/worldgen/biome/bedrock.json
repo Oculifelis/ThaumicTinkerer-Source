@@ -1,0 +1,48 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 1380376,
+    "sky_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "thaumictinkerer:bedrock_ore_coal",
+      "thaumictinkerer:bedrock_ore_iron",
+      "thaumictinkerer:bedrock_ore_copper",
+      "thaumictinkerer:bedrock_ore_redstone",
+      "thaumictinkerer:bedrock_ore_gold",
+      "thaumictinkerer:bedrock_ore_cinnabar",
+      "thaumictinkerer:bedrock_ore_amber",
+      "thaumictinkerer:bedrock_ore_quartz",
+      "thaumictinkerer:bedrock_ore_lapis",
+      "thaumictinkerer:bedrock_ore_diamond",
+      "thaumictinkerer:bedrock_ore_emerald"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "s": {
+      "item": "thaumaturge:stone_arcane"
+    },
+    "e": {
+      "item": "minecraft:ender_pearl"
+    },
+    "d": {
+      "item": "minecraft:dispenser"
+    }
+  },
+  "pattern": [
+    "ses",
+    "sds",
+    "sss"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:remote_placer"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:remote_placer"
+  },
+  "vis": 45
+}

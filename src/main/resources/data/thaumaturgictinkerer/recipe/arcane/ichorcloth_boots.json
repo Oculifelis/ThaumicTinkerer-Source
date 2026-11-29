@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra"
+    }
+  ],
+  "key": {
+    "C": {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  },
+  "pattern": [
+    "C C",
+    "C C"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_armor"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorcloth_boots"
+  },
+  "vis": 75
+}

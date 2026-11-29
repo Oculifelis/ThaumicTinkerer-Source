@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "top": "thaumaturgictinkerer:block/infused_farmland_top",
+    "dirt": "minecraft:block/dirt",
+    "particle": "minecraft:block/dirt"
+  }
+}

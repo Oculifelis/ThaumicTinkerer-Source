@@ -1,0 +1,15 @@
+{
+  "aspect": "thaumaturge:praemunio",
+  "behavior": {
+    "type": "thaumaturgictinkerer:deflect",
+    "radius": 4.0, "min_speed": 0.5
+  },
+  "color": 15132390,
+  "complexity": 3,
+  "fx": "thaumaturge:ward",
+  "icon": "thaumaturgictinkerer:textures/foci/deflect.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_deflect"
+  },
+  "vis": 1.8
+}

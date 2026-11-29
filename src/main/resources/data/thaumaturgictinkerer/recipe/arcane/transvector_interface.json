@@ -1,0 +1,37 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "B": {
+      "item": "thaumaturge:stone_arcane_brick"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "LEL",
+    "BRB"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:transvector_interface"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:transvector_interface"
+  },
+  "vis": 28
+}

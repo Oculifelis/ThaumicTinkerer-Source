@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumaturgictinkerer:item/placement_mirror"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:has_bound_block": 1
+      },
+      "model": "thaumaturgictinkerer:item/placement_mirror_bound"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.share_tome.title",
+  "column": 1,
+  "row": 1,
+  "icons": [
+    "thaumaturgictinkerer:share_tome"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.share_tome.stage_0",
+      "recipes": [
+        "thaumaturgictinkerer:share_tome"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:dark_quartz"
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_corpus_condensed"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_corpus_infused",
+    "count": 1
+  }
+}

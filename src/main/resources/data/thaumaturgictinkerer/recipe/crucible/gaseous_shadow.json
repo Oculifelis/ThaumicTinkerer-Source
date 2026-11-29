@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:phial"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:gaseous_shadow"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:gaseous_shadow"
+  }
+}

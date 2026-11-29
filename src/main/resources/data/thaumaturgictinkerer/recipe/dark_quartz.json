@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "C": {
+      "tag": "minecraft:coals"
+    }
+  },
+  "pattern": [
+    "Q Q",
+    " C ",
+    "Q Q"
+  ],
+  "result": {
+    "count": 4,
+    "id": "thaumaturgictinkerer:dark_quartz"
+  }
+}

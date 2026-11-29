@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "thaumaturgictinkerer:item/kamitesque/awakened_ichorium_hoe_green"
+  }
+}

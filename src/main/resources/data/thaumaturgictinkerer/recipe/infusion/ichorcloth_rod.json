@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 100
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:wand_rod_silverwood"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  ],
+  "instability": 9,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_rod"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorcloth_rod",
+    "count": 1
+  }
+}

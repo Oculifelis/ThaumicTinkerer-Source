@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorcloth_helm_awakened.title",
+  "column": 14,
+  "row": 6,
+  "icons": [
+    "thaumaturgictinkerer:awakened_ichorcloth_helm"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_helm_awakened.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_helm_awakened.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/awakened_ichorcloth_helm"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichorcloth_armor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,62 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 250
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichorium_hoe"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_hoe_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorium_hoe",
+    "count": 1
+  }
+}

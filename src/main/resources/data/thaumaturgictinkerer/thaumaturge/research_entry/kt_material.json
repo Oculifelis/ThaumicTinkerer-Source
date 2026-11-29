@@ -1,0 +1,22 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.kt_material.title",
+  "column": 12,
+  "row": 0,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_material.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.kt_material.stage_0",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_base"
+  ],
+  "meta": [
+    "round"
+  ],
+  "complexity": 1
+}

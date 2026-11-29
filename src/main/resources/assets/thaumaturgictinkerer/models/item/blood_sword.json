@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "thaumaturgictinkerer:item/blood_sword"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:active": 1
+      },
+      "model": "thaumaturgictinkerer:item/blood_sword_active"
+    }
+  ]
+}

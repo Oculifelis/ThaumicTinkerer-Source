@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.cat_amulet.title",
+  "column": 8,
+  "row": 10,
+  "icons": [
+    "thaumaturgictinkerer:cat_amulet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.cat_amulet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.cat_amulet.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/cat_amulet"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

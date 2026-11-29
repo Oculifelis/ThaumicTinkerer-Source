@@ -1,0 +1,58 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.kt_portalcutter.title",
+  "column": 16,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:dimensional_cutter"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.kt_portalcutter.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.kt_portalcutter.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/dimensional_cutter",
+        "thaumaturgictinkerer:arcane/reinforced_phial",
+        "thaumaturgictinkerer:crucible/unstable_phial_nether",
+        "thaumaturgictinkerer:crucible/unstable_phial_end"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_space"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

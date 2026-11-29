@@ -1,0 +1,108 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichor.title",
+  "column": 8,
+  "row": 0,
+  "icons": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ],
+      "required_research": [
+        "thaumaturgictinkerer:animation_tablet",
+        "thaumaturgictinkerer:aspect_analyzer",
+        "thaumaturgictinkerer:blood_sword",
+        "thaumaturgictinkerer:bright_nitor",
+        "thaumaturgictinkerer:cleansing_talisman",
+        "thaumaturgictinkerer:dark_quartz",
+        "thaumaturgictinkerer:enchanter",
+        "thaumaturgictinkerer:essentia_funnel",
+        "thaumaturgictinkerer:fire_aer",
+        "thaumaturgictinkerer:fire_aqua",
+        "thaumaturgictinkerer:fire_ignis",
+        "thaumaturgictinkerer:fire_ordo",
+        "thaumaturgictinkerer:fire_perditio",
+        "thaumaturgictinkerer:fire_terra",
+        "thaumaturgictinkerer:focus_deflect",
+        "thaumaturgictinkerer:focus_dislocation",
+        "thaumaturgictinkerer:focus_ender_chest",
+        "thaumaturgictinkerer:focus_flight",
+        "thaumaturgictinkerer:focus_heal",
+        "thaumaturgictinkerer:focus_smelt",
+        "thaumaturgictinkerer:focus_telekinesis",
+        "thaumaturgictinkerer:gas_remover",
+        "thaumaturgictinkerer:gaseous_light",
+        "thaumaturgictinkerer:gaseous_shadow",
+        "thaumaturgictinkerer:infused_crops",
+        "thaumaturgictinkerer:infused_inkwell",
+        "thaumaturgictinkerer:magnets",
+        "thaumaturgictinkerer:mobilizer",
+        "thaumaturgictinkerer:remote_placer",
+        "thaumaturgictinkerer:repairer",
+        "thaumaturgictinkerer:share_tome",
+        "thaumaturgictinkerer:spectral_platform",
+        "thaumaturgictinkerer:spell_cloth",
+        "thaumaturgictinkerer:summon",
+        "thaumaturgictinkerer:transvector_dislocator",
+        "thaumaturgictinkerer:transvector_interface",
+        "thaumaturgictinkerer:xp_talisman",
+        "thaumaturge:research_mastery",
+        "thaumaturge:staff_primal",
+        "thaumaturge:focus_primal",
+        "thaumaturge:golem_combat_adv",
+        "thaumaturge:thaumatorium",
+        "thaumaturge:infernal_furnace"
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichor.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/ichor",
+        "thaumaturgictinkerer:arcane/ichorium_ingot",
+        "thaumaturgictinkerer:ichorium_nugget",
+        "thaumaturgictinkerer:ichorium_ingot_from_nuggets"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturge:infusion",
+    "thaumaturge:base_eldritch",
+    "thaumaturgictinkerer:dimension_shards"
+  ],
+  "meta": [
+    "hex"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

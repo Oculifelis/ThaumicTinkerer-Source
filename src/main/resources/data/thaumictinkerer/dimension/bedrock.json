@@ -1,0 +1,18 @@
+{
+  "type": "thaumictinkerer:bedrock",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "thaumictinkerer:bedrock",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 256
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

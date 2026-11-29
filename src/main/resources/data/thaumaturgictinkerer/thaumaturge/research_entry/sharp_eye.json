@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.sharp_eye.title",
+  "column": 14,
+  "row": 4,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_sharpeye.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.sharp_eye.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.sharp_eye.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/sharp_eye"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_space"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,37 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "D": {
+      "item": "thaumaturgictinkerer:dark_quartz"
+    },
+    "T": {
+      "item": "thaumaturgictinkerer:gaseous_shadow"
+    },
+    "G": {
+      "item": "thaumaturgictinkerer:gaseous_light"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "DDD",
+    "T G",
+    "QQQ"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:gas_remover"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:gas_remover"
+  },
+  "vis": 20
+}

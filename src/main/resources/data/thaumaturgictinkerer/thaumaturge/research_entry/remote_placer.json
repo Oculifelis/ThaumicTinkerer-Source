@@ -1,0 +1,50 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.remote_placer.title",
+  "column": -9,
+  "row": 4,
+  "icons": [
+    "thaumaturgictinkerer:remote_placer"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.remote_placer.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.remote_placer.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/remote_placer"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:animation_tablet"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

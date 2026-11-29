@@ -1,0 +1,24 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.kt_base.title",
+  "column": 10,
+  "row": 0,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_base.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.kt_base.stage_0",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:kt_ancients"
+  ],
+  "meta": [
+    "round",
+    "spiky"
+  ],
+  "complexity": 1
+}

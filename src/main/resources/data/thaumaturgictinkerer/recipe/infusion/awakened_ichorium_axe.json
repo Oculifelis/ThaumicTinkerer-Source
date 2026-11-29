@@ -1,0 +1,64 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 96
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 80
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichorium_axe"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "thaumaturge:elemental_axe"
+    },
+    {
+      "item": "minecraft:shears"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:focus_3"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_axe_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorium_axe",
+    "count": 1
+  }
+}

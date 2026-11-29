@@ -1,0 +1,175 @@
+{
+  "values": {
+    "minecraft:grass_block": {
+      "ignis": "minecraft:netherrack",
+      "aer": "minecraft:sand"
+    },
+    "minecraft:dirt": {
+      "ignis": "minecraft:netherrack",
+      "aer": "minecraft:sand"
+    },
+    "minecraft:sand": {
+      "ignis": "minecraft:soul_sand",
+      "aqua": "minecraft:ice",
+      "terra": "minecraft:dirt"
+    },
+    "minecraft:gravel": {
+      "ignis": "minecraft:soul_sand",
+      "terra": "minecraft:clay",
+      "ordo": "minecraft:cobblestone"
+    },
+    "minecraft:clay": {
+      "ignis": "minecraft:glowstone"
+    },
+    "minecraft:water": {
+      "ignis": "minecraft:lava"
+    },
+    "minecraft:wheat": {
+      "ignis": "minecraft:nether_wart"
+    },
+    "minecraft:potatoes": {
+      "ignis": "minecraft:nether_wart"
+    },
+    "minecraft:carrots": {
+      "ignis": "minecraft:nether_wart"
+    },
+    "minecraft:poppy": {
+      "ignis": "minecraft:brown_mushroom"
+    },
+    "minecraft:coal_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_coal_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:iron_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_iron_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:copper_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_copper_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:gold_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_gold_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:diamond_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_diamond_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:emerald_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_emerald_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:lapis_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_lapis_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:redstone_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "minecraft:deepslate_redstone_ore": {
+      "ignis": "minecraft:nether_quartz_ore"
+    },
+    "#minecraft:logs": {
+      "aer": "minecraft:sand",
+      "terra": "minecraft:dirt"
+    },
+    "#minecraft:leaves": {
+      "aer": "minecraft:sandstone",
+      "terra": "minecraft:dirt"
+    },
+    "minecraft:ice": {
+      "aer": "minecraft:glass"
+    },
+    "minecraft:netherrack": {
+      "aqua": "minecraft:snow_block"
+    },
+    "minecraft:soul_sand": {
+      "aqua": "minecraft:ice"
+    },
+    "minecraft:glowstone": {
+      "aqua": "minecraft:ice"
+    },
+    "minecraft:lava": {
+      "aqua": "minecraft:obsidian"
+    },
+    "minecraft:nether_bricks": {
+      "terra": "minecraft:oak_planks"
+    },
+    "minecraft:nether_brick_fence": {
+      "terra": "minecraft:oak_fence"
+    },
+    "minecraft:nether_brick_stairs": {
+      "terra": "minecraft:oak_stairs"
+    },
+    "minecraft:cactus": {
+      "terra": "minecraft:oak_log"
+    },
+    "minecraft:snow": {
+      "terra": "minecraft:short_grass"
+    },
+    "minecraft:stone": {
+      "terra": "minecraft:dirt"
+    },
+    "minecraft:spawner": {
+      "terra": "minecraft:iron_block"
+    },
+    "minecraft:cobblestone": {
+      "terra": "minecraft:dirt",
+      "ordo": "minecraft:stone"
+    },
+    "#minecraft:planks": {
+      "terra": "minecraft:dirt"
+    },
+    "minecraft:glass": {
+      "terra": "minecraft:dirt"
+    },
+    "minecraft:mossy_cobblestone": {
+      "ordo": "minecraft:stone"
+    },
+    "minecraft:cracked_stone_bricks": {
+      "ordo": "minecraft:stone_bricks"
+    },
+    "minecraft:mossy_stone_bricks": {
+      "ordo": "minecraft:stone_bricks"
+    },
+    "minecraft:cobbled_deepslate": {
+      "ordo": "minecraft:deepslate"
+    },
+    "minecraft:red_sand": {
+      "ordo": "minecraft:red_sandstone"
+    },
+    "minecraft:coarse_dirt": {
+      "ordo": "minecraft:dirt"
+    },
+    "thaumaturgictinkerer:fire_ignis": {
+      "perditio": "minecraft:fire"
+    },
+    "thaumaturgictinkerer:fire_aer": {
+      "perditio": "minecraft:fire"
+    },
+    "thaumaturgictinkerer:fire_aqua": {
+      "perditio": "minecraft:fire"
+    },
+    "thaumaturgictinkerer:fire_terra": {
+      "perditio": "minecraft:fire"
+    },
+    "thaumaturgictinkerer:fire_ordo": {
+      "perditio": "minecraft:fire"
+    }
+  }
+}

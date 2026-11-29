@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorium_hoe_awakened.title",
+  "column": 8,
+  "row": -5,
+  "icons": [
+    "thaumaturgictinkerer:awakened_ichorium_hoe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_hoe_awakened.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_hoe_awakened.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/awakened_ichorium_hoe"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichorium_hoe",
+    "thaumaturge:elemental_tools"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

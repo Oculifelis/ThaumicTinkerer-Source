@@ -1,0 +1,46 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.fire_terra.title",
+  "column": 4,
+  "row": -6,
+  "icons": [
+    "thaumaturgictinkerer:fire_terra"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.fire_terra.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.fire_terra.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:crucible/fire_terra"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:bright_nitor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,28 @@
+{
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "thaumaturgictinkerer:vein",
+    "blocks": 6,
+    "blocks_per_power": 6.0,
+    "max_blocks": 64,
+    "mineable": "thaumaturgictinkerer:vein_mineable",
+    "sound": "minecraft:block.stone.break"
+  },
+  "color": 9075290,
+  "complexity": 4,
+  "fx": "thaumaturge:pebble",
+  "icon": "thaumaturgictinkerer:textures/foci/vein.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_vein"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ],
+  "vis": 2.5
+}

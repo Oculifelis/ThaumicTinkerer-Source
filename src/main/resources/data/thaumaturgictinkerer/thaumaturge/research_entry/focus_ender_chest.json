@@ -1,0 +1,50 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_ender_chest.title",
+  "column": 7,
+  "row": 6,
+  "icons": [
+    "focus:thaumictinkerer:ender_chest"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_ender_chest.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_ender_chest.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/focus_ender_chest"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_deflect"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

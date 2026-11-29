@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:aqua"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "C": {
+      "item": "thaumaturge:fabric"
+    },
+    "I": {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    "CCC",
+    "III",
+    "DDD"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor_cloth"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichor_cloth",
+    "count": 3
+  },
+  "vis": 150
+}

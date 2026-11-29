@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "thaumaturgictinkerer:item/awakened_ichorium_shovel"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "thaumaturgictinkerer:tool_mode": 1
+      },
+      "model": "thaumaturgictinkerer:item/awakened_ichorium_shovel_1"
+    },
+    {
+      "predicate": {
+        "thaumaturgictinkerer:tool_mode": 2
+      },
+      "model": "thaumaturgictinkerer:item/awakened_ichorium_shovel_2"
+    }
+  ]
+}

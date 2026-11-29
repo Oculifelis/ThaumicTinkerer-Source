@@ -1,0 +1,52 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:ender_chest"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "thaumaturge:taint_crust"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    }
+  ],
+  "instability": 9,
+  "research": {
+    "entry": "thaumaturgictinkerer:block_talisman"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:block_talisman",
+    "count": 1
+  }
+}

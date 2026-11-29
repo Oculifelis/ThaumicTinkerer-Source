@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 120
+    }
+  ],
+  "catalyst": {
+    "tag": "thaumaturgictinkerer:kami_enchantable"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye"
+    },
+    {
+      "item": "thaumaturge:goggles_revealing"
+    }
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:sharp_eye"
+  },
+  "catalyst_patch": {
+    "thaumaturgictinkerer:sharp_eye": {}
+  }
+}

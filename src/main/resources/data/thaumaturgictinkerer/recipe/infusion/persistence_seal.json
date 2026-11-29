@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:pech_wand"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "thaumaturge:mechanism_complex"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:shield"
+    },
+    {
+      "item": "thaumaturge:mechanism_complex"
+    }
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:persistence"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:persistence_seal",
+    "count": 1
+  }
+}

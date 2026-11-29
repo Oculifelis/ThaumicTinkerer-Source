@@ -1,0 +1,44 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.gas_remover.title",
+  "column": -2,
+  "row": -7,
+  "icons": [
+    "thaumaturgictinkerer:gas_remover"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.gas_remover.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.gas_remover.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/gas_remover"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:gaseous_shadow"
+  ],
+  "meta": [
+    "round"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

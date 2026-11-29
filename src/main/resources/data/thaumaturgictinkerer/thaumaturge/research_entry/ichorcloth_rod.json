@@ -1,0 +1,52 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorcloth_rod.title",
+  "column": 12,
+  "row": 6,
+  "icons": [
+    "thaumaturgictinkerer:ichorcloth_rod"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_rod.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_rod.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/ichorcloth_rod"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_cloth",
+    "thaumaturge:rod_silverwood"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

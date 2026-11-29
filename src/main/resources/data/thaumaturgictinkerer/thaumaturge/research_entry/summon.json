@@ -1,0 +1,94 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.summon.title",
+  "column": -5,
+  "row": 8,
+  "icons": [
+    "thaumaturgictinkerer:summon_tablet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.summon.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.summon.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/summon_tablet",
+        "thaumaturgictinkerer:soul_aspect_aqua_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_aqua_infused",
+        "thaumaturgictinkerer:soul_aspect_humanus_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_humanus_infused",
+        "thaumaturgictinkerer:soul_aspect_aer_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_aer_infused",
+        "thaumaturgictinkerer:soul_aspect_volatus_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_volatus_infused",
+        "thaumaturgictinkerer:soul_aspect_ignis_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_ignis_infused",
+        "thaumaturgictinkerer:soul_aspect_praecantatio_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_praecantatio_infused",
+        "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_exanimis_infused",
+        "thaumaturgictinkerer:soul_aspect_corpus_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_corpus_infused",
+        "thaumaturgictinkerer:soul_aspect_bestia_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_bestia_infused",
+        "thaumaturgictinkerer:soul_aspect_venenum_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_venenum_infused",
+        "thaumaturgictinkerer:soul_aspect_terra_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_terra_infused",
+        "thaumaturgictinkerer:soul_aspect_alienis_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_alienis_infused",
+        "thaumaturgictinkerer:soul_aspect_iter_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_iter_infused",
+        "thaumaturgictinkerer:soul_aspect_metallum_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_metallum_infused",
+        "thaumaturgictinkerer:soul_aspect_limus_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_limus_infused",
+        "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_pannus_infused",
+        "thaumaturgictinkerer:soul_aspect_messis_condensed",
+        "thaumaturgictinkerer:infusion/soul_aspect_messis_infused"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:blood_sword"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorium_shovel_awakened.title",
+  "column": 12,
+  "row": 13,
+  "icons": [
+    "thaumaturgictinkerer:awakened_ichorium_shovel"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_shovel_awakened.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_shovel_awakened.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/awakened_ichorium_shovel"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_tools"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

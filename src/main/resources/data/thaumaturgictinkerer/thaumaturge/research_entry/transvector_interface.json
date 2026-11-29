@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.transvector_interface.title",
+  "column": -4,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:transvector_interface"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.transvector_interface.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.transvector_interface.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/transvector_interface",
+        "thaumaturgictinkerer:arcane/connector"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:dark_quartz"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

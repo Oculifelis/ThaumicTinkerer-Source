@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 25
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 25
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "tag": "thaumaturge:nitors"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:bright_nitor"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:bright_nitor"
+  }
+}

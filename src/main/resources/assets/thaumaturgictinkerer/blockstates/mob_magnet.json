@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "push=false,young=false": {
+      "model": "thaumaturgictinkerer:block/mob_magnet_n"
+    },
+    "push=false,young=true": {
+      "model": "thaumaturgictinkerer:block/mob_magnet_n"
+    },
+    "push=true,young=false": {
+      "model": "thaumaturgictinkerer:block/mob_magnet_s"
+    },
+    "push=true,young=true": {
+      "model": "thaumaturgictinkerer:block/mob_magnet_s"
+    }
+  }
+}

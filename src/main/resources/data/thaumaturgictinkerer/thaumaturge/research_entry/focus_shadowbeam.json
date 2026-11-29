@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_shadowbeam.title",
+  "column": 18,
+  "row": 7,
+  "icons": [
+    "focus:thaumictinkerer:shadowbeam"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_shadowbeam.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_shadowbeam.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_shadowbeam"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichorcloth_rod",
+    "thaumaturgictinkerer:gaseous_shadow"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

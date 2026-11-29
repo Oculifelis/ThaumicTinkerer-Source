@@ -1,0 +1,65 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:focus_2"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "thaumaturgictinkerer:gaseous_shadow"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "thaumaturgictinkerer:gaseous_shadow"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_shadowbeam"
+  },
+  "result": {
+    "id": "thaumaturge:focus_2",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "instant",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumictinkerer:shadowbeam"
+            }
+          ]
+        }
+      },
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgictinkerer.focus_shadowbeam\"}"
+    }
+  }
+}

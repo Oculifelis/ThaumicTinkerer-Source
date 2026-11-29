@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:ender_pearl"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:warp_gate"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:sky_pearl",
+    "count": 2
+  }
+}

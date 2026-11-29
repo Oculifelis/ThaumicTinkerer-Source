@@ -1,0 +1,29 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.kt_portalrift.title",
+  "column": 18,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_portalrift.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.kt_portalrift.stage_0",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_portalcutter"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

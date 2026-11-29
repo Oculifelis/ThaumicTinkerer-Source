@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 5
+    }
+  ],
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:ignis"
+      }
+    }
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:fire_ignis"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:fire_ignis"
+  }
+}

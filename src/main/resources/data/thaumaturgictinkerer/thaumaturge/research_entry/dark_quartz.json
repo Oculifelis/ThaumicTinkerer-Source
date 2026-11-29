@@ -1,0 +1,26 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.dark_quartz.title",
+  "column": -2,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:dark_quartz"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.dark_quartz.stage_0",
+      "recipes": [
+        "thaumaturgictinkerer:dark_quartz",
+        "thaumaturgictinkerer:dark_quartz_block",
+        "thaumaturgictinkerer:dark_quartz_slab",
+        "thaumaturgictinkerer:dark_quartz_pillar",
+        "thaumaturgictinkerer:chiseled_dark_quartz_block",
+        "thaumaturgictinkerer:dark_quartz_stairs"
+      ]
+    }
+  ],
+  "meta": [
+    "round"
+  ],
+  "complexity": 1
+}

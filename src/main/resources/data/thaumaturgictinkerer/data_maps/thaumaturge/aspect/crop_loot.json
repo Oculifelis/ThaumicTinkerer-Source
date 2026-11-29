@@ -1,0 +1,790 @@
+{
+  "values": {
+    "thaumaturge:aer": [
+      {
+        "item": "thaumaturgictinkerer:infused_grain_aer",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:ignis": [
+      {
+        "item": "thaumaturgictinkerer:infused_grain_ignis",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:terra": [
+      {
+        "item": "thaumaturgictinkerer:infused_grain_terra",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:aqua": [
+      {
+        "item": "thaumaturgictinkerer:infused_grain_aqua",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:ordo": [
+      {
+        "item": "minecraft:glass",
+        "count": 16,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:perditio": [
+      {
+        "item": "minecraft:sand",
+        "count": 16,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:alienis": [
+      {
+        "item": "minecraft:ender_pearl",
+        "count": 4,
+        "weight": 10
+      },
+      {
+        "item": "minecraft:ender_eye",
+        "count": 4,
+        "weight": 5
+      }
+    ],
+    "thaumaturge:herba": [
+      {
+        "item": "minecraft:oak_log",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:short_grass",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:oak_sapling",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:wheat",
+        "count": 32,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:wheat_seeds",
+        "count": 16,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:auram": [
+      {
+        "item": "thaumaturge:salis_mundus",
+        "count": 2,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:cognitio": [
+      {
+        "item": "minecraft:paper",
+        "count": 64,
+        "weight": 15
+      },
+      {
+        "item": "minecraft:book",
+        "count": 32,
+        "weight": 10
+      },
+      {
+        "item": "minecraft:bookshelf",
+        "count": 16,
+        "weight": 5
+      },
+      {
+        "item": "thaumaturge:curio_knowledge",
+        "count": 1,
+        "weight": 5
+      }
+    ],
+    "thaumaturge:exanimis": [
+      {
+        "item": "minecraft:rotten_flesh",
+        "count": 32,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:bone",
+        "count": 24,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:mortuus": [
+      {
+        "item": "minecraft:bone",
+        "count": 32,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:fabrico": [
+      {
+        "item": "thaumaturgictinkerer:dark_quartz_block",
+        "count": 32,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:crafting_table",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:white_wool",
+        "count": 16,
+        "weight": 30
+      },
+      {
+        "item": "minecraft:string",
+        "count": 15,
+        "weight": 10
+      },
+      {
+        "item": "minecraft:white_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:orange_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:magenta_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_blue_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:yellow_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:lime_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:pink_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:gray_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_gray_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:cyan_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:purple_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blue_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:brown_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:green_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:red_wool",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:black_wool",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:desiderium": [
+      {
+        "item": "minecraft:nether_wart",
+        "count": 16,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:gold_ingot",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:emerald",
+        "count": 2,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:gelum": [
+      {
+        "item": "minecraft:ice",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:snowball",
+        "count": 16,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:snow_block",
+        "count": 32,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:snow",
+        "count": 8,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:humanus": [
+      {
+        "item": "thaumaturge:golem_bell",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:praemunio": [
+      {
+        "item": "minecraft:diamond_boots",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:diamond_leggings",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:diamond_chestplate",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:diamond_helmet",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:instrumentum": [
+      {
+        "item": "minecraft:iron_pickaxe",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:iron_shovel",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:iron_axe",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:iron_hoe",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:aversio": [
+      {
+        "item": "minecraft:iron_sword",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:victus": [
+      {
+        "item": "minecraft:slime_ball",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:egg",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:golden_apple",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:cake",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:lux": [
+      {
+        "item": "minecraft:glowstone_dust",
+        "count": 16,
+        "weight": 5
+      },
+      {
+        "item": "thaumaturge:nitor_yellow",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "thaumaturgictinkerer:bright_nitor",
+        "count": 1,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:machina": [
+      {
+        "item": "minecraft:piston",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:hopper",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:dropper",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:dispenser",
+        "count": 8,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:metallum": [
+      {
+        "item": "minecraft:iron_ingot",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:motus": [
+      {
+        "item": "minecraft:rail",
+        "count": 1,
+        "weight": 10
+      },
+      {
+        "item": "minecraft:activator_rail",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "thaumaturge:paving_stone_travel",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:permutatio": [
+      {
+        "item": "minecraft:copper_ingot",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:potentia": [
+      {
+        "item": "thaumaturge:alumentum",
+        "count": 12,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:praecantatio": [
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:aer"
+      },
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:ignis"
+      },
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:aqua"
+      },
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:terra"
+      },
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:ordo"
+      },
+      {
+        "item": "thaumaturge:essentia_crystal",
+        "count": 1,
+        "weight": 1,
+        "crystal_aspect": "thaumaturge:perditio"
+      }
+    ],
+    "thaumaturge:sensus": [
+      {
+        "item": "minecraft:white_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:orange_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:magenta_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_blue_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:yellow_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:lime_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:pink_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:gray_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_gray_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:cyan_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:purple_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blue_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:brown_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:green_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:red_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:black_dye",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:white_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:orange_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:magenta_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_blue_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:yellow_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:lime_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:pink_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:gray_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_gray_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:cyan_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:purple_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blue_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:brown_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:green_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:red_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:black_stained_glass",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:white_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:orange_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:magenta_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_blue_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:yellow_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:lime_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:pink_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:gray_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:light_gray_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:cyan_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:purple_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blue_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:brown_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:green_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:red_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:black_stained_glass_pane",
+        "count": 2,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:spiritus": [
+      {
+        "item": "minecraft:soul_sand",
+        "count": 16,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:tenebrae": [
+      {
+        "item": "minecraft:obsidian",
+        "count": 10,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:vacuos": [
+      {
+        "item": "minecraft:bucket",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:bowl",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:alkimia": [
+      {
+        "item": "thaumaturge:quicksilver",
+        "count": 16,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:spider_eye",
+        "count": 8,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:vinculum": [
+      {
+        "item": "minecraft:cobweb",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:oak_trapdoor",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "thaumaturge:amber",
+        "count": 16,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:vitium": [
+      {
+        "item": "thaumaturge:taint_crust",
+        "count": 4,
+        "weight": 1
+      }
+    ],
+    "thaumaturge:vitreus": [
+      {
+        "item": "minecraft:diamond",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:quartz",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:glass",
+        "count": 32,
+        "weight": 4
+      }
+    ]
+  }
+}

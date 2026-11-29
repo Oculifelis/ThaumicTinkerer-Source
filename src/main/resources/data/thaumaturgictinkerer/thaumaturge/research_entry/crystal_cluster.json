@@ -1,0 +1,48 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.crystal_cluster.title",
+  "column": 12,
+  "row": 4,
+  "icons": [
+    "thaumaturgictinkerer:crystal_cluster"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.crystal_cluster.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.crystal_cluster.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:crucible/crystal_cluster",
+        "thaumaturgictinkerer:crystal_cluster_smelting",
+        "thaumaturgictinkerer:crucible/pure_shard"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_material"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

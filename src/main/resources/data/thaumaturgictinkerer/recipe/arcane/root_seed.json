@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:void_seed"
+    },
+    "A": {
+      "tag": "c:gems/amber"
+    },
+    "I": {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "thaumaturgictinkerer:pure_shard"
+    }
+  },
+  "pattern": [
+    " S ",
+    "AID",
+    " C "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:root_crystal"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:root_seed",
+    "count": 4
+  },
+  "vis": 50
+}

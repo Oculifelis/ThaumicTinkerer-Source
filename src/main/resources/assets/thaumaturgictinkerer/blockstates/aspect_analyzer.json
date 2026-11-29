@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    },
+    "facing=east": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    },
+    "facing=south": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    },
+    "facing=west": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    },
+    "facing=up": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    },
+    "facing=down": {
+      "model": "thaumaturgictinkerer:block/aspect_analyzer"
+    }
+  }
+}

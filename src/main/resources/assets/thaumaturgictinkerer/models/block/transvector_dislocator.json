@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "thaumaturgictinkerer:block/transvector_dislocator",
+    "up": "thaumaturgictinkerer:block/transvector_dislocator",
+    "north": "thaumaturgictinkerer:block/transvector_dislocator_front",
+    "south": "thaumaturgictinkerer:block/transvector_dislocator",
+    "east": "thaumaturgictinkerer:block/transvector_dislocator",
+    "west": "thaumaturgictinkerer:block/transvector_dislocator",
+    "particle": "thaumaturgictinkerer:block/transvector_dislocator"
+  }
+}

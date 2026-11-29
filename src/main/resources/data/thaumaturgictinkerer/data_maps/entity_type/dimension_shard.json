@@ -1,0 +1,14 @@
+{
+  "values": {
+    "minecraft:zombified_piglin": {
+      "item": "thaumaturgictinkerer:shard_nether",
+      "dimension": "minecraft:the_nether",
+      "chance": 16
+    },
+    "minecraft:enderman": {
+      "item": "thaumaturgictinkerer:shard_end",
+      "dimension": "minecraft:the_end",
+      "chance": 32
+    }
+  }
+}

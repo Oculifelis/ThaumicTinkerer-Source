@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua"
+    }
+  ],
+  "key": {
+    "I": {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    "R": {
+      "item": "thaumaturge:wand_rod_silverwood"
+    }
+  },
+  "pattern": [
+    "II ",
+    "IR ",
+    " R "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor_tools"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_axe"
+  },
+  "vis": 75
+}

@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:vacuos",
+  "behavior": {
+    "type": "thaumaturgictinkerer:ender_chest",
+    "sound": "minecraft:block.ender_chest.open"
+  },
+  "color": 2448972,
+  "complexity": 2,
+  "fx": "thaumaturge:rift",
+  "icon": "thaumaturgictinkerer:textures/foci/ender_chest.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_ender_chest"
+  },
+  "vis": 1.6,
+  "max_per_spell": 1
+}

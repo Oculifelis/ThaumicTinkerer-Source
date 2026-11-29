@@ -1,0 +1,61 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aer"
+        }
+      }
+    },
+    "s": {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      }
+    },
+    "W": {
+      "item": "thaumaturge:log_greatwood"
+    },
+    "F": {
+      "type": "thaumaturge:focus_element",
+      "parts": [
+        "thaumictinkerer:telekinesis"
+      ]
+    }
+  },
+  "pattern": [
+    " I ",
+    "SIs",
+    "WFW"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:magnets"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:kinetic_magnet"
+  },
+  "vis": 45
+}

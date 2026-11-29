@@ -1,0 +1,18 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 15
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:eldritch_stone_crystal"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:crystal_cluster"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:pure_shard"
+  }
+}

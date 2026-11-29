@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 5
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:infused_grain_aqua"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:infused_crops"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:infused_potion_aqua"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "background": "thaumaturgictinkerer:textures/gui/research_back.png",
+  "formula": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 5
+    }
+  ],
+  "icon": "thaumaturgictinkerer:textures/misc/category_icon.png",
+  "index": 10,
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "required_research": "thaumaturge:unlock_alchemy"
+}

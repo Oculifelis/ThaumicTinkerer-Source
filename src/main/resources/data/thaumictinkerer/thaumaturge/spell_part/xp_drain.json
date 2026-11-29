@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:cognitio",
+  "behavior": {
+    "type": "thaumaturgictinkerer:xp_drain",
+    "xp": 15, "centivis": 500
+  },
+  "color": 8508478,
+  "complexity": 2,
+  "fx": "thaumaturge:primal",
+  "icon": "thaumaturgictinkerer:textures/foci/xp_drain.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_xp_drain"
+  },
+  "vis": 0.0,
+  "max_per_spell": 1
+}

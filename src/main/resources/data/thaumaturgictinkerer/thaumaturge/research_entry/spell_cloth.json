@@ -1,0 +1,41 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.spell_cloth.title",
+  "column": 3,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:spell_cloth"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.spell_cloth.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.spell_cloth.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:crucible/spell_cloth"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:dark_quartz"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

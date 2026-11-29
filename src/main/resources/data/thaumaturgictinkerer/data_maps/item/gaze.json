@@ -1,0 +1,10 @@
+{
+  "values": {
+    "thaumaturgictinkerer:augment_eye": {
+      "cost": { "thaumaturge:perditio": 2000 },
+      "range": 15,
+      "ticks": 200,
+      "amplifier": 1
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.root_crystal.title",
+  "column": 14,
+  "row": 0,
+  "icons": [
+    "thaumaturgictinkerer:root_crystal"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.root_crystal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.root_crystal.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/root_seed",
+        "thaumaturgictinkerer:crucible/root_crystal"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_material",
+    "thaumaturgictinkerer:crystal_cluster"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,68 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 82
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 96
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichorium_shovel"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "thaumaturge:elemental_shovel"
+    },
+    {
+      "item": "minecraft:tnt"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_nugget"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:focus_3"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_shovel_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorium_shovel",
+    "count": 1
+  }
+}

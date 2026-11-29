@@ -1,0 +1,26 @@
+{
+  "aspect": "thaumaturge:ordo",
+  "behavior": {
+    "type": "thaumaturgictinkerer:dispel",
+    "count": 1,
+    "count_per_power": 1.0,
+    "sound": "minecraft:block.beacon.deactivate"
+  },
+  "color": 15790288,
+  "complexity": 3,
+  "fx": "thaumaturge:ward",
+  "icon": "thaumaturgictinkerer:textures/foci/dispel.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_dispel"
+  },
+  "settings": [
+    {
+      "key": "power",
+      "min": 1,
+      "max": 5,
+      "default": 1,
+      "complexity": 1.5
+    }
+  ],
+  "vis": 1.5
+}

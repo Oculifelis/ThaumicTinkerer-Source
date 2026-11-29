@@ -1,0 +1,301 @@
+{
+  "replace": false,
+  "values": {
+    "thaumaturgictinkerer:bedrock_raw": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:shard_nether": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:shard_end": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:reinforced_phial_nether": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:reinforced_phial_end": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:portal_nether_cut": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:portal_end_cut": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 4
+      }
+    ],
+    "thaumaturgictinkerer:infused_grain_aer": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:infused_grain_aqua": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:infused_grain_ignis": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:infused_grain_terra": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_aqua": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_humanus": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_aer": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_volatus": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_ignis": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_praecantatio": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_exanimis": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:exanimis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_corpus": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_bestia": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_venenum": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:alkimia",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_terra": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_alienis": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_iter": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_metallum": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_limus": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_pannus": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 2
+      }
+    ],
+    "thaumaturgictinkerer:soul_aspect_messis": [
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 2
+      }
+    ]
+  }
+}

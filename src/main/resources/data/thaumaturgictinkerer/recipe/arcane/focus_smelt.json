@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:fire_charge"
+    },
+    "N": {
+      "tag": "thaumaturge:nitors"
+    },
+    "E": {
+      "item": "minecraft:iron_pickaxe"
+    }
+  },
+  "pattern": [
+    "FNE"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_smelt"
+  },
+  "result": {
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "instant",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumictinkerer:smelt"
+            }
+          ]
+        }
+      },
+      "minecraft:item_name": "{\"translate\":\"item.thaumaturgictinkerer.focus_smelt\"}"
+    }
+  },
+  "vis": 21
+}

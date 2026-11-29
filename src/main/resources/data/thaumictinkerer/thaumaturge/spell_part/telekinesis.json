@@ -1,0 +1,15 @@
+{
+  "aspect": "thaumaturge:motus",
+  "behavior": {
+    "type": "thaumaturgictinkerer:telekinesis",
+    "reach": 6.0, "radius": 4.0, "pull_speed": 0.35
+  },
+  "color": 11393254,
+  "complexity": 3,
+  "fx": "thaumaturge:gust",
+  "icon": "thaumaturgictinkerer:textures/foci/telekinesis.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_telekinesis"
+  },
+  "vis": 1.4
+}

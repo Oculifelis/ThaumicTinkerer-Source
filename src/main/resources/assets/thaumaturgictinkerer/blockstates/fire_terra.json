@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thaumaturgictinkerer:block/fire_terra_floor0"
+      },
+      {
+        "model": "thaumaturgictinkerer:block/fire_terra_floor1"
+      }
+    ]
+  }
+}

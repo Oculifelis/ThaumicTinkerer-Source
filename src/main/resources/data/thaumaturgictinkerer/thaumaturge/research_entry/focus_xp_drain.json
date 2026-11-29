@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_xp_drain.title",
+  "column": 17,
+  "row": 9,
+  "icons": [
+    "focus:thaumictinkerer:xp_drain"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_xp_drain.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_xp_drain.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_xp_drain"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:xp_talisman"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    },
+    {
+      "item": "thaumaturgictinkerer:soul_aspect_praecantatio_condensed"
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_praecantatio_infused",
+    "count": 1
+  }
+}

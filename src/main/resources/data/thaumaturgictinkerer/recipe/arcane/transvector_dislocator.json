@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "M": {
+      "item": "thaumaturge:mirrored_glass"
+    },
+    "I": {
+      "item": "thaumaturgictinkerer:transvector_interface"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "pattern": [
+    " M ",
+    " I ",
+    " C "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:transvector_dislocator"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:transvector_dislocator"
+  },
+  "vis": 10
+}

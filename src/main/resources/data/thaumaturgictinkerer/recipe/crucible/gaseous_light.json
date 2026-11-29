@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:phial"
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:gaseous_light"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:gaseous_light"
+  }
+}

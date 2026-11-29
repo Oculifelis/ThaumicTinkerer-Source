@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 5
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:gold_ingot"
+  },
+  "components": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:xp_talisman"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:xp_talisman",
+    "count": 1
+  }
+}

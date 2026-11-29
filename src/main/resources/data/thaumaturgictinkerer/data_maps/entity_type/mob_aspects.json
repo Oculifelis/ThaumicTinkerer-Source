@@ -1,0 +1,163 @@
+{
+  "values": {
+    "minecraft:chicken": [
+      "messis",
+      "volatus",
+      "bestia"
+    ],
+    "minecraft:pig": [
+      "bestia",
+      "terra",
+      "iter"
+    ],
+    "minecraft:mooshroom": [
+      "bestia",
+      "terra",
+      "messis"
+    ],
+    "minecraft:cow": [
+      "bestia",
+      "terra",
+      "bestia"
+    ],
+    "minecraft:sheep": [
+      "terra",
+      "pannus",
+      "bestia"
+    ],
+    "minecraft:ocelot": [
+      "bestia",
+      "terra",
+      "alienis"
+    ],
+    "minecraft:wolf": [
+      "bestia",
+      "bestia",
+      "bestia"
+    ],
+    "minecraft:horse": [
+      "bestia",
+      "bestia",
+      "iter"
+    ],
+    "minecraft:snow_golem": [
+      "aqua",
+      "aqua",
+      "humanus"
+    ],
+    "minecraft:iron_golem": [
+      "metallum",
+      "metallum",
+      "humanus"
+    ],
+    "minecraft:villager": [
+      "humanus",
+      "humanus",
+      "humanus"
+    ],
+    "minecraft:squid": [
+      "aqua",
+      "aqua",
+      "aqua"
+    ],
+    "minecraft:bat": [
+      "aer",
+      "aer",
+      "volatus"
+    ],
+    "minecraft:blaze": [
+      "ignis",
+      "ignis",
+      "ignis"
+    ],
+    "minecraft:zombified_piglin": [
+      "exanimis",
+      "corpus",
+      "ignis"
+    ],
+    "minecraft:magma_cube": [
+      "ignis",
+      "limus",
+      "limus"
+    ],
+    "minecraft:ghast": [
+      "ignis",
+      "volatus",
+      "volatus"
+    ],
+    "thaumaturge:firebat": {
+      "value": [
+        "volatus",
+        "ignis",
+        "praecantatio"
+      ],
+      "required": false
+    },
+    "thaumaturge:brainy_zombie": {
+      "value": [
+        "praecantatio",
+        "exanimis",
+        "corpus"
+      ],
+      "required": false
+    },
+    "minecraft:zombie": [
+      "corpus",
+      "corpus",
+      "exanimis"
+    ],
+    "minecraft:skeleton": [
+      "exanimis",
+      "humanus",
+      "exanimis"
+    ],
+    "minecraft:wither_skeleton": [
+      "exanimis",
+      "venenum",
+      "ignis"
+    ],
+    "minecraft:creeper": [
+      "praecantatio",
+      "bestia",
+      "alienis"
+    ],
+    "minecraft:witch": [
+      "praecantatio",
+      "exanimis",
+      "alienis"
+    ],
+    "minecraft:cave_spider": [
+      "bestia",
+      "venenum",
+      "venenum"
+    ],
+    "minecraft:spider": [
+      "bestia",
+      "exanimis",
+      "exanimis"
+    ],
+    "minecraft:slime": [
+      "limus",
+      "limus",
+      "bestia"
+    ],
+    "minecraft:silverfish": [
+      "metallum",
+      "metallum",
+      "terra"
+    ],
+    "minecraft:enderman": [
+      "alienis",
+      "alienis",
+      "humanus"
+    ],
+    "thaumaturge:wisp": {
+      "value": [
+        "aer",
+        "praecantatio",
+        "praecantatio"
+      ],
+      "required": false
+    }
+  }
+}

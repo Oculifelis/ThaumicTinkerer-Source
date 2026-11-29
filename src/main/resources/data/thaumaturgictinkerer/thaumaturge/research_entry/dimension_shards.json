@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.dimension_shards.title",
+  "column": 6,
+  "row": 0,
+  "icons": [
+    "thaumaturgictinkerer:shard_nether"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.dimension_shards.stage_0",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturge:base_eldritch"
+  ],
+  "complexity": 1
+}

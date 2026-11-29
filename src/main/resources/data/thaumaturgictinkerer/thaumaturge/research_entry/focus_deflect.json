@@ -1,0 +1,54 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_deflect.title",
+  "column": 6,
+  "row": 5,
+  "icons": [
+    "focus:thaumictinkerer:deflect"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_deflect.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_deflect.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_deflect"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_smelt"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}
