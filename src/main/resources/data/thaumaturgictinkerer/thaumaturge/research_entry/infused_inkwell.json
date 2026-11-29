@@ -1,0 +1,43 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.infused_inkwell.title",
+  "column": 1,
+  "row": 3,
+  "icons": [
+    "thaumaturgictinkerer:infused_inkwell"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.infused_inkwell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.infused_inkwell.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/infused_inkwell",
+        "thaumaturgictinkerer:infused_inkwell_refill"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:share_tome",
+    "thaumaturge:infusion"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

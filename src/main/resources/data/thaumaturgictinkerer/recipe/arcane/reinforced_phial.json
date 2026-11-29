@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [],
+  "ingredients": [
+    "thaumaturge:phial",
+    "thaumaturge:phial",
+    "thaumaturge:phial",
+    "thaumaturge:plate_thaumium",
+    "thaumaturge:mirrored_glass",
+    "thaumaturgictinkerer:ichorium_nugget"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:kt_portalcutter"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:reinforced_phial",
+    "count": 3
+  },
+  "vis": 50
+}

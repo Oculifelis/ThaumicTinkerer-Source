@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 65
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 32
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:block_talisman",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "minecraft:dropper",
+    "minecraft:diamond",
+    "minecraft:glass",
+    "minecraft:blaze_powder",
+    "thaumaturgictinkerer:ichor"
+  ],
+  "instability": 12,
+  "research": {
+    "entry": "thaumaturgictinkerer:placement_mirror"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:placement_mirror",
+    "count": 1
+  }
+}

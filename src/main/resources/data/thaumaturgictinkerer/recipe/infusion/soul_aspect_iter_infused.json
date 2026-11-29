@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:soul_aspect_iter_condensed",
+  "components": [
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed",
+    "thaumaturgictinkerer:soul_aspect_iter_condensed"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_iter_infused",
+    "count": 1
+  }
+}

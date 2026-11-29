@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 64
+    }
+  ],
+  "catalyst": "thaumaturge:focus_pouch",
+  "components": [
+    "thaumaturgictinkerer:ichor_cloth",
+    "thaumaturge:focus_2",
+    "minecraft:diamond",
+    "thaumaturgictinkerer:ichor_cloth",
+    "thaumaturge:hungry_chest",
+    "thaumaturge:jar_void"
+  ],
+  "instability": 9,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor_pouch"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichor_pouch",
+    "count": 1
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "M": "thaumaturge:mirror",
+    "E": "minecraft:ender_eye",
+    "P": "minecraft:ender_chest"
+  },
+  "pattern": [
+    "M",
+    "E",
+    "P"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_ender_chest"
+  },
+  "result": {
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "instant",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumictinkerer:ender_chest"
+            }
+          ]
+        }
+      },
+      "minecraft:item_name": {
+        "translate": "item.thaumaturgictinkerer.focus_ender_chest"
+      }
+    }
+  },
+  "vis": 20
+}

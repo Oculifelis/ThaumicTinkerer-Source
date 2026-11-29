@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.thousand_yard.title",
+  "column": 15,
+  "row": 3,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_thousandyard.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.thousand_yard.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.thousand_yard.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/thousand_yard"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_space"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

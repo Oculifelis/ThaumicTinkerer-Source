@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.placement_mirror.title",
+  "column": 15,
+  "row": 15,
+  "icons": [
+    "thaumaturgictinkerer:placement_mirror"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.placement_mirror.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.placement_mirror.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/placement_mirror"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:block_talisman"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

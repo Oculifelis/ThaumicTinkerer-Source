@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorcloth_boots",
+  "components": [
+    "minecraft:diamond",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:thaumonomicon",
+    "thaumaturge:focus_3",
+    "minecraft:golden_boots",
+    "minecraft:grass_block",
+    "thaumaturge:mechanism_simple",
+    "minecraft:wheat_seeds",
+    "#minecraft:wool",
+    "minecraft:lead"
+  ],
+  "instability": 13,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_boots_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorcloth_boots",
+    "count": 1
+  }
+}

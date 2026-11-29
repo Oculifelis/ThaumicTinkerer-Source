@@ -1,0 +1,36 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 100
+    }
+  ],
+  "catalyst": "thaumaturge:jar_brain",
+  "components": [
+    "thaumaturge:curio_eldritch",
+    "thaumaturge:curio_preserved",
+    "thaumaturge:curio_eldritch",
+    "thaumaturge:scribing_tools",
+    "thaumaturge:curio_eldritch",
+    "thaumaturge:curio_preserved",
+    "thaumaturge:curio_eldritch",
+    "thaumaturge:scribing_tools"
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "thaumaturgictinkerer:kt_ancients"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:glyph_tablet",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "W": "thaumaturge:obsidian_tile",
+    "S": "minecraft:stone"
+  },
+  "pattern": [
+    "WWW",
+    "SSS"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:summon_tablet"
+  },
+  "vis": 100
+}

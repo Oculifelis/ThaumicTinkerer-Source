@@ -1,0 +1,60 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorcloth_chest",
+  "components": [
+    "minecraft:diamond",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:thaumonomicon",
+    "thaumaturge:focus_3",
+    "minecraft:golden_chestplate",
+    {
+      "neoforge:ingredient_type": "thaumaturge:focus_element",
+      "parts": [
+        "thaumictinkerer:deflect"
+      ]
+    },
+    "minecraft:feather",
+    "minecraft:phantom_membrane",
+    "minecraft:ghast_tear",
+    "minecraft:elytra"
+  ],
+  "instability": 13,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_chest_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorcloth_chest",
+    "count": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:focus_1",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "minecraft:experience_bottle",
+    "thaumaturgictinkerer:xp_talisman",
+    "minecraft:lapis_block"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_xp_drain"
+  },
+  "result": {
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "channeled",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumictinkerer:xp_drain"
+            }
+          ]
+        }
+      },
+      "minecraft:item_name": {
+        "translate": "item.thaumaturgictinkerer.focus_xp_drain"
+      }
+    }
+  }
+}

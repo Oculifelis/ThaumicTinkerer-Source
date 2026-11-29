@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "id": "tt-banner",
+   "title": "Thaumaturgic Tinkerer: banner ground (round 2)",
+   "detail": "What it is: the CurseForge banner for Thaumaturgic Tinkerer (ichor gear, dark quartz, Kami armour). Why it's back: on round 1 you said \"more unique bg\" about the teal, dark quartz and night blue options, which were all the same swirled relief in different colours. These three drop the swirl. The gold title and brass frame stay, so it still matches the other Thaumaturge addons. A is the painted ether night sky you liked on Infusion's round 4 and saved for later. B is an engraved plate: brass gear outlines and guide lines inlaid in slate, a tinkerer's schematic. C is an ichor dawn: deep violet sky with a gold-rose glow and rays rising from below, with ichor motes.",
+   "ask": "Which ground should the Tinkerer banner use?",
+   "choices": "A: Ether night|B: Brass schematic|C: Ichor dawn",
+   "images": [
+    {
+     "src": "A_banner_1280.png",
+     "caption": "A: ether night",
+     "w": 1280,
+     "h": 400,
+     "pixel": true
+    },
+    {
+     "src": "B_banner_1280.png",
+     "caption": "B: brass schematic",
+     "w": 1280,
+     "h": 400,
+     "pixel": true
+    },
+    {
+     "src": "C_banner_1280.png",
+     "caption": "C: ichor dawn",
+     "w": 1280,
+     "h": 400,
+     "pixel": true
+    }
+   ]
+  }
+ ]
+}

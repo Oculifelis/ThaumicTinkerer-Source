@@ -1,0 +1,41 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorium_hoe.title",
+  "column": 8,
+  "row": -3,
+  "icons": [
+    "thaumaturgictinkerer:ichorium_hoe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_hoe.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_hoe.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/ichorium_hoe"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

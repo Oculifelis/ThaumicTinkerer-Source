@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    }
+  ],
+  "catalyst": {
+    "neoforge:ingredient_type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:ordo"
+      }
+    }
+  },
+  "research": {
+    "entry": "thaumaturgictinkerer:fire_ordo"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:fire_ordo"
+  }
+}

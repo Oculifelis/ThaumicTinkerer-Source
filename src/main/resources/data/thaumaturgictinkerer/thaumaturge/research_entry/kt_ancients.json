@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.kt_ancients.title",
+  "column": 9,
+  "row": -2,
+  "icons": [
+    "thaumaturgictinkerer:augment_eye"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.kt_ancients.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.kt_ancients.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/augment_eye",
+        "thaumaturgictinkerer:infusion/glyph_tablet"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

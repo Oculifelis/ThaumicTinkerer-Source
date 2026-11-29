@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 250
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 250
+    }
+  ],
+  "catalyst": "minecraft:shears",
+  "components": [
+    "thaumaturge:causality_collapser",
+    "thaumaturge:primordial_pearl",
+    "thaumaturge:causality_collapser",
+    "thaumaturgictinkerer:ichorium_ingot",
+    "thaumaturge:salis_mundus",
+    "thaumaturge:wand_rod_silverwood",
+    "thaumaturge:salis_mundus",
+    "thaumaturgictinkerer:ichorium_ingot"
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "thaumaturgictinkerer:kt_portalcutter"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:dimensional_cutter",
+    "count": 1
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "side": "thaumaturgictinkerer:block/dark_quartz_block_side",
+    "top": "thaumaturgictinkerer:block/dark_quartz_block_top",
+    "bottom": "thaumaturgictinkerer:block/dark_quartz_block_bottom"
+  }
+}

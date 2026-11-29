@@ -1,0 +1,60 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.repairer.title",
+  "column": -1,
+  "row": -9,
+  "icons": [
+    "thaumaturgictinkerer:repairer"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.repairer.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.repairer.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/repairer"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:essentia_funnel",
+    "thaumaturge:infusion"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,54 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorcloth_armor.title",
+  "column": 12,
+  "row": 8,
+  "icons": [
+    "thaumaturgictinkerer:ichorcloth_chest"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_armor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorcloth_armor.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/ichorcloth_helm",
+        "thaumaturgictinkerer:arcane/ichorcloth_chest",
+        "thaumaturgictinkerer:arcane/ichorcloth_legs",
+        "thaumaturgictinkerer:arcane/ichorcloth_boots"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_cloth"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "#thaumaturge:scribing_tools",
+    "B": "minecraft:book",
+    "P": "minecraft:paper"
+  },
+  "pattern": [
+    " S ",
+    "PBP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumaturgictinkerer:share_tome"
+  }
+}

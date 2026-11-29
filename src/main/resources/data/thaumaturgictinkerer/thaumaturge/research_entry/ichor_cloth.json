@@ -1,0 +1,46 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichor_cloth.title",
+  "column": 10,
+  "row": 6,
+  "icons": [
+    "thaumaturgictinkerer:ichor_cloth"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichor_cloth.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichor_cloth.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/ichor_cloth"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

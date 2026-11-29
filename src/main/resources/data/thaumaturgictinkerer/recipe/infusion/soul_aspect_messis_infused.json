@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:soul_aspect_messis_condensed",
+  "components": [
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed",
+    "thaumaturgictinkerer:soul_aspect_messis_condensed"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_messis_infused",
+    "count": 1
+  }
+}

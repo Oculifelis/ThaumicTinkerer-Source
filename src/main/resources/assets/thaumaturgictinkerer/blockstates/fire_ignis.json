@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thaumaturgictinkerer:block/fire_ignis_floor0"
+      },
+      {
+        "model": "thaumaturgictinkerer:block/fire_ignis_floor1"
+      }
+    ]
+  }
+}

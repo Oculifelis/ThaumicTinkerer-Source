@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_dispel.title",
+  "column": 4,
+  "row": 7,
+  "icons": [
+    "focus:thaumaturgictinkerer:dispel"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_dispel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_dispel.stage_1"
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_heal"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

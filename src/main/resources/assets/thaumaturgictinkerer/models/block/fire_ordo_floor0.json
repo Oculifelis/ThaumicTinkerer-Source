@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_fire_floor",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "fire": "thaumaturgictinkerer:block/fire_ordo_0",
+    "particle": "thaumaturgictinkerer:block/fire_ordo_0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis"
+    }
+  ],
+  "key": {
+    "I": "thaumaturgictinkerer:ichorium_ingot",
+    "R": "thaumaturge:wand_rod_silverwood"
+  },
+  "pattern": [
+    "III",
+    " R ",
+    " R "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor_tools"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_pickaxe"
+  },
+  "vis": 75
+}

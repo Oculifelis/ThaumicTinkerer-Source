@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    }
+  ],
+  "catalyst": "minecraft:clay_ball",
+  "components": [
+    "minecraft:dirt",
+    "minecraft:stone",
+    "#minecraft:logs",
+    "thaumaturgictinkerer:shard_end"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:protoclay"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:protoclay",
+    "count": 1
+  }
+}

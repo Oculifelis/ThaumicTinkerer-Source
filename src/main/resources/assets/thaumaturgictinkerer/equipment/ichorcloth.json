@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "thaumaturgictinkerer:ichorcloth"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "thaumaturgictinkerer:ichorcloth"
+      }
+    ]
+  }
+}

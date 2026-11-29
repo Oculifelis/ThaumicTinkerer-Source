@@ -1,0 +1,50 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_telekinesis.title",
+  "column": 5,
+  "row": 4,
+  "icons": [
+    "focus:thaumictinkerer:telekinesis"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_telekinesis.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_telekinesis.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_telekinesis"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_flight"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

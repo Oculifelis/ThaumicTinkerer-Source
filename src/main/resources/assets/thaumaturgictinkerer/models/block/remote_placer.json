@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "thaumaturgictinkerer:block/remote_placer",
+    "up": "thaumaturgictinkerer:block/remote_placer",
+    "north": "thaumaturgictinkerer:block/remote_placer_front",
+    "south": "thaumaturgictinkerer:block/remote_placer",
+    "east": "thaumaturgictinkerer:block/remote_placer",
+    "west": "thaumaturgictinkerer:block/remote_placer",
+    "particle": "thaumaturgictinkerer:block/remote_placer"
+  }
+}

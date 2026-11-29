@@ -1,0 +1,15 @@
+{
+  "aspect": "thaumaturge:aer",
+  "behavior": {
+    "type": "thaumaturgictinkerer:fling",
+    "speed": 1.6, "max_speed": 3.0, "sound": "minecraft:entity.breeze.jump"
+  },
+  "color": 12640511,
+  "complexity": 1,
+  "fx": "thaumaturge:gust",
+  "icon": "thaumaturgictinkerer:textures/foci/flight.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_flight"
+  },
+  "vis": 0.0
+}

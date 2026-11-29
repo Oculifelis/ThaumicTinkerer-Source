@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturge:paving_stone_travel",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "minecraft:ender_pearl",
+    "thaumaturge:mirror",
+    "minecraft:obsidian",
+    "thaumaturgictinkerer:ichor",
+    "minecraft:ender_pearl",
+    "thaumaturge:mirror",
+    "minecraft:obsidian"
+  ],
+  "instability": 9,
+  "research": {
+    "entry": "thaumaturgictinkerer:warp_gate"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:warp_gate",
+    "count": 1
+  }
+}

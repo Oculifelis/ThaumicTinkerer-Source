@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 8
+    }
+  ],
+  "catalyst": "thaumaturge:scribing_tools",
+  "components": [
+    {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aer"
+        }
+      }
+    },
+    "thaumaturge:jar_normal",
+    "thaumaturge:quicksilver"
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumaturgictinkerer:infused_inkwell"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:infused_inkwell",
+    "count": 1
+  }
+}

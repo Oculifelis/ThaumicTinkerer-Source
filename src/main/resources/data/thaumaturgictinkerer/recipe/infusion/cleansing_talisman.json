@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 20
+    }
+  ],
+  "catalyst": "minecraft:ender_pearl",
+  "components": [
+    "thaumaturgictinkerer:dark_quartz",
+    "thaumaturgictinkerer:dark_quartz",
+    "thaumaturgictinkerer:dark_quartz",
+    "thaumaturgictinkerer:dark_quartz",
+    "minecraft:ghast_tear",
+    "thaumaturge:nitor_yellow"
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturgictinkerer:cleansing_talisman"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:cleansing_talisman",
+    "count": 1
+  }
+}

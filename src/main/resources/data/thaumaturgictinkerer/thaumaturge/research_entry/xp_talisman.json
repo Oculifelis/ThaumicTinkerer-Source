@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.xp_talisman.title",
+  "column": 4,
+  "row": 1,
+  "icons": [
+    "thaumaturgictinkerer:xp_talisman"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.xp_talisman.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.xp_talisman.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/xp_talisman"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:spell_cloth",
+    "thaumaturge:infusion"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,50 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 128
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorium_pickaxe",
+  "components": [
+    "thaumaturgictinkerer:ichorium_ingot",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:elemental_pickaxe",
+    "minecraft:tnt",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "minecraft:diamond",
+    "thaumaturge:focus_3",
+    "thaumaturgictinkerer:ichor_cloth"
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_pickaxe_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorium_pickaxe",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    }
+  ],
+  "key": {
+    "I": "thaumaturgictinkerer:ichorium_ingot",
+    "R": "thaumaturge:wand_rod_silverwood"
+  },
+  "pattern": [
+    " I ",
+    " I ",
+    " R "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor_tools"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_sword"
+  },
+  "vis": 75
+}

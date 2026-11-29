@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:alienis",
+  "behavior": {
+    "type": "thaumaturgictinkerer:dislocate",
+    "reach": 5.0, "contents_multiplier": 5, "spawner_multiplier": 20, "extra_cost": {"thaumaturge:perditio": 500, "thaumaturge:ordo": 500, "thaumaturge:terra": 100}, "sound": "minecraft:entity.enderman.teleport"
+  },
+  "color": 9055202,
+  "complexity": 4,
+  "fx": "thaumaturge:rift",
+  "icon": "thaumaturgictinkerer:textures/foci/dislocation.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_dislocation"
+  },
+  "vis": 10.2,
+  "max_per_spell": 1
+}

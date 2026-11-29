@@ -1,0 +1,19 @@
+{
+  "aspect": "thaumaturge:praemunio",
+  "behavior": {
+    "type": "thaumaturgictinkerer:glyph",
+    "duration": 600,
+    "radius": 1.0,
+    "rearm": 40,
+    "triggers": 8,
+    "sound": "minecraft:block.enchantment_table.use"
+  },
+  "color": 6332656,
+  "complexity": 4,
+  "fx": "thaumaturge:ward",
+  "icon": "thaumaturgictinkerer:textures/foci/glyph.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_glyph"
+  },
+  "vis": 3.0
+}

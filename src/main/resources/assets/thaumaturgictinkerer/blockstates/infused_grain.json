@@ -1,0 +1,172 @@
+{
+  "variants": {
+    "age=0,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_0"
+    },
+    "age=0,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_0"
+    },
+    "age=0,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_0"
+    },
+    "age=0,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_0"
+    },
+    "age=0,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_0"
+    },
+    "age=0,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_0"
+    },
+    "age=0,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_0"
+    },
+    "age=1,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_0"
+    },
+    "age=1,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_0"
+    },
+    "age=1,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_0"
+    },
+    "age=1,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_0"
+    },
+    "age=1,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_0"
+    },
+    "age=1,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_0"
+    },
+    "age=1,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_0"
+    },
+    "age=2,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_1"
+    },
+    "age=2,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_1"
+    },
+    "age=2,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_1"
+    },
+    "age=2,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_1"
+    },
+    "age=2,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_1"
+    },
+    "age=2,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_1"
+    },
+    "age=2,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_1"
+    },
+    "age=3,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_1"
+    },
+    "age=3,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_1"
+    },
+    "age=3,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_1"
+    },
+    "age=3,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_1"
+    },
+    "age=3,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_1"
+    },
+    "age=3,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_1"
+    },
+    "age=3,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_1"
+    },
+    "age=4,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_2"
+    },
+    "age=4,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_2"
+    },
+    "age=4,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_2"
+    },
+    "age=4,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_2"
+    },
+    "age=4,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_2"
+    },
+    "age=4,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_2"
+    },
+    "age=4,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_2"
+    },
+    "age=5,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_2"
+    },
+    "age=5,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_2"
+    },
+    "age=5,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_2"
+    },
+    "age=5,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_2"
+    },
+    "age=5,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_2"
+    },
+    "age=5,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_2"
+    },
+    "age=5,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_2"
+    },
+    "age=6,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_2"
+    },
+    "age=6,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_2"
+    },
+    "age=6,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_2"
+    },
+    "age=6,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_2"
+    },
+    "age=6,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_2"
+    },
+    "age=6,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_2"
+    },
+    "age=6,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_2"
+    },
+    "age=7,look=aer": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aer_3"
+    },
+    "age=7,look=ignis": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ignis_3"
+    },
+    "age=7,look=aqua": {
+      "model": "thaumaturgictinkerer:block/infused_grain_aqua_3"
+    },
+    "age=7,look=terra": {
+      "model": "thaumaturgictinkerer:block/infused_grain_terra_3"
+    },
+    "age=7,look=ordo": {
+      "model": "thaumaturgictinkerer:block/infused_grain_ordo_3"
+    },
+    "age=7,look=perditio": {
+      "model": "thaumaturgictinkerer:block/infused_grain_perditio_3"
+    },
+    "age=7,look=generic": {
+      "model": "thaumaturgictinkerer:block/infused_grain_generic_3"
+    }
+  }
+}

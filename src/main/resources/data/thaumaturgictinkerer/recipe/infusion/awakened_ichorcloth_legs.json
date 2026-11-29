@@ -1,0 +1,60 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorcloth_legs",
+  "components": [
+    "minecraft:diamond",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:thaumonomicon",
+    "thaumaturge:focus_3",
+    "minecraft:golden_leggings",
+    {
+      "neoforge:ingredient_type": "thaumaturge:focus_element",
+      "parts": [
+        "thaumictinkerer:smelt"
+      ]
+    },
+    "thaumaturgictinkerer:bright_nitor",
+    "minecraft:lava_bucket",
+    "minecraft:fire_charge",
+    "minecraft:blaze_rod"
+  ],
+  "instability": 13,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_legs_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorcloth_legs",
+    "count": 1
+  }
+}

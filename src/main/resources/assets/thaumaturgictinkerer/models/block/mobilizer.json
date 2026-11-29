@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "thaumaturgictinkerer:block/mobilizer_bottom",
+    "up": "thaumaturgictinkerer:block/mobilizer_top",
+    "north": "thaumaturgictinkerer:block/mobilizer_side",
+    "south": "thaumaturgictinkerer:block/mobilizer_side",
+    "east": "thaumaturgictinkerer:block/mobilizer_side",
+    "west": "thaumaturgictinkerer:block/mobilizer_side",
+    "particle": "thaumaturgictinkerer:block/mobilizer_side"
+  }
+}

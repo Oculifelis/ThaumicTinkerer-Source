@@ -1,0 +1,54 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichor_tools.title",
+  "column": 12,
+  "row": 11,
+  "icons": [
+    "thaumaturgictinkerer:ichorium_pickaxe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichor_tools.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichor_tools.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/ichorium_pickaxe",
+        "thaumaturgictinkerer:arcane/ichorium_shovel",
+        "thaumaturgictinkerer:arcane/ichorium_axe",
+        "thaumaturgictinkerer:arcane/ichorium_sword"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

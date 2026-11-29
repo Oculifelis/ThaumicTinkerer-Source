@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "W": "thaumaturge:plank_greatwood",
+    "M": "thaumaturge:thaumometer",
+    "T": "thaumaturge:ingot_thaumium"
+  },
+  "pattern": [
+    "TWT",
+    "WMW",
+    "TWT"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:aspect_analyzer"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:aspect_analyzer"
+  },
+  "vis": 2
+}

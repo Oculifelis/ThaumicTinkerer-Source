@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:motus",
+  "behavior": {
+    "type": "thaumaturgictinkerer:recall",
+    "sound": "minecraft:entity.enderman.teleport"
+  },
+  "color": 5622271,
+  "complexity": 5,
+  "fx": "thaumaturge:rift",
+  "icon": "thaumaturgictinkerer:textures/foci/recall.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_recall"
+  },
+  "vis": 119.0,
+  "max_per_spell": 1
+}

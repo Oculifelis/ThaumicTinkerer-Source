@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumaturgictinkerer:block/remote_placer"
+    },
+    "facing=east": {
+      "model": "thaumaturgictinkerer:block/remote_placer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumaturgictinkerer:block/remote_placer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumaturgictinkerer:block/remote_placer",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "thaumaturgictinkerer:block/remote_placer",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "thaumaturgictinkerer:block/remote_placer",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:victus",
+  "behavior": {
+    "type": "thaumaturgictinkerer:mend",
+    "reach": 6.0, "heal_per_power": 2.0
+  },
+  "color": 14548997,
+  "complexity": 3,
+  "fx": "thaumaturge:heal",
+  "icon": "thaumaturgictinkerer:textures/foci/heal.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_heal"
+  },
+  "vis": 0.3,
+  "cooldown_multiplier": 3.4
+}

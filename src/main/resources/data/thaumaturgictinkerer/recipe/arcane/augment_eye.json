@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    }
+  ],
+  "key": {
+    "T": "thaumaturge:plate_thaumium",
+    "R": "thaumaturge:morphic_resonator",
+    "Q": "thaumaturge:quicksilver",
+    "I": "thaumaturgictinkerer:pure_shard",
+    "E": "minecraft:ender_eye"
+  },
+  "pattern": [
+    "TRT",
+    "QIQ",
+    "TET"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:kt_ancients"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:augment_eye"
+  },
+  "vis": 25
+}

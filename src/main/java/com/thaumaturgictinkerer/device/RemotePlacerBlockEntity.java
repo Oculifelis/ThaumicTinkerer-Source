@@ -1,0 +1,86 @@
+package com.thaumaturgictinkerer.device;
+
+import com.thaumaturgictinkerer.TTKRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+
+/**
+ * Remote Placer (TT REMOTE_PLACER): holds a stack of blocks and, on each redstone pulse, places one a set number of
+ * blocks in front of it (1 to 16, cycled by sneak-using it with an empty hand).
+ */
+public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Configurable {
+    private int reach = 1;
+    private boolean wasPowered;
+
+    public RemotePlacerBlockEntity(BlockPos pos, BlockState state) {
+        super(TTKRegistry.REMOTE_PLACER_BE.get(), pos, state);
+    }
+
+    @Override
+    public boolean accepts(ItemStack stack) {
+        return stack.getItem() instanceof BlockItem;
+    }
+
+    @Override
+    public int insertLimit() {
+        return 64;
+    }
+
+    @Override
+    public Component cycle() {
+        reach = reach % 16 + 1;
+        setChanged();
+        return Component.translatable("message.thaumaturgictinkerer.remote_placer.reach", reach);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, RemotePlacerBlockEntity be) {
+        boolean powered = level.hasNeighborSignal(pos);
+        if (powered && !be.wasPowered && level instanceof ServerLevel server && !be.held.isEmpty()) {
+            be.place(server, state.getValue(DeviceBlock.FACING));
+        }
+        be.wasPowered = powered;
+    }
+
+    private void place(ServerLevel level, Direction facing) {
+        BlockPos at = worldPosition.relative(facing, reach);
+        if (!level.getBlockState(at).canBeReplaced() || !(held.getItem() instanceof BlockItem item)) {
+            return;
+        }
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        ItemStack one = held.copyWithCount(1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, one);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), facing.getOpposite(), at, false);
+        if (item.place(new BlockPlaceContext(level, player, InteractionHand.MAIN_HAND, one, hit)).consumesAction()) {
+            ItemStack rest = held.copy();
+            rest.shrink(1);
+            setHeld(rest);
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        reach = Math.max(1, input.getIntOr("reach", 1));
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("reach", reach);
+    }
+}

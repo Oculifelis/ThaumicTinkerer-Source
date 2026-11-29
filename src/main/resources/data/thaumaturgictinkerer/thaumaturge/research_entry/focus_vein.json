@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_vein.title",
+  "column": 8,
+  "row": 7,
+  "icons": [
+    "focus:thaumaturgictinkerer:vein"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_vein.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_vein.stage_1"
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_dislocation"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

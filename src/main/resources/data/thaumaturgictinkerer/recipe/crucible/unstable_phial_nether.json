@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:reinforced_phial_nether",
+  "research": {
+    "entry": "thaumaturgictinkerer:kt_portalcutter"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:unstable_phial_nether"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 16
+    }
+  ],
+  "catalyst": "minecraft:quartz_block",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:cocoa_beans",
+    "minecraft:jungle_leaves",
+    "minecraft:cod"
+  ],
+  "instability": 8,
+  "research": {
+    "entry": "thaumaturgictinkerer:cat_amulet"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:cat_amulet",
+    "count": 1
+  }
+}

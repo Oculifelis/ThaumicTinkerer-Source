@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:terra"
+    }
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aer"
+        }
+      }
+    },
+    "s": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      }
+    },
+    "W": "thaumaturge:log_greatwood",
+    "F": "minecraft:glass"
+  },
+  "pattern": [
+    "WFW",
+    "SIs",
+    "WFW"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:mobilizer"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:mobilizer_relay"
+  },
+  "vis": 40
+}

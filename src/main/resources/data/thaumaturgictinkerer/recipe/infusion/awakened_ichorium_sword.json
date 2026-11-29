@@ -1,0 +1,54 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorium_sword",
+  "components": [
+    "thaumaturgictinkerer:ichorium_ingot",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:elemental_sword",
+    "minecraft:cactus",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "thaumaturgictinkerer:ichorium_nugget",
+    "minecraft:diamond",
+    "thaumaturge:focus_3",
+    "thaumaturgictinkerer:ichor_cloth"
+  ],
+  "instability": 15,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_sword_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorium_sword",
+    "count": 1
+  }
+}

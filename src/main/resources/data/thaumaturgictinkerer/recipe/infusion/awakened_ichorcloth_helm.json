@@ -1,0 +1,56 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 50
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:ichorcloth_helm",
+  "components": [
+    "minecraft:diamond",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:thaumonomicon",
+    "thaumaturge:focus_3",
+    "minecraft:golden_helmet",
+    "thaumaturge:goggles_revealing",
+    "minecraft:golden_carrot",
+    "minecraft:ghast_tear",
+    "minecraft:cod",
+    "minecraft:cake",
+    "minecraft:ender_eye"
+  ],
+  "instability": 13,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_helm_awakened"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:awakened_ichorcloth_helm",
+    "count": 1
+  }
+}

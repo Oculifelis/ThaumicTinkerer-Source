@@ -1,0 +1,52 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.persistence.title",
+  "column": 14,
+  "row": 1,
+  "icons": [
+    "thaumaturgictinkerer:textures/research/kamitesque/r_persistence.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.persistence.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.persistence.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/persistence_seal"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:kt_material",
+    "thaumaturge:focus_ward"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

@@ -1,0 +1,408 @@
+{
+  "values": {
+    "thaumictinkerer:ascent_boost": {
+      "value": {
+        "perditio": 8,
+        "aer": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:slow_fall": {
+      "value": {
+        "ordo": 8,
+        "aer": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:flaming_touch": {
+      "value": {
+        "perditio": 20,
+        "ignis": 30
+      },
+      "required": false
+    },
+    "thaumictinkerer:disintegrate": {
+      "value": {
+        "perditio": 25,
+        "aer": 10,
+        "terra": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:quick_draw": {
+      "value": {
+        "ordo": 10,
+        "aer": 10,
+        "aqua": 5
+      },
+      "required": false
+    },
+    "thaumictinkerer:vampirism": {
+      "value": {
+        "perditio": 8,
+        "ignis": 10,
+        "aqua": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:focused_strike": {
+      "value": {
+        "ordo": 12,
+        "aer": 10,
+        "aqua": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:dispersed_strike": {
+      "value": {
+        "perditio": 12,
+        "ignis": 10,
+        "terra": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:valiance": {
+      "value": {
+        "ordo": 12,
+        "ignis": 10,
+        "terra": 10
+      },
+      "required": false
+    },
+    "thaumictinkerer:final_strike": {
+      "value": {
+        "perditio": 16,
+        "ignis": 16
+      },
+      "required": false
+    },
+    "thaumictinkerer:tunnel": {
+      "value": {
+        "terra": 16,
+        "ordo": 16
+      },
+      "required": false
+    },
+    "thaumictinkerer:shatter": {
+      "value": {
+        "terra": 16,
+        "perditio": 16
+      },
+      "required": false
+    },
+    "thaumictinkerer:shockwave": {
+      "value": {
+        "terra": 16,
+        "aer": 16
+      },
+      "required": false
+    },
+    "thaumictinkerer:pounce": {
+      "value": {
+        "terra": 16,
+        "aer": 16
+      },
+      "required": false
+    },
+    "minecraft:protection": {
+      "value": {
+        "terra": 10,
+        "perditio": 7
+      },
+      "required": false
+    },
+    "minecraft:fire_protection": {
+      "value": {
+        "ignis": 10,
+        "perditio": 3,
+        "aqua": 4
+      },
+      "required": false
+    },
+    "minecraft:feather_falling": {
+      "value": {
+        "aer": 16,
+        "ordo": 5
+      },
+      "required": false
+    },
+    "minecraft:blast_protection": {
+      "value": {
+        "terra": 5,
+        "ignis": 5,
+        "perditio": 8
+      },
+      "required": false
+    },
+    "minecraft:projectile_protection": {
+      "value": {
+        "aer": 10,
+        "perditio": 7
+      },
+      "required": false
+    },
+    "minecraft:respiration": {
+      "value": {
+        "aqua": 10,
+        "aer": 8,
+        "ordo": 5
+      },
+      "required": false
+    },
+    "minecraft:aqua_affinity": {
+      "value": {
+        "aqua": 25,
+        "ordo": 20,
+        "terra": 5
+      },
+      "required": false
+    },
+    "minecraft:thorns": {
+      "value": {
+        "terra": 10,
+        "perditio": 12
+      },
+      "required": false
+    },
+    "minecraft:sharpness": {
+      "value": {
+        "ordo": 10
+      },
+      "required": false
+    },
+    "minecraft:smite": {
+      "value": {
+        "ordo": 5,
+        "aer": 5
+      },
+      "required": false
+    },
+    "minecraft:bane_of_arthropods": {
+      "value": {
+        "ordo": 5,
+        "ignis": 5
+      },
+      "required": false
+    },
+    "minecraft:knockback": {
+      "value": {
+        "perditio": 5,
+        "aer": 10
+      },
+      "required": false
+    },
+    "minecraft:fire_aspect": {
+      "value": {
+        "ignis": 15,
+        "terra": 4
+      },
+      "required": false
+    },
+    "minecraft:looting": {
+      "value": {
+        "aer": 10,
+        "ignis": 10,
+        "aqua": 10,
+        "terra": 10,
+        "ordo": 15,
+        "perditio": 15
+      },
+      "required": false
+    },
+    "minecraft:efficiency": {
+      "value": {
+        "perditio": 12,
+        "terra": 4
+      },
+      "required": false
+    },
+    "minecraft:silk_touch": {
+      "value": {
+        "ordo": 50,
+        "terra": 10,
+        "perditio": 10
+      },
+      "required": false
+    },
+    "minecraft:unbreaking": {
+      "value": {
+        "ordo": 15,
+        "aqua": 8,
+        "terra": 8
+      },
+      "required": false
+    },
+    "minecraft:fortune": {
+      "value": {
+        "aer": 10,
+        "ignis": 10,
+        "aqua": 10,
+        "terra": 10,
+        "ordo": 15,
+        "perditio": 15
+      },
+      "required": false
+    },
+    "minecraft:power": {
+      "value": {
+        "terra": 5,
+        "ordo": 10
+      },
+      "required": false
+    },
+    "minecraft:punch": {
+      "value": {
+        "aer": 4,
+        "terra": 10,
+        "perditio": 5
+      },
+      "required": false
+    },
+    "minecraft:flame": {
+      "value": {
+        "perditio": 5,
+        "ignis": 20,
+        "terra": 5
+      },
+      "required": false
+    },
+    "minecraft:infinity": {
+      "value": {
+        "perditio": 40,
+        "ordo": 40,
+        "terra": 10
+      },
+      "required": false
+    },
+    "minecraft:lure": {
+      "value": {
+        "aqua": 20,
+        "aer": 20
+      },
+      "required": false
+    },
+    "minecraft:luck_of_the_sea": {
+      "value": {
+        "perditio": 20,
+        "aqua": 20
+      },
+      "required": false
+    },
+    "minecraft:mending": {
+      "value": {
+        "aqua": 20,
+        "ignis": 20,
+        "terra": 20,
+        "aer": 20,
+        "ordo": 20,
+        "perditio": 5
+      },
+      "required": false
+    },
+    "minecraft:depth_strider": {
+      "value": {
+        "aqua": 12,
+        "aer": 6
+      },
+      "required": false
+    },
+    "minecraft:frost_walker": {
+      "value": {
+        "aqua": 12,
+        "ordo": 8
+      },
+      "required": false
+    },
+    "minecraft:soul_speed": {
+      "value": {
+        "terra": 10,
+        "perditio": 8
+      },
+      "required": false
+    },
+    "minecraft:swift_sneak": {
+      "value": {
+        "aer": 10,
+        "perditio": 8
+      },
+      "required": false
+    },
+    "minecraft:sweeping_edge": {
+      "value": {
+        "aer": 8,
+        "ordo": 6
+      },
+      "required": false
+    },
+    "minecraft:loyalty": {
+      "value": {
+        "ordo": 12,
+        "aqua": 6
+      },
+      "required": false
+    },
+    "minecraft:riptide": {
+      "value": {
+        "aqua": 12,
+        "aer": 8
+      },
+      "required": false
+    },
+    "minecraft:channeling": {
+      "value": {
+        "aer": 15,
+        "ignis": 10
+      },
+      "required": false
+    },
+    "minecraft:impaling": {
+      "value": {
+        "ordo": 8,
+        "aqua": 6
+      },
+      "required": false
+    },
+    "minecraft:multishot": {
+      "value": {
+        "perditio": 10,
+        "aer": 10
+      },
+      "required": false
+    },
+    "minecraft:quick_charge": {
+      "value": {
+        "ordo": 8,
+        "aer": 8
+      },
+      "required": false
+    },
+    "minecraft:piercing": {
+      "value": {
+        "perditio": 8,
+        "terra": 6
+      },
+      "required": false
+    },
+    "minecraft:density": {
+      "value": {
+        "terra": 12,
+        "ordo": 4
+      },
+      "required": false
+    },
+    "minecraft:breach": {
+      "value": {
+        "perditio": 12,
+        "terra": 4
+      },
+      "required": false
+    },
+    "minecraft:wind_burst": {
+      "value": {
+        "aer": 16,
+        "ordo": 4
+      },
+      "required": false
+    }
+  }
+}

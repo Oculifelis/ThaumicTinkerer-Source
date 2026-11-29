@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "minecraft:ink_sac",
+    "C": "thaumaturgictinkerer:infused_inkwell"
+  },
+  "pattern": [
+    "QQQ",
+    "QCQ",
+    "QQQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumaturgictinkerer:infused_inkwell"
+  }
+}

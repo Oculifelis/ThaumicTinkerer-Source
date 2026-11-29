@@ -1,0 +1,46 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.ichorium_cap.title",
+  "column": 10,
+  "row": 8,
+  "icons": [
+    "thaumaturgictinkerer:ichorium_cap"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_cap.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.ichorium_cap.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/ichorium_cap"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:root_seed",
+  "research": {
+    "entry": "thaumaturgictinkerer:root_crystal"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:root_crystal"
+  }
+}

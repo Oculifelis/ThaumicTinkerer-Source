@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 30
+    }
+  ],
+  "catalyst": "thaumaturge:eldritch_stone_crystal",
+  "research": {
+    "entry": "thaumaturgictinkerer:crystal_cluster"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:crystal_cluster"
+  }
+}

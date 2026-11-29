@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 120
+    }
+  ],
+  "catalyst": "#thaumaturgictinkerer:kami_enchantable",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:module_aggression",
+    "thaumaturge:crimson_blade"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:all_fronts"
+  },
+  "catalyst_patch": {
+    "thaumaturgictinkerer:all_fronts": {}
+  }
+}

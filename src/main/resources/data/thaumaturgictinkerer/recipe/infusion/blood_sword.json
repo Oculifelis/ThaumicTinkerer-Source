@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 6
+    }
+  ],
+  "catalyst": "thaumaturge:thaumium_sword",
+  "components": [
+    "minecraft:rotten_flesh",
+    "minecraft:porkchop",
+    "minecraft:beef",
+    "minecraft:bone",
+    "minecraft:diamond",
+    "minecraft:ghast_tear"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:blood_sword"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:blood_sword",
+    "count": 1
+  }
+}

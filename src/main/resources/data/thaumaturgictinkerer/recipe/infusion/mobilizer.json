@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 15
+    }
+  ],
+  "catalyst": "thaumaturge:levitator",
+  "components": [
+    "minecraft:iron_ingot",
+    "minecraft:feather",
+    "minecraft:iron_ingot",
+    "thaumaturge:obsidian_tile"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:mobilizer"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:mobilizer",
+    "count": 1
+  }
+}

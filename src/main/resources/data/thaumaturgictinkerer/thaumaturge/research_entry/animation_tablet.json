@@ -1,0 +1,54 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.animation_tablet.title",
+  "column": -8,
+  "row": 2,
+  "icons": [
+    "thaumaturgictinkerer:animation_tablet"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.animation_tablet.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.animation_tablet.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/animation_tablet"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:magnets"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

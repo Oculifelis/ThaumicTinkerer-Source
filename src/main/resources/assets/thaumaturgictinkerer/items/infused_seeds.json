@@ -1,0 +1,55 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "thaumaturgictinkerer:crop_aspect",
+    "cases": [
+      {
+        "when": "thaumaturge:aer",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_aer"
+        }
+      },
+      {
+        "when": "thaumaturge:ignis",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_ignis"
+        }
+      },
+      {
+        "when": "thaumaturge:aqua",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_aqua"
+        }
+      },
+      {
+        "when": "thaumaturge:terra",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_terra"
+        }
+      },
+      {
+        "when": "thaumaturge:ordo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_ordo"
+        }
+      },
+      {
+        "when": "thaumaturge:perditio",
+        "model": {
+          "type": "minecraft:model",
+          "model": "thaumaturgictinkerer:item/infused_seeds_perditio"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "thaumaturgictinkerer:item/infused_seeds_generic"
+    }
+  }
+}

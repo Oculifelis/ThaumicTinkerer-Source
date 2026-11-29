@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 120
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 120
+    }
+  ],
+  "catalyst": "#thaumaturgictinkerer:kami_enchantable",
+  "components": [
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:mirror",
+    "minecraft:popped_chorus_fruit"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:thousand_yard"
+  },
+  "catalyst_patch": {
+    "thaumaturgictinkerer:thousand_yard": {}
+  }
+}

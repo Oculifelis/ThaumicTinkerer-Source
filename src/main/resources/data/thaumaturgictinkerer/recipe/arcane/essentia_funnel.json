@@ -1,0 +1,25 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "T": "thaumaturge:ingot_thaumium"
+  },
+  "pattern": [
+    "STS"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:essentia_funnel"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:essentia_funnel"
+  },
+  "vis": 15
+}

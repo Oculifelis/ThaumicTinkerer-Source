@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
+    }
+  ],
+  "catalyst": "thaumaturge:fabric",
+  "research": {
+    "entry": "thaumaturgictinkerer:spell_cloth"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:spell_cloth"
+  }
+}

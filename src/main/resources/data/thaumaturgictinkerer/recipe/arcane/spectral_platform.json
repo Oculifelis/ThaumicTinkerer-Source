@@ -1,0 +1,27 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "G": "thaumaturge:plank_greatwood",
+    "S": "thaumaturge:plank_silverwood"
+  },
+  "pattern": [
+    " S ",
+    "G G"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:spectral_platform"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:spectral_platform",
+    "count": 2
+  },
+  "vis": 6
+}

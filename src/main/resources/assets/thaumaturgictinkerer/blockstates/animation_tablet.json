@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "thaumaturgictinkerer:block/animation_tablet"
+    },
+    "facing=east": {
+      "model": "thaumaturgictinkerer:block/animation_tablet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "thaumaturgictinkerer:block/animation_tablet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "thaumaturgictinkerer:block/animation_tablet",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "thaumaturgictinkerer:block/animation_tablet"
+    },
+    "facing=down": {
+      "model": "thaumaturgictinkerer:block/animation_tablet"
+    }
+  }
+}

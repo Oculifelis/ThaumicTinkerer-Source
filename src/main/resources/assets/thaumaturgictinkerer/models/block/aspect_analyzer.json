@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "thaumaturgictinkerer:block/aspect_analyzer_0",
+    "up": "thaumaturgictinkerer:block/aspect_analyzer_0",
+    "north": "thaumaturgictinkerer:block/aspect_analyzer_1",
+    "south": "thaumaturgictinkerer:block/aspect_analyzer_2",
+    "west": "thaumaturgictinkerer:block/aspect_analyzer_3",
+    "east": "thaumaturgictinkerer:block/aspect_analyzer_4",
+    "particle": "thaumaturgictinkerer:block/aspect_analyzer_1"
+  }
+}

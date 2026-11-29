@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Vazkii (original Thaumic Tinkerer), GTNH team (1.7.10 maintenance), kodesque (Kamitesque), port to Thaumaturge by Oculifelis"
+credits="Original mod and textures by Vazkii and contributors (CC BY-NC-SA 3.0). GTNewHorizons/ThaumicTinkerer maintainers. Thaumaturge by Leclowndu93150 and contributors."
+description='''
+Thaumic Tinkerer's gadgets, foci, Osmotic Enchanter, transvectors and KAMI ichor endgame, ported to Thaumaturge on NeoForge 26.1.2.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.1.2.71,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="thaumaturge"
+    type="required"
+    versionRange="${thaumaturge_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mixins]]
+config = "thaumaturgictinkerer.mixins.json"

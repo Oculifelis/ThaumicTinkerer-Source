@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:terra"
+    },
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:aqua"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "I": "thaumaturgictinkerer:ichor",
+    "C": "thaumaturge:wand_cap_void",
+    "M": "thaumaturgictinkerer:ichorium_ingot"
+  },
+  "pattern": [
+    "ICI",
+    " M ",
+    "ICI"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_cap"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_cap",
+    "count": 2
+  },
+  "vis": 150
+}

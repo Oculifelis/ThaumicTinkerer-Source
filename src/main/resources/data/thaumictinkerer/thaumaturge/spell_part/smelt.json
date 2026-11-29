@@ -1,0 +1,16 @@
+{
+  "aspect": "thaumaturge:ignis",
+  "behavior": {
+    "type": "thaumaturgictinkerer:smelt",
+    "reach": 5.0, "sound": "minecraft:item.firecharge.use"
+  },
+  "color": 16737826,
+  "complexity": 3,
+  "fx": "thaumaturge:flame",
+  "icon": "thaumaturgictinkerer:textures/foci/smelt.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_smelt"
+  },
+  "vis": 0.0,
+  "cooldown_multiplier": 3.4
+}

@@ -1,0 +1,77 @@
+package com.thaumaturgictinkerer.transvector;
+
+import com.thaumaturgictinkerer.TTKRegistry;
+import com.thaumaturgictinkerer.device.BlockMover;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Transvector Dislocator (TT DISLOCATOR): on a redstone pulse, swaps the block in front of it with the block it is
+ * bound to (up to 16 blocks away), block entity and all, and moves whatever stands on either spot along with it.
+ * Unbreakable blocks and those tagged {@code thaumaturgictinkerer:dislocator_immovable} stay put.
+ */
+public class DislocatorBlockEntity extends TransvectorBlockEntity {
+    private int cooldown;
+    private boolean pulseStored;
+
+    public DislocatorBlockEntity(BlockPos pos, BlockState state) {
+        super(TTKRegistry.DISLOCATOR_BE.get(), pos, state);
+    }
+
+    @Override
+    public int maxDistance() {
+        return 16;
+    }
+
+    public static void serverTick(net.minecraft.world.level.Level level, BlockPos pos, BlockState state, DislocatorBlockEntity be) {
+        if (be.cooldown > 0 && --be.cooldown == 0 && be.pulseStored) {
+            be.pulseStored = false;
+            be.pulse();
+        }
+    }
+
+    public void pulse() {
+        BlockPos end = target();
+        if (!(level instanceof ServerLevel server) || end == null) {
+            return;
+        }
+        if (cooldown > 0) {
+            pulseStored = true;
+            return;
+        }
+        BlockPos front = worldPosition.relative(getBlockState().getValue(BlockStateProperties.FACING));
+        if (front.equals(end)) {
+            return;
+        }
+        List<Entity> atEnd = server.getEntitiesOfClass(Entity.class, new AABB(end));
+        List<Entity> atFront = server.getEntitiesOfClass(Entity.class, new AABB(front));
+        if (movable(server, front) && movable(server, end)) {
+            BlockMover a = BlockMover.take(server, front);
+            BlockMover b = BlockMover.take(server, end);
+            a.placeAt(server, end);
+            b.placeAt(server, front);
+        }
+        Vec3 shift = Vec3.atLowerCornerOf(front.subtract(end));
+        atEnd.forEach(e -> e.teleportTo(e.getX() + shift.x, e.getY() + shift.y, e.getZ() + shift.z));
+        atFront.forEach(e -> e.teleportTo(e.getX() - shift.x, e.getY() - shift.y, e.getZ() - shift.z));
+        server.playSound(null, worldPosition, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 0.6f, 1.4f);
+        cooldown = 10;
+    }
+
+    private static boolean movable(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getDestroySpeed(level, pos) >= 0 && !state.is(IMMOVABLE) && !(state.getBlock() instanceof DislocatorBlock);
+    }
+
+    public static final net.minecraft.tags.TagKey<Block> IMMOVABLE =
+            net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, com.thaumaturgictinkerer.ThaumaturgicTinkerer.id("dislocator_immovable"));
+}

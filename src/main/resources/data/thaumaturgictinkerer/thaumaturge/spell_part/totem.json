@@ -1,0 +1,19 @@
+{
+  "aspect": "thaumaturge:auram",
+  "behavior": {
+    "type": "thaumaturgictinkerer:totem",
+    "duration": 300,
+    "pulse": 40,
+    "radius": 4.0,
+    "max_targets": 6,
+    "sound": "minecraft:block.beacon.ambient"
+  },
+  "color": 7397552,
+  "complexity": 4,
+  "fx": "thaumaturge:primal",
+  "icon": "thaumaturgictinkerer:textures/foci/totem.png",
+  "research": {
+    "entry": "thaumaturgictinkerer:focus_totem"
+  },
+  "vis": 3.0
+}

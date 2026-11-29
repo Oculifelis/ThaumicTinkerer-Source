@@ -1,0 +1,45 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.spectral_platform.title",
+  "column": -2,
+  "row": 5,
+  "icons": [
+    "thaumaturgictinkerer:spectral_platform"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.spectral_platform.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.spectral_platform.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/spectral_platform"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:cleansing_talisman"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

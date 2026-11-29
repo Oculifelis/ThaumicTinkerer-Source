@@ -1,0 +1,42 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.essentia_funnel.title",
+  "column": 0,
+  "row": -7,
+  "icons": [
+    "thaumaturgictinkerer:essentia_funnel"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.essentia_funnel.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.essentia_funnel.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/essentia_funnel"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:bright_nitor",
+    "thaumaturge:base_alchemy"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

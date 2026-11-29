@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_recall.title",
+  "column": 19,
+  "row": 12,
+  "icons": [
+    "focus:thaumictinkerer:recall"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_recall.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_recall.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_recall"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:warp_gate"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

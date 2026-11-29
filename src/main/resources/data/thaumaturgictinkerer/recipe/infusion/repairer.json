@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 15
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 15
+    }
+  ],
+  "catalyst": "thaumaturge:stone_arcane_brick",
+  "components": [
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:diamond",
+    "minecraft:cobblestone",
+    "#minecraft:planks",
+    "minecraft:leather",
+    "thaumaturge:fabric",
+    "thaumaturge:ingot_thaumium"
+  ],
+  "instability": 6,
+  "research": {
+    "entry": "thaumaturgictinkerer:repairer"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:repairer",
+    "count": 1
+  }
+}

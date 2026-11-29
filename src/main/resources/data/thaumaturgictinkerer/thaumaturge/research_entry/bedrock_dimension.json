@@ -1,0 +1,19 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.bedrock_dimension.title",
+  "column": 8,
+  "row": 13,
+  "icons": [
+    "minecraft:bedrock"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.bedrock_dimension.stage_0",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichorium_pickaxe_awakened"
+  ],
+  "complexity": 1
+}

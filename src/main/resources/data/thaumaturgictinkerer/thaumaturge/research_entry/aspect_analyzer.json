@@ -1,0 +1,45 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.aspect_analyzer.title",
+  "column": 0,
+  "row": 1,
+  "icons": [
+    "thaumaturgictinkerer:aspect_analyzer"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.aspect_analyzer.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.aspect_analyzer.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/aspect_analyzer"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:dark_quartz"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

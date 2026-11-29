@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+  "components": [
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed",
+    "thaumaturgictinkerer:soul_aspect_pannus_condensed"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_pannus_infused",
+    "count": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "W": "minecraft:stick",
+    "S": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ordo"
+        }
+      }
+    }
+  },
+  "pattern": [
+    " I ",
+    " WI",
+    "S  "
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:transvector_interface"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:connector"
+  },
+  "vis": 2
+}

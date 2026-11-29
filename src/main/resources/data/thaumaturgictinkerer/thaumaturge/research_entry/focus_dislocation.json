@@ -1,0 +1,55 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.focus_dislocation.title",
+  "column": 7,
+  "row": 4,
+  "icons": [
+    "focus:thaumictinkerer:dislocation"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.focus_dislocation.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.focus_dislocation.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/focus_dislocation"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:focus_flight"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

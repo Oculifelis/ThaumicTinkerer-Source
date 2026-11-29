@@ -1,0 +1,22 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua"
+    }
+  ],
+  "key": {
+    "C": "thaumaturgictinkerer:ichor_cloth"
+  },
+  "pattern": [
+    "CCC",
+    "C C"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorcloth_armor"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorcloth_helm"
+  },
+  "vis": 75
+}

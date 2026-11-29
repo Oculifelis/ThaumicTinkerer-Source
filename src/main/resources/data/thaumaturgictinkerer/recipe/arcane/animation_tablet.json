@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:ignis"
+    }
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "I": "minecraft:iron_ingot",
+    "C": "thaumaturge:mechanism_complex"
+  },
+  "pattern": [
+    "GIG",
+    "ICI"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:animation_tablet"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:animation_tablet"
+  },
+  "vis": 50
+}

@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 10
+    }
+  ],
+  "catalyst": "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+  "components": [
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed",
+    "thaumaturgictinkerer:soul_aspect_exanimis_condensed"
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumaturgictinkerer:summon"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:soul_aspect_exanimis_infused",
+    "count": 1
+  }
+}

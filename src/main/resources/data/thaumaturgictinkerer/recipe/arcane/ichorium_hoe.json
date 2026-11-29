@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "I": "thaumaturgictinkerer:ichorium_ingot",
+    "S": "thaumaturge:log_silverwood"
+  },
+  "pattern": [
+    "II",
+    " S",
+    " S"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:ichorium_hoe"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_hoe"
+  },
+  "vis": 100
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 64
+    }
+  ],
+  "catalyst": "minecraft:nether_star",
+  "components": [
+    "minecraft:diamond",
+    "thaumaturgictinkerer:shard_end",
+    "minecraft:ender_eye",
+    "thaumaturgictinkerer:shard_nether"
+  ],
+  "instability": 7,
+  "research": {
+    "entry": "thaumaturgictinkerer:ichor"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichor",
+    "count": 8
+  }
+}

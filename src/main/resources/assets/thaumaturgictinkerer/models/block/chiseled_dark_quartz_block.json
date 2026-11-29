@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "thaumaturgictinkerer:block/chiseled_dark_quartz_block",
+    "end": "thaumaturgictinkerer:block/chiseled_dark_quartz_block_top"
+  }
+}
