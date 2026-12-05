@@ -56,17 +56,6 @@ public final class TTComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> ABSORBING =
             COMPONENTS.registerComponentType("absorbing", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
 
-    /** Tome of Research Sharing: whose research it holds. */
-    public record SharedResearch(String owner, List<ResourceLocation> research) {
-        public static final Codec<SharedResearch> CODEC = RecordCodecBuilder.create(i -> i.group(
-                Codec.STRING.fieldOf("owner").forGetter(SharedResearch::owner),
-                ResourceLocation.CODEC.listOf().fieldOf("research").forGetter(SharedResearch::research)).apply(i, SharedResearch::new));
-    }
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SharedResearch>> SHARED_RESEARCH =
-            COMPONENTS.registerComponentType("shared_research", b -> b.persistent(SharedResearch.CODEC)
-                    .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(SharedResearch.CODEC)));
-
     /** On/off switch for the Talisman of Remedium and the Cursed Spirit's Blade's soul reaping. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> ACTIVE =
             COMPONENTS.registerComponentType("active", b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));

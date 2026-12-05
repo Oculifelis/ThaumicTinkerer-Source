@@ -7,7 +7,7 @@
   ],
   "key": {
     "I": {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     },
     "S": {
       "item": "thaumaturge:log_silverwood"

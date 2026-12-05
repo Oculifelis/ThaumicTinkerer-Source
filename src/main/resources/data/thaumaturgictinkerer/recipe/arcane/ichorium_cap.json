@@ -28,7 +28,7 @@
       "item": "thaumaturge:wand_cap_void"
     },
     "M": {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     }
   },
   "pattern": [

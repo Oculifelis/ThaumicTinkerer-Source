@@ -32,7 +32,7 @@
       "item": "thaumaturge:causality_collapser"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     },
     {
       "item": "thaumaturge:salis_mundus"
@@ -44,7 +44,7 @@
       "item": "thaumaturge:salis_mundus"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     }
   ],
   "instability": 8,

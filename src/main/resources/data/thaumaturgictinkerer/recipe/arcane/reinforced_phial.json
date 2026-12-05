@@ -18,7 +18,7 @@
       "item": "thaumaturge:mirrored_glass"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_nugget"
+      "tag": "c:nuggets/ichorium"
     }
   ],
   "research": {

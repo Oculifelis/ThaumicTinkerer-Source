@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     }
   ],
   "result": {

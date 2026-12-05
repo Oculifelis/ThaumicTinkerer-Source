@@ -31,7 +31,7 @@
   },
   "components": [
     {
-      "item": "thaumaturgictinkerer:ichorium_ingot"
+      "tag": "c:ingots/ichorium"
     },
     {
       "item": "thaumaturgictinkerer:ichor"
@@ -43,13 +43,13 @@
       "item": "minecraft:tnt"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_nugget"
+      "tag": "c:nuggets/ichorium"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_nugget"
+      "tag": "c:nuggets/ichorium"
     },
     {
-      "item": "thaumaturgictinkerer:ichorium_nugget"
+      "tag": "c:nuggets/ichorium"
     },
     {
       "item": "minecraft:diamond"

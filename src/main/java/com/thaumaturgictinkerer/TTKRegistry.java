@@ -56,7 +56,6 @@ import com.thaumaturgictinkerer.device.RepairerBlockEntity;
 import com.thaumaturgictinkerer.item.BrightNitorItem;
 import com.thaumaturgictinkerer.item.ImbuedFireItem;
 import com.thaumaturgictinkerer.item.XpTalismanItem;
-import com.thaumaturgictinkerer.item.ShareTomeItem;
 import com.thaumaturgictinkerer.enchant.EnchanterBlock;
 import com.thaumaturgictinkerer.enchant.EnchanterBlockEntity;
 import com.thaumaturgictinkerer.enchant.SpellClothRecipe;
@@ -231,7 +230,6 @@ public final class TTKRegistry {
             p -> p.durability(35).rarity(Rarity.UNCOMMON).setNoRepair());
     public static final DeferredItem<XpTalismanItem> XP_TALISMAN = item("xp_talisman", XpTalismanItem::new,
             p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<ShareTomeItem> SHARE_TOME = item("share_tome", ShareTomeItem::new, p -> p.stacksTo(1));
     public static final DeferredBlock<EnchanterBlock> ENCHANTER = block("enchanter", EnchanterBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(5f, 1200f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 7));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnchanterBlockEntity>> ENCHANTER_BE =

@@ -1,6 +1,6 @@
 # Thaumaturgic Tinkerer for Minecraft 1.21.1
 
-Same mod id (thaumaturgictinkerer), version (1.0.0) and features as the 26.1.2 build at the repo root. NeoForge 21.1.259,
+Same mod id (thaumaturgictinkerer), version (1.2.0) and features as the 26.1.2 build at the repo root. NeoForge 21.1.259,
 Thaumaturge 1.21.1 1.1.0, Curios 9.5.1, lithostitched 1.8.1. JEI 19.64 support kept.
 
 Same features. Nothing cut. What works differently underneath:
