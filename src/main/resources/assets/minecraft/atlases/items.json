@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "type": "thaumaturgictinkerer:recolour",
+      "source": "thaumaturge:item/focus_pouch",
+      "sprite": "thaumaturgictinkerer:item/ichor_pouch",
+      "fallback": "thaumaturgictinkerer:item_fallback/ichor_pouch",
+      "bands": [
+        { "saturation": [0.4, 1], "value": [0.62, 1], "ramp": ["#b87800", "#fcc600", "#ffe649", "#fff6b0"] },
+        { "ramp": ["#3a0c04", "#5e2204", "#8a3e00", "#b25e00", "#d87000", "#f08a10"] }
+      ]
+    },
+    {
+      "type": "thaumaturgictinkerer:recolour",
+      "source": "thaumaturge:item/scribing_tools",
+      "sprite": "thaumaturgictinkerer:item/infused_inkwell",
+      "fallback": "thaumaturgictinkerer:item_fallback/infused_inkwell",
+      "bands": [
+        { "value": [0, 0.3], "ramp": ["#160f20", "#271d34", "#3e2448", "#7a2a1c", "#be6500"] },
+        { "saturation": [0, 0.08], "ramp": ["#be6500", "#e2d6bf", "#f4ecdc", "#fffaf0"] },
+        { "hue": [0.95, 0.17], "saturation": [0.2, 1], "ramp": ["#a04500", "#e59300", "#ffd03b"] },
+        { "ramp": ["#352946", "#5a4a6c", "#8c7e9e", "#c8bcd8"] }
+      ]
+    }
+  ]
+}

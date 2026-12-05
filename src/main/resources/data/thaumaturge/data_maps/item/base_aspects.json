@@ -296,6 +296,24 @@
         "aspect": "thaumaturge:herba",
         "amount": 2
       }
+    ],
+    "thaumaturgictinkerer:ichorium_nugget": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 1
+      }
     ]
   }
 }

@@ -26,6 +26,9 @@ public final class ThaumaturgicTinkererClient {
             e.registerBlockEntityRenderer(TTKRegistry.ENCHANTER_BE.get(), ItemDisplayRenderer::new);
             e.registerEntityRenderer(com.thaumaturgictinkerer.kami.KamiRifts.PORTAL_RIFT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         });
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent e) -> e.register(
+                net.minecraft.resources.Identifier.fromNamespaceAndPath(ThaumaturgicTinkerer.MODID, "recolour"),
+                com.thaumaturgictinkerer.client.RecolourSource.CODEC));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> {
             e.register(com.thaumaturgictinkerer.kami.KamiGear.POUCH_MENU.get(), com.thaumaturgictinkerer.client.IchorPouchScreen::new);
             e.register(com.thaumaturgictinkerer.kami.KamiGear.GATE_MENU.get(), com.thaumaturgictinkerer.client.WarpGateScreen::new);

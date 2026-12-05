@@ -23,7 +23,7 @@
   "key": {
     "I": "thaumaturgictinkerer:ichor",
     "C": "thaumaturge:wand_cap_void",
-    "M": "thaumaturgictinkerer:ichorium_ingot"
+    "M": "#c:ingots/ichorium"
   },
   "pattern": [
     "ICI",

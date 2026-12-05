@@ -23,11 +23,11 @@
     "thaumaturge:causality_collapser",
     "thaumaturge:primordial_pearl",
     "thaumaturge:causality_collapser",
-    "thaumaturgictinkerer:ichorium_ingot",
+    "#c:ingots/ichorium",
     "thaumaturge:salis_mundus",
     "thaumaturge:wand_rod_silverwood",
     "thaumaturge:salis_mundus",
-    "thaumaturgictinkerer:ichorium_ingot"
+    "#c:ingots/ichorium"
   ],
   "instability": 8,
   "research": {

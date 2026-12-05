@@ -24,13 +24,13 @@
   ],
   "catalyst": "thaumaturgictinkerer:ichorium_shovel",
   "components": [
-    "thaumaturgictinkerer:ichorium_ingot",
+    "#c:ingots/ichorium",
     "thaumaturgictinkerer:ichor",
     "thaumaturge:elemental_shovel",
     "minecraft:tnt",
-    "thaumaturgictinkerer:ichorium_nugget",
-    "thaumaturgictinkerer:ichorium_nugget",
-    "thaumaturgictinkerer:ichorium_nugget",
+    "#c:nuggets/ichorium",
+    "#c:nuggets/ichorium",
+    "#c:nuggets/ichorium",
     "minecraft:diamond",
     "thaumaturge:focus_3",
     "thaumaturgictinkerer:ichor_cloth"

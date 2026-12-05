@@ -18,13 +18,19 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /** The Osmotic Enchanter: a low table. A wand click starts the enchanting; see {@link EnchanterBlockEntity}. */
 public class EnchanterBlock extends DisplayBlock {
     public static final MapCodec<EnchanterBlock> CODEC = simpleCodec(EnchanterBlock::new);
-    private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
+    private static final VoxelShape SHAPE = Shapes.or(
+            Block.box(0, 0, 0, 16, 6, 16),
+            Block.box(3, 6, 3, 13, 8, 13),
+            Block.box(0, 6, 0, 3, 12, 3), Block.box(13, 6, 0, 16, 12, 3),
+            Block.box(0, 6, 13, 3, 12, 16), Block.box(13, 6, 13, 16, 12, 16),
+            Block.box(6, 9, 6, 10, 14, 10));
 
     public EnchanterBlock(Properties properties) {
         super(properties);

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "thaumaturgictinkerer:ichorium_ingot"
+    "#c:ingots/ichorium"
   ],
   "result": {
     "count": 9,

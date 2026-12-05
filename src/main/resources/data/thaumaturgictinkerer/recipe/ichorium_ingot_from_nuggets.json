@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "N": "thaumaturgictinkerer:ichorium_nugget"
+    "N": "#c:nuggets/ichorium"
   },
   "pattern": [
     "NNN",
