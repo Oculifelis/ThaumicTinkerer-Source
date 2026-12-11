@@ -14,7 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
- * Save/load round trips of the Enchanter work cycle and the Dynamism Tablet mode, run once the dev server has started
+ * Save/load round trips of the Enchanter work cycle and the Dynamism Tablet mode, plus Vein drops, run once the dev server has started
  * when the JVM has {@code -Dthaumaturgictinkerer.selftest=true} (only the Gradle server run sets it). Logs one
  * {@code SELFTEST PASS} or {@code SELFTEST FAIL} line per check.
  */
@@ -26,8 +26,61 @@ final class SelfTest {
 
     static void register() {
         if (Boolean.getBoolean("thaumaturgictinkerer.selftest")) {
-            NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> run(e.getServer().registryAccess()));
+            NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
+                run(e.getServer().registryAccess());
+                vein(e.getServer());
+                if (Boolean.getBoolean("thaumaturgictinkerer.selftest.exit")) {
+                    ThaumaturgicTinkerer.LOG.info("SELFTEST DONE, stopping the server");
+                    e.getServer().halt(false);
+                }
+            });
         }
+    }
+
+    /**
+     * Vein breaks each block as the casting player. The wand in hand is no pickaxe, so ores must still drop their
+     * pickaxe loot; logs drop as before; a silk touch pickaxe in hand keeps its enchantment.
+     */
+    private static void vein(net.minecraft.server.MinecraftServer server) {
+        try {
+            net.minecraft.server.level.ServerLevel level = server.overworld();
+            var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+            var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+            veinCase(level, player, "vein_iron_ore", net.minecraft.world.level.block.Blocks.IRON_ORE,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK), net.minecraft.world.item.Items.RAW_IRON);
+            veinCase(level, player, "vein_coal_ore", net.minecraft.world.level.block.Blocks.COAL_ORE,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK), net.minecraft.world.item.Items.COAL);
+            veinCase(level, player, "vein_deepslate_iron_ore", net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE,
+                    net.minecraft.world.item.ItemStack.EMPTY, net.minecraft.world.item.Items.RAW_IRON);
+            veinCase(level, player, "vein_oak_log", net.minecraft.world.level.block.Blocks.OAK_LOG,
+                    new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK), net.minecraft.world.item.Items.OAK_LOG);
+            var silk = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+            silk.enchant(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                    .getOrThrow(Enchantments.SILK_TOUCH), 1);
+            veinCase(level, player, "vein_silk_touch", net.minecraft.world.level.block.Blocks.IRON_ORE, silk,
+                    net.minecraft.world.item.Items.IRON_ORE);
+            player.setItemInHand(hand, net.minecraft.world.item.ItemStack.EMPTY);
+        } catch (Exception ex) {
+            ThaumaturgicTinkerer.LOG.error("SELFTEST FAIL vein crashed", ex);
+        }
+    }
+
+    private static void veinCase(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
+            String name, net.minecraft.world.level.block.Block block, net.minecraft.world.item.ItemStack held,
+            net.minecraft.world.item.Item expected) {
+        BlockPos pos = new BlockPos(0, 250, 0);
+        var box = new net.minecraft.world.phys.AABB(pos).inflate(3);
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box).forEach(net.minecraft.world.entity.Entity::discard);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, held.copy());
+        level.setBlock(pos, block.defaultBlockState(), 3);
+        boolean broken = com.thaumaturgictinkerer.spell.VeinEffect.breakVeinBlock(level, pos, player);
+        var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box);
+        int count = drops.stream().filter(e -> e.getItem().is(expected)).mapToInt(e -> e.getItem().getCount()).sum();
+        boolean gone = level.getBlockState(pos).isAir();
+        check(name, broken && gone && count > 0, "broken=" + broken + " air=" + gone + " " + expected + " x" + count
+                + " drops=" + drops.stream().map(e -> e.getItem().toString()).toList());
+        drops.forEach(net.minecraft.world.entity.Entity::discard);
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
     }
 
     private static void check(String name, boolean ok, String detail) {
