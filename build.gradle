@@ -59,6 +59,10 @@ neoForge {
             gameDirectory = project.file('run/server')
             programArgument '--nogui'
             systemProperty 'thaumaturgictinkerer.selftest', 'true'
+            // -PselftestExit stops the server once the self test has logged (unattended test runs)
+            if (project.hasProperty('selftestExit')) {
+                systemProperty 'thaumaturgictinkerer.selftest.exit', 'true'
+            }
         }
         configureEach {
             systemProperty 'forge.logging.markers', ''

@@ -18,7 +18,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -78,7 +81,7 @@ public final class VeinEffect extends AbstractEffectBehavior {
             if (!level.getBlockState(pos).is(kind.getBlock()) || !ctx.budget().claim(pos)) {
                 continue;
             }
-            boolean done = ctx.caster() instanceof ServerPlayer player ? player.gameMode.destroyBlock(pos) : level.destroyBlock(pos, true, ctx.caster());
+            boolean done = ctx.caster() instanceof ServerPlayer player ? breakVeinBlock(level, pos, player) : level.destroyBlock(pos, true, ctx.caster());
             if (!done) {
                 continue;
             }
@@ -93,5 +96,19 @@ public final class VeinEffect extends AbstractEffectBehavior {
         if (broken > 0) {
             SpellUtil.play(ctx, sound, start.getCenter(), 0.8F, 1.0F);
         }
+    }
+
+    /** Preserves player claim/event checks while ensuring pickaxe-gated ores drop survival loot when cast with a wand. */
+    public static boolean breakVeinBlock(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        BlockState state = level.getBlockState(pos);
+        boolean needsFallbackDrops = !player.isCreative() && state.requiresCorrectToolForDrops() && !player.hasCorrectToolForDrops(state);
+        BlockEntity be = needsFallbackDrops ? level.getBlockEntity(pos) : null;
+        if (!player.gameMode.destroyBlock(pos)) {
+            return false;
+        }
+        if (needsFallbackDrops) {
+            Block.dropResources(state, level, pos, be, player, new ItemStack(Items.NETHERITE_PICKAXE));
+        }
+        return true;
     }
 }
