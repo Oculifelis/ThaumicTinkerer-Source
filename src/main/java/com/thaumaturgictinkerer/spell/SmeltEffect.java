@@ -67,7 +67,8 @@ public final class SmeltEffect extends AbstractEffectBehavior {
             return;
         }
         ItemStack result = recipe.get().value().assemble(input);
-        if (result.getItem() instanceof BlockItem block) {
+        if (result.getCount() == 1 && result.isComponentsPatchEmpty() && result.getItem() instanceof BlockItem block
+                && block.getBlock().defaultBlockState().canSurvive(level, pos)) {
             level.setBlockAndUpdate(pos, block.getBlock().defaultBlockState());
         } else {
             level.removeBlock(pos, false);

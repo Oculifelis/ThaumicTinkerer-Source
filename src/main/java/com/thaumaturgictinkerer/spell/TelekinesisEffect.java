@@ -54,11 +54,22 @@ public final class TelekinesisEffect extends AbstractEffectBehavior {
         Vec3 at = SpellUtil.point(ctx, target, reach);
         double r = radius + ctx.state().get(SpellStats.RADIUS);
         Vec3 home = caster.position().add(0, 1, 0);
+        if (caster.isShiftKeyDown()) {
+            var hit = SpellUtil.block(ctx, target, reach);
+            if (hit.isEmpty()) return;
+            var face = hit.get().getDirection();
+            home = hit.get().getLocation().add(Vec3.atLowerCornerOf(face.getUnitVec3i()).scale(0.18));
+            if (face == net.minecraft.core.Direction.UP
+                    && ctx.level().getBlockState(hit.get().getBlockPos()).getBlock() instanceof net.minecraft.world.level.block.HopperBlock) {
+                home = Vec3.atBottomCenterOf(hit.get().getBlockPos().above()).add(0, 0.15, 0);
+            }
+            at = home;
+        }
         for (Entity loose : ctx.level().getEntitiesOfClass(Entity.class, new AABB(at, at).inflate(r),
                 e -> e instanceof ItemEntity || e instanceof ExperienceOrb)) {
             Vec3 to = home.subtract(loose.position());
-            if (to.lengthSqr() > 1) {
-                loose.setDeltaMovement(to.normalize().scale(pullSpeed));
+            if (to.lengthSqr() > 0.01) {
+                loose.setDeltaMovement(to.normalize().scale(Math.min(pullSpeed, to.length())));
                 loose.hurtMarked = true;
             }
         }

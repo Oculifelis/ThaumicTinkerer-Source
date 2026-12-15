@@ -30,18 +30,31 @@ public class AwakenedShovelItem extends ShovelItem implements AwakenedTools.Awak
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return super.use(level, player, hand);
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
-        return InteractionResult.SUCCESS;
+    public InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return AwakenedArts.use(player, hand, AwakenedArts.Art.SHOVEL);
+    }
+
+    @Override
+    public void onUseTick(net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, ItemStack stack, int remaining) {
+        AwakenedArts.preview(stack, user, getUseDuration(stack, user) - remaining, AwakenedArts.Art.SHOVEL);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user) { return 72000; }
+
+    @Override
+    public net.minecraft.world.item.ItemUseAnimation getUseAnimation(ItemStack stack) { return net.minecraft.world.item.ItemUseAnimation.BOW; }
+
+    @Override
+    public boolean releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, int remaining) {
+        return AwakenedArts.release(stack, user, getUseDuration(stack,user) - remaining, AwakenedArts.Art.SHOVEL);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
-            return use(context.getLevel(), context.getPlayer(), context.getHand());
+            if (context.getLevel() instanceof net.minecraft.server.level.ServerLevel) AwakenedTools.cycle(context.getPlayer(), context.getItemInHand(), kind());
+            return InteractionResult.SUCCESS;
         }
         return super.useOn(context);
     }
@@ -55,5 +68,6 @@ public class AwakenedShovelItem extends ShovelItem implements AwakenedTools.Awak
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
         AwakenedTools.tooltip(stack, kind(), lines);
+        lines.accept(AwakenedArts.label(stack, AwakenedArts.Art.SHOVEL));
     }
 }

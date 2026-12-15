@@ -53,7 +53,7 @@ public final class XpDrainEffect extends AbstractEffectBehavior {
         if (index > 0 || !(ctx.caster() instanceof Player player)) {
             return;
         }
-        if (player.totalExperience < xp && !player.hasInfiniteMaterials()) {
+        if (spendableXp(player) < xp && !player.hasInfiniteMaterials()) {
             return;
         }
         ItemStack wand = ItemStack.EMPTY;
@@ -76,5 +76,13 @@ public final class XpDrainEffect extends AbstractEffectBehavior {
             player.giveExperiencePoints(-xp);
         }
         ctx.level().playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.3F, 0.6F);
+    }
+
+    private static int spendableXp(Player player) {
+        int lvl = player.experienceLevel;
+        int atLevel = lvl <= 16 ? lvl * (lvl + 6)
+                : lvl <= 31 ? (5 * lvl * lvl - 81 * lvl + 720) / 2
+                : (9 * lvl * lvl - 325 * lvl + 4440) / 2;
+        return atLevel + Math.round(player.experienceProgress * player.getXpNeededForNextLevel());
     }
 }

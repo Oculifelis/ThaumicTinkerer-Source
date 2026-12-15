@@ -67,7 +67,8 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
         }
     }
 
-    private int selected;
+    private int selected; // Legacy saves store only a list index.
+    private ResourceKey<Enchantment> selectedKey;
     private Phase phase = Phase.IDLE;
     // WORKING only, all saved with the phase (the level is already paid for): ticks left, the enchantment, the pillars.
     private int working;
@@ -89,7 +90,7 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
     }
 
     /** Enchantments that could take one more level on the held item. */
-    private List<Holder.Reference<Enchantment>> options() {
+    List<Holder.Reference<Enchantment>> options() {
         List<Holder.Reference<Enchantment>> out = new ArrayList<>();
         if (level == null || held.isEmpty()) {
             return out;
@@ -123,11 +124,15 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
 
     private Holder.@Nullable Reference<Enchantment> choice() {
         List<Holder.Reference<Enchantment>> options = options();
+        if (selectedKey != null) {
+            return options.stream().filter(h -> h.key().equals(selectedKey)).findFirst().orElse(null);
+        }
         return options.isEmpty() ? null : options.get(Math.floorMod(selected, options.size()));
     }
 
     @Override
     public Component cycle() {
+        selectedKey = null;
         selected++;
         setChanged();
         return describe();
@@ -138,6 +143,24 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
         if (h == null) {
             return Component.translatable("message.thaumaturgictinkerer.enchanter.nothing");
         }
+        return describe(h);
+    }
+
+    boolean select(ResourceKey<Enchantment> key) {
+        if (phase != Phase.IDLE) return false;
+        var available = options();
+        for (int i = 0; i < available.size(); i++) {
+            if (available.get(i).key().equals(key)) {
+                selected = i;
+                selectedKey = key;
+                setChanged();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    Component describe(Holder.Reference<Enchantment> h) {
         int next = EnchantmentHelper.getItemEnchantmentLevel(h, held) + 1;
         MutableComponent out = Enchantment.getFullname(h, next).copy().withStyle(ChatFormatting.LIGHT_PURPLE).append(":");
         cost(h.getData(TTDataMaps.ENCHANTER_COST), next).forEach((k, v) ->
@@ -152,7 +175,8 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
         }
         Holder.Reference<Enchantment> h = choice();
         if (h == null) {
-            player.sendOverlayMessage(Component.translatable("message.thaumaturgictinkerer.enchanter.nothing"));
+            player.sendOverlayMessage(Component.translatable(selectedKey != null && !options().isEmpty()
+                    ? "menu.thaumaturgictinkerer.enchanter" : "message.thaumaturgictinkerer.enchanter.nothing"));
             return;
         }
         if (!findPillars()) {
@@ -247,6 +271,7 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        selectedKey = input.read("selected_key", ResourceKey.codec(Registries.ENCHANTMENT)).orElse(null);
         selected = input.getIntOr("selected", 0);
         phase = Phase.byName(input.getStringOr("phase", Phase.IDLE.serialName()));
         pillarTops.clear();
@@ -267,6 +292,7 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("selected", selected);
+        output.storeNullable("selected_key", ResourceKey.codec(Registries.ENCHANTMENT), selectedKey);
         output.putString("phase", phase.serialName());
         if (phase == Phase.WORKING) {
             output.putInt("working", working);

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumaturgictinkerer:root_crystal",
+    "thaumaturgictinkerer:warp_gate",
+    "thaumaturgictinkerer:ichor_block",
+    "thaumaturgictinkerer:ichorium_block"
+  ]
+}

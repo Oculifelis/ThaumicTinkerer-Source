@@ -17,6 +17,8 @@ repositories {
 }
 
 dependencies {
+    // Optional published tool APIs used only by their installed adapters.
+    compileOnly files('libs/hephaestus_tools-neoforge-26.1.2-1.0.14.jar')
     // Local copies of the jars installed in the Simply NeoForged instance (not committed, see libs/README.md).
     implementation files('libs/thaumaturge-26.1.2-NeoForge-1.1.0.jar')
     // JEI is optional: compat/TTJeiPlugin only loads when JEI finds it.

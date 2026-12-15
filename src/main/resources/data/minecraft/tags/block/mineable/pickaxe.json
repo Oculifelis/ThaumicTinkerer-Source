@@ -11,10 +11,8 @@
     "thaumaturgictinkerer:essentia_funnel",
     "thaumaturgictinkerer:remote_placer",
     "thaumaturgictinkerer:repairer",
-    "thaumaturgictinkerer:root_crystal",
     "thaumaturgictinkerer:summon_tablet",
     "thaumaturgictinkerer:transvector_dislocator",
-    "thaumaturgictinkerer:transvector_interface",
-    "thaumaturgictinkerer:warp_gate"
+    "thaumaturgictinkerer:transvector_interface"
   ]
 }

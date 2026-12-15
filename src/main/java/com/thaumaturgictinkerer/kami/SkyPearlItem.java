@@ -16,7 +16,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
 /**
- * Sky Pearl (TT ItemSkyPearl): use it on a warp gate to bind it there, sneak-use it in the air to clear it. Bound pearls
+ * Sky Pearl (TT ItemSkyPearl): sneak-use it on a warp gate to bind it there, sneak-use it in the air to clear it. Bound pearls
  * go into another gate's slots to make destinations, or sit in the hotbar for the Focus of Recall.
  */
 public class SkyPearlItem extends Item {
@@ -26,19 +26,32 @@ public class SkyPearlItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (!context.getLevel().getBlockState(context.getClickedPos()).is(TTKRegistry.WARP_GATE.get()) || context.getPlayer() == null
-                || context.getPlayer().isShiftKeyDown()) {
+        Player player = context.getPlayer();
+        Level level = context.getLevel();
+        if (player == null || !player.isShiftKeyDown() || !level.getBlockState(context.getClickedPos()).is(TTKRegistry.WARP_GATE.get())) {
             return InteractionResult.PASS;
         }
-        context.getItemInHand().set(KamiGear.GATE_LINK.get(), GlobalPos.of(context.getLevel().dimension(), context.getClickedPos()));
-        context.getPlayer().sendOverlayMessage(Component.translatable("message.thaumaturgictinkerer.sky_pearl.bound"));
+        if (!level.isClientSide()) {
+            ItemStack pearl = context.getItemInHand();
+            String message = "message.thaumaturgictinkerer.sky_pearl.already_bound";
+            if (!pearl.has(KamiGear.GATE_LINK.get())) {
+                pearl.set(KamiGear.GATE_LINK.get(), GlobalPos.of(level.dimension(), context.getClickedPos()));
+                message = "message.thaumaturgictinkerer.sky_pearl.bound";
+            }
+            player.sendOverlayMessage(Component.translatable(message));
+        }
         return InteractionResult.SUCCESS;
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!player.isShiftKeyDown() || !stack.has(KamiGear.GATE_LINK.get())) {
+        GlobalPos gate = stack.get(KamiGear.GATE_LINK.get());
+        if (!player.isShiftKeyDown() && gate != null) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp) GatePassage.enter(sp, gate);
+            return InteractionResult.SUCCESS;
+        }
+        if (gate == null) {
             return InteractionResult.PASS;
         }
         stack.remove(KamiGear.GATE_LINK.get());

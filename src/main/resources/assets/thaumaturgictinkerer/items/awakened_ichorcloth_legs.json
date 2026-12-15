@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumaturgictinkerer:item/awakened_ichorcloth_legs"
+    "model": "thaumaturgictinkerer:item/awakened_ichorcloth_legs",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1
+      }
+    ]
   }
 }

@@ -1,8 +1,34 @@
 package com.thaumaturgictinkerer;
 
+import com.mojang.authlib.GameProfile;
+import com.thaumaturgictinkerer.kami.KamiGear;
+import com.thaumaturgictinkerer.kami.WarpGateMenu;
+import java.util.OptionalInt;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import com.thaumaturgictinkerer.compat.CropHarvest;
+import com.thaumaturgictinkerer.crops.CropGenes;
+import com.thaumaturgictinkerer.crops.InfusedGrainBlockEntity;
 import com.thaumaturgictinkerer.device.AnimationTabletBlockEntity;
 import com.thaumaturgictinkerer.enchant.EnchanterBlockEntity;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -27,13 +53,65 @@ final class SelfTest {
     static void register() {
         if (Boolean.getBoolean("thaumaturgictinkerer.selftest")) {
             NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> {
-                run(e.getServer().registryAccess());
+                run(e.getServer().overworld());
                 vein(e.getServer());
                 if (Boolean.getBoolean("thaumaturgictinkerer.selftest.exit")) {
                     ThaumaturgicTinkerer.LOG.info("SELFTEST DONE, stopping the server");
                     e.getServer().halt(false);
                 }
             });
+        }
+    }
+
+    private static void skyPearl(ServerLevel level) {
+        BlockPos first = new BlockPos(2, 290, 2);
+        BlockPos second = first.east();
+        if (!level.isEmptyBlock(first) || !level.isEmptyBlock(second)) {
+            check("sky_pearl_setup", false, "test positions occupied");
+            return;
+        }
+        try {
+            level.setBlockAndUpdate(first, TTKRegistry.WARP_GATE.get().defaultBlockState());
+            level.setBlockAndUpdate(second, TTKRegistry.WARP_GATE.get().defaultBlockState());
+            // FakePlayer skips menu opening. Capture the server menu without a network client.
+            var player = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "PearlTester")) {
+                @Override
+                public OptionalInt openMenu(MenuProvider provider, Consumer<RegistryFriendlyByteBuf> extraData) {
+                    containerMenu = provider.createMenu(1, getInventory(), this);
+                    return OptionalInt.of(1);
+                }
+            };
+            player.setGameMode(GameType.SURVIVAL);
+            player.setPos(Vec3.atCenterOf(first.above()));
+            var hand = InteractionHand.MAIN_HAND;
+            var pearl = new ItemStack(TTKRegistry.SKY_PEARL.get());
+            player.setItemInHand(hand, pearl);
+            var hitA = new BlockHitResult(Vec3.atCenterOf(first), Direction.UP, first, false);
+            var hitB = new BlockHitResult(Vec3.atCenterOf(second), Direction.UP, second, false);
+            var link = KamiGear.GATE_LINK.get();
+            GlobalPos destination = GlobalPos.of(level.dimension(), first);
+            player.setShiftKeyDown(true);
+            player.gameMode.useItemOn(player, level, pearl, hand, hitA);
+            check("sky_pearl_sneak_binds", destination.equals(pearl.get(link))
+                    && player.containerMenu == player.inventoryMenu, "link=" + pearl.get(link));
+            player.setShiftKeyDown(false);
+            player.gameMode.useItemOn(player, level, pearl, hand, hitB);
+            check("sky_pearl_open_preserves_link", destination.equals(pearl.get(link))
+                    && player.containerMenu instanceof WarpGateMenu menu && !menu.travel() && menu.getSlot(0).mayPlace(pearl),
+                    "menu=" + player.containerMenu + " link=" + pearl.get(link));
+            player.closeContainer();
+            player.setShiftKeyDown(true);
+            player.gameMode.useItemOn(player, level, pearl, hand, hitB);
+            check("sky_pearl_bound_sneak_preserves_link", destination.equals(pearl.get(link)), "link=" + pearl.get(link));
+            player.gameMode.useItem(player, level, pearl, hand);
+            check("sky_pearl_clear_in_air", !pearl.has(link), "link=" + pearl.get(link));
+            player.gameMode.useItemOn(player, level, pearl, hand, hitB);
+            check("sky_pearl_rebind_after_clear", GlobalPos.of(level.dimension(), second).equals(pearl.get(link)), "link=" + pearl.get(link));
+        } catch (Exception ex) {
+            ThaumaturgicTinkerer.LOG.error("SELFTEST FAIL sky_pearl interaction", ex);
+        } finally {
+            level.removeBlock(first, false);
+            level.removeBlock(second, false);
         }
     }
 
@@ -113,7 +191,29 @@ final class SelfTest {
         }
     }
 
-    private static void run(HolderLookup.Provider registries) {
+    private static void harvestAndAltar(ServerLevel level) {
+        CompoundTag genes = new CompoundTag();
+        genes.putInt("aer", -1);
+        genes.putInt("ignis", 3);
+        genes.putInt("ordo", Integer.MAX_VALUE);
+        genes.putInt("extra", 10);
+        var normalized = CropGenes.TENDENCIES_CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, genes).getOrThrow();
+        check("crop_gene_budget", normalized.equals(Map.of("ignis", 3, "ordo", 47)), normalized.toString());
+
+        var aer = CropGenes.aspect(level, InfusedGrainBlockEntity.DEFAULT).orElseThrow();
+        var entry = new TTDataMaps.CropLoot(Items.WHEAT, 2, Integer.MAX_VALUE, Optional.empty());
+        List<CropHarvest> pages = CropHarvest.pages(level, aer, Collections.nCopies(6, entry));
+        check("harvest_page_overflow", pages.size() == 2 && pages.get(0).loot().size() == 5
+                && pages.get(1).loot().size() == 1 && pages.get(1).loot().get(0).getCount() == 2
+                && pages.stream().allMatch(page -> page.totalWeight() == 6L * Integer.MAX_VALUE),
+                "pages=" + pages.size());
+        var shape = TTKRegistry.SUMMON.get().defaultBlockState().getRenderShape();
+        check("summon_render", shape == RenderShape.MODEL, shape.toString());
+    }
+
+    private static void run(ServerLevel level) {
+        if (TTConfig.kami()) skyPearl(level);
+        HolderLookup.Provider registries = level.registryAccess();
         try {
             EnchanterBlockEntity idle = enchanter(POS);
             EnchanterBlockEntity idleBack = roundTrip(registries, idle, SelfTest::enchanter);
@@ -133,7 +233,8 @@ final class SelfTest {
                 check("tablet_roundtrip_" + m.serialName(), t.snapshot().equals(back.snapshot()), back.snapshot());
             }
             legacy(registries);
-            gaze();
+            if (TTConfig.kami()) gaze();
+            harvestAndAltar(level);
         } catch (Exception ex) {
             ThaumaturgicTinkerer.LOG.error("SELFTEST FAIL crashed", ex);
         }
@@ -165,23 +266,26 @@ final class SelfTest {
                 net.minecraft.nbt.TagParser.parseCompoundFully("{id:\"thaumictinkerer:repairer\"}"), registries);
         check("legacy_block_entity", be != null, String.valueOf(be));
 
-        var hoe = net.minecraft.world.item.ItemStack.CODEC.parse(ops, net.minecraft.nbt.TagParser.parseCompoundFully(
-                "{id:\"thaumictinkerer:ichorium_hoe\",count:1,components:{\"thaumictinkerer:hoe_mode\":\"mutate\","
-                        + "\"minecraft:enchantments\":{\"thaumictinkerer:vampirism\":2}}}"));
-        check("legacy_item", hoe.result().map(st -> st.getItem() == TTKRegistry.ICHORIUM_HOE.get()
-                && st.get(com.thaumaturgictinkerer.kami.KamiData.HOE_MODE.get()) == com.thaumaturgictinkerer.kami.KamiData.HoeMode.MUTATE
-                && !st.getEnchantments().isEmpty()).orElse(false), String.valueOf(hoe.result().map(st -> st.getComponents()).orElse(null)) + " " + hoe.error().map(Object::toString).orElse(""));
+        // KAMI items, foci and the Bedrock dimension exist only with the kami switch on.
+        if (TTConfig.kami()) {
+            var hoe = net.minecraft.world.item.ItemStack.CODEC.parse(ops, net.minecraft.nbt.TagParser.parseCompoundFully(
+                    "{id:\"thaumictinkerer:ichorium_hoe\",count:1,components:{\"thaumictinkerer:hoe_mode\":\"mutate\","
+                            + "\"minecraft:enchantments\":{\"thaumictinkerer:vampirism\":2}}}"));
+            check("legacy_item", hoe.result().map(st -> st.getItem() == TTKRegistry.ICHORIUM_HOE.get()
+                    && st.get(com.thaumaturgictinkerer.kami.KamiData.HOE_MODE.get()) == com.thaumaturgictinkerer.kami.KamiData.HoeMode.MUTATE
+                    && !st.getEnchantments().isEmpty()).orElse(false), String.valueOf(hoe.result().map(st -> st.getComponents()).orElse(null)) + " " + hoe.error().map(Object::toString).orElse(""));
 
-        var focus = net.minecraft.world.item.ItemStack.CODEC.parse(ops, net.minecraft.nbt.TagParser.parseCompoundFully(
-                "{id:\"thaumaturge:focus_2\",count:1,components:{\"thaumaturge:spell\":{style:\"instant\","
-                        + "root:{part:\"thaumaturge:origin\",children:[{part:\"thaumictinkerer:shadowbeam\"}]}}}}"));
-        check("legacy_focus", focus.result().map(st -> st.getComponents().keySet().stream()
-                .anyMatch(t -> String.valueOf(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(t)).equals("thaumaturge:spell")))
-                .orElse(false), focus.error().map(Object::toString).orElse("decoded"));
+            var focus = net.minecraft.world.item.ItemStack.CODEC.parse(ops, net.minecraft.nbt.TagParser.parseCompoundFully(
+                    "{id:\"thaumaturge:focus_2\",count:1,components:{\"thaumaturge:spell\":{style:\"instant\","
+                            + "root:{part:\"thaumaturge:origin\",children:[{part:\"thaumictinkerer:shadowbeam\"}]}}}}"));
+            check("legacy_focus", focus.result().map(st -> st.getComponents().keySet().stream()
+                    .anyMatch(t -> String.valueOf(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(t)).equals("thaumaturge:spell")))
+                    .orElse(false), focus.error().map(Object::toString).orElse("decoded"));
 
-        check("legacy_dimension", registries.lookupOrThrow(net.minecraft.core.registries.Registries.LEVEL_STEM)
-                .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LEVEL_STEM,
-                        ThaumaturgicTinkerer.legacyId("bedrock"))).isPresent(), "thaumictinkerer:bedrock");
+            check("legacy_dimension", registries.lookupOrThrow(net.minecraft.core.registries.Registries.LEVEL_STEM)
+                    .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LEVEL_STEM,
+                            ThaumaturgicTinkerer.legacyId("bedrock"))).isPresent(), "thaumictinkerer:bedrock");
+        }
 
         // Research saved under the old ids moves to the new ones on login (LegacyIds.migrate).
         var k = new com.leclowndu93150.thaumaturge.content.research.PlayerKnowledge();

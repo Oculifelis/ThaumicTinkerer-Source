@@ -30,11 +30,14 @@ public class AwakenedSwordItem extends Item implements AwakenedTools.Awakened {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return super.use(level, player, hand);
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
+    public InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return AwakenedArts.use(player, hand, AwakenedArts.Art.SWORD);
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (context.getPlayer() == null || !context.getPlayer().isShiftKeyDown()) return super.useOn(context);
+        if (context.getLevel() instanceof net.minecraft.server.level.ServerLevel) AwakenedTools.cycle(context.getPlayer(), context.getItemInHand(), kind());
         return InteractionResult.SUCCESS;
     }
 
@@ -73,5 +76,6 @@ public class AwakenedSwordItem extends Item implements AwakenedTools.Awakened {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
         AwakenedTools.tooltip(stack, kind(), lines);
+        lines.accept(AwakenedArts.label(stack, AwakenedArts.Art.SWORD));
     }
 }

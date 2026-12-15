@@ -4,11 +4,9 @@ import com.leclowndu93150.thaumaturge.api.items.IVisDiscountGear;
 import com.leclowndu93150.thaumaturge.api.items.IWarpingGear;
 import com.thaumaturgictinkerer.TTComponents;
 import com.thaumaturgictinkerer.ThaumaturgicTinkerer;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -45,8 +43,7 @@ import net.minecraft.world.phys.Vec3;
 public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGear {
     private static final Identifier STEP = ThaumaturgicTinkerer.id("awakened_boots_step");
     private static final Identifier SPEED = ThaumaturgicTinkerer.id("awakened_boots_speed");
-    /** Players this armour has allowed to fly, so flight can be taken back when the chest comes off. */
-    private static final Set<UUID> FLYING = new HashSet<>();
+    private static final Identifier FLIGHT = ThaumaturgicTinkerer.id("awakened_chest_flight");
 
     private final ArmorType type;
     private final boolean awakened;
@@ -55,6 +52,20 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
         super(properties);
         this.type = type;
         this.awakened = awakened;
+    }
+
+    private static final Identifier JUMP = ThaumaturgicTinkerer.id("awakened_boots_jump");
+    private static final Identifier SWIM = ThaumaturgicTinkerer.id("awakened_boots_swim");
+    private static final java.util.Set<Player> AIR_JUMP_USED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    public static void airJump(net.minecraft.server.level.ServerPlayer player) {
+        if (!activeIn(player, EquipmentSlot.LEGS) || player.onGround() || player.isSpectator() || !player.isAlive()
+                || player.getAbilities().flying || player.isPassenger() || player.isInWater() || player.isInLava()
+                || player.isFallFlying() || !AIR_JUMP_USED.add(player)) return;
+        Vec3 velocity = player.getDeltaMovement();
+        player.setDeltaMovement(velocity.x, Math.max(0.52, velocity.y), velocity.z);
+        player.fallDistance = 0;
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(player));
     }
 
     public static boolean active(ItemStack stack) {
@@ -106,13 +117,23 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
         }
     }
 
+    static void rejectDebuff(MobEffectEvent.Applicable event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        var effect = event.getEffectInstance().getEffect();
+        boolean legs = activeIn(player, EquipmentSlot.LEGS) && (effect.equals(MobEffects.POISON) || effect.equals(MobEffects.WITHER));
+        boolean boots = activeIn(player, EquipmentSlot.FEET) && effect.equals(MobEffects.SLOWNESS);
+        if (legs || boots) event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+
     /** Called every player tick on the server. */
     static void tick(Player player, ServerLevel level) {
         boolean helm = activeIn(player, EquipmentSlot.HEAD);
         boolean chest = activeIn(player, EquipmentSlot.CHEST);
         boolean legs = activeIn(player, EquipmentSlot.LEGS);
         boolean boots = activeIn(player, EquipmentSlot.FEET);
+        if (player.onGround()) AIR_JUMP_USED.remove(player);
         if (helm) {
+            if (level.getMaxLocalRawBrightness(player.blockPosition()) < 8) refresh(player, MobEffects.NIGHT_VISION, 0, 260);
             if (player.isEyeInFluid(FluidTags.WATER)) {
                 player.setAirSupply(player.getMaxAirSupply());
                 refresh(player, MobEffects.NIGHT_VISION, 0, 260);
@@ -124,11 +145,14 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
                 player.heal(1);
             }
         }
-        flight(player, chest);
+        modifier(player.getAttribute(net.neoforged.neoforge.common.NeoForgeMod.CREATIVE_FLIGHT), FLIGHT,
+                chest ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         if (chest) {
             deflect(player, level);
         }
         if (legs) {
+            player.removeEffect(MobEffects.POISON);
+            player.removeEffect(MobEffects.WITHER);
             refresh(player, MobEffects.FIRE_RESISTANCE, 0, 40);
             if (player.isOnFire() && player.tickCount % 5 == 0) {
                 player.heal(0.5f);
@@ -137,7 +161,10 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
         modifier(player.getAttribute(Attributes.STEP_HEIGHT), STEP, boots && !player.isShiftKeyDown() ? 0.4 : 0,
                 AttributeModifier.Operation.ADD_VALUE);
         modifier(player.getAttribute(Attributes.MOVEMENT_SPEED), SPEED, boots ? 0.25 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        modifier(player.getAttribute(Attributes.JUMP_STRENGTH), JUMP, boots ? 0.35 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        modifier(player.getAttribute(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED), SWIM, boots ? 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (boots) {
+            player.removeEffect(MobEffects.SLOWNESS);
             refresh(player, MobEffects.HASTE, 1, 40);
             BlockPos below = player.getOnPos();
             if (player.onGround() && level.getBlockState(below).is(Blocks.DIRT) && level.getBlockState(below.above()).isAir()) {
@@ -162,23 +189,6 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
             attribute.removeModifier(id);
         } else if (amount != 0 && !has) {
             attribute.addTransientModifier(new AttributeModifier(id, amount, op));
-        }
-    }
-
-    private static void flight(Player player, boolean chest) {
-        if (player.isCreative() || player.isSpectator()) {
-            FLYING.remove(player.getUUID());
-            return;
-        }
-        var abilities = player.getAbilities();
-        if (chest && !abilities.mayfly) {
-            abilities.mayfly = true;
-            FLYING.add(player.getUUID());
-            player.onUpdateAbilities();
-        } else if (!chest && FLYING.remove(player.getUUID())) {
-            abilities.mayfly = false;
-            abilities.flying = false;
-            player.onUpdateAbilities();
         }
     }
 

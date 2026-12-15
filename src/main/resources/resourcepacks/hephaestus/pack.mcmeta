@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Ichorium materials and casting for hephaestus",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": [
+      101,
+      1
+    ]
+  }
+}

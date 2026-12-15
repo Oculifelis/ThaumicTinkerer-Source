@@ -67,9 +67,15 @@ public class DislocatorBlockEntity extends TransvectorBlockEntity {
         cooldown = 10;
     }
 
+    public static boolean isImmovable(ServerLevel level, BlockPos pos, BlockState state) {
+        return state.getDestroySpeed(level, pos) < 0 || state.is(IMMOVABLE)
+                || state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || state.hasProperty(BlockStateProperties.BED_PART);
+    }
+
     private static boolean movable(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.getDestroySpeed(level, pos) >= 0 && !state.is(IMMOVABLE) && !(state.getBlock() instanceof DislocatorBlock);
+        return !isImmovable(level, pos, state) && !(state.getBlock() instanceof DislocatorBlock);
     }
 
     public static final net.minecraft.tags.TagKey<Block> IMMOVABLE =

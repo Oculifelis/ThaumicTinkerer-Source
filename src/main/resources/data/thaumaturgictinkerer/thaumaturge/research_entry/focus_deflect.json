@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgictinkerer.focus_deflect.stage_1",
-      "recipes": [
-        "thaumaturgictinkerer:infusion/focus_deflect"
-      ]
+      "recipes": []
     }
   ],
   "parents": [

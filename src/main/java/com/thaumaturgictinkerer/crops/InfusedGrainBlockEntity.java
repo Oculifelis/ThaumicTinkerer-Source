@@ -3,6 +3,7 @@ package com.thaumaturgictinkerer.crops;
 import com.thaumaturgictinkerer.TTKRegistry;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -41,7 +42,7 @@ public class InfusedGrainBlockEntity extends BlockEntity {
 
     public void set(Identifier aspect, Map<String, Integer> tendencies) {
         this.aspect = aspect;
-        this.tendencies = new HashMap<>(tendencies);
+        this.tendencies = CropGenes.normalizeGenes(tendencies);
         setChanged();
     }
 
@@ -73,7 +74,7 @@ public class InfusedGrainBlockEntity extends BlockEntity {
             if (CropGenes.isPrimal(level, other.aspect)) {
                 // A primal neighbour lends its own aspect, up to 5 points of it.
                 gained = other.aspect.getPath();
-                if (CropGenes.get(be.tendencies, gained) >= 5) {
+                if (!List.of(CropGenes.PRIMALS).contains(gained) || CropGenes.get(be.tendencies, gained) >= 5) {
                     continue;
                 }
             } else {

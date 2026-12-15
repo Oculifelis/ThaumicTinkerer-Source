@@ -16,13 +16,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 /**
  * Shared behaviour of the four awakened Ichorium tools (TT ItemIchoriumPickAdv and friends). Sneak-use cycles the
@@ -93,10 +91,43 @@ public final class AwakenedTools {
         } finally {
             BREAKING.set(false);
         }
-        AABB around = new AABB(pos).inflate(mode == 2 ? 12 : 3);
-        for (ItemEntity drop : server.getEntitiesOfClass(ItemEntity.class, around, e -> e.getAge() < 5)) {
-            drop.setPos(player.getX(), player.getY(), player.getZ());
-            drop.setNoPickUpDelay();
+
+    }
+
+    /** A returning axe cuts one marked log with its real stack and the normal player break hooks. */
+    static void cutMarkedLog(ServerPlayer owner, BlockPos at) {
+        boolean alreadyBreaking = BREAKING.get();
+        BREAKING.set(true);
+        try {
+            owner.gameMode.destroyBlock(at);
+        } finally {
+            BREAKING.set(alreadyBreaking);
+        }
+    }
+
+    static void tunnel(ServerPlayer player, int width, int depth) {
+        if (!(player.pick(16, 1, false) instanceof net.minecraft.world.phys.BlockHitResult hit)
+                || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return;
+        ServerLevel level = (ServerLevel) player.level();
+        Direction forward = hit.getDirection().getOpposite();
+        Direction u = forward.getAxis().isVertical() ? Direction.EAST : forward.getClockWise();
+        Direction v = forward.getAxis().isVertical() ? Direction.SOUTH : Direction.UP;
+        ItemStack tool = player.getMainHandItem();
+        BREAKING.set(true);
+        try {
+            for (int x = -width / 2; x <= width / 2; x++) for (int y = -width / 2; y <= width / 2; y++) {
+                BlockPos start = hit.getBlockPos().relative(u, x).relative(v, y);
+                for (int z = 0; z < depth; z++) {
+                    BlockPos pos = start.relative(forward, z);
+                    if (!level.hasChunkAt(pos) || !level.mayInteract(player, pos) || player.getMainHandItem() != tool) break;
+                    BlockState state = level.getBlockState(pos);
+                    if (state.isAir()) continue;
+                    if (!KamiGear.breakable(level, pos, state) || !state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                            || !tool.isCorrectToolForDrops(state) || !player.gameMode.destroyBlock(pos)) break;
+                }
+            }
+        } finally {
+            BREAKING.set(false);
         }
     }
 

@@ -1,0 +1,27 @@
+{
+  "type": "hephaestus:melting",
+  "fuel": {
+    "amount": 50,
+    "id": "hephaestus:molten_blaze"
+  },
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:components",
+    "components": {
+      "hephaestus_tools:part_material": "hephaestus_tools:ichorium"
+    },
+    "items": "hephaestus_tools:large_plate",
+    "strict": false
+  },
+  "result": {
+    "amount": 360,
+    "id": "thaumaturgictinkerer:molten_ichorium"
+  },
+  "temperature": 1900,
+  "time": 160,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "hephaestus_tools"
+    }
+  ]
+}

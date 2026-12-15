@@ -2,6 +2,7 @@ package com.thaumaturgictinkerer.item;
 
 import com.thaumaturgictinkerer.TTComponents;
 import com.thaumaturgictinkerer.TTCurios;
+import com.thaumaturgictinkerer.mixin.ExperienceOrbAccessor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -50,13 +51,19 @@ public class XpTalismanItem extends Item {
             level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.3f, 0.1f);
             return InteractionResult.SUCCESS;
         }
-        if (xp(stack) < BOTTLE_COST) {
-            return InteractionResult.PASS;
-        }
+        int stored = xp(stack);
+        if (stored <= 0) return InteractionResult.PASS;
         int bottle = player.getInventory().findSlotMatchingItem(new ItemStack(Items.GLASS_BOTTLE));
         if (bottle < 0) {
-            return InteractionResult.PASS;
+            if (!level.isClientSide()) {
+                int next = player.getXpNeededForNextLevel();
+                int points = Math.min(stored, Math.max(1, next - Math.round(player.experienceProgress * next)));
+                stack.set(TTComponents.STORED_XP.get(), stored - points);
+                player.giveExperiencePoints(points);
+            }
+            return InteractionResult.SUCCESS;
         }
+        if (stored < BOTTLE_COST) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             player.getInventory().removeItem(bottle, 1);
             stack.set(TTComponents.STORED_XP.get(), xp(stack) - BOTTLE_COST);
@@ -90,8 +97,20 @@ public class XpTalismanItem extends Item {
             player.getInventory().forEach(carried::add);
             for (ItemStack stack : carried) {
                 if (stack.getItem() instanceof XpTalismanItem && absorbing(stack) && xp(stack) < MAX_XP) {
-                    stack.set(TTComponents.STORED_XP.get(), Math.min(MAX_XP, xp(stack) + event.getOrb().getValue()));
-                    event.getOrb().discard();
+                    var orb = event.getOrb();
+                    int accepted = Math.min(MAX_XP - xp(stack), orb.getValue());
+                    stack.set(TTComponents.STORED_XP.get(), xp(stack) + accepted);
+                    if (accepted < orb.getValue()) {
+                        player.giveExperiencePoints(orb.getValue() - accepted);
+                    }
+                    var merged = (ExperienceOrbAccessor) orb;
+                    if (merged.tinkerer$getCount() > 1) {
+                        merged.tinkerer$setCount(merged.tinkerer$getCount() - 1);
+                    } else {
+                        orb.discard();
+                    }
+                    player.takeXpDelay = 2;
+                    player.take(orb, 1);
                     event.setCanceled(true);
                     return;
                 }

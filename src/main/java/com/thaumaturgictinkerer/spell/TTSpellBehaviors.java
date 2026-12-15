@@ -27,6 +27,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class TTSpellBehaviors {
     public static final DeferredRegister<SpellBehaviorType<?>> BEHAVIORS = DeferredRegister.create(SpellBehaviorType.REGISTRY_KEY,
             ThaumaturgicTinkerer.MODID);
+    /** The KAMI foci; registered only with the kami switch on. */
+    public static final DeferredRegister<SpellBehaviorType<?>> KAMI_BEHAVIORS = DeferredRegister.create(SpellBehaviorType.REGISTRY_KEY,
+            ThaumaturgicTinkerer.MODID);
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES,
             ThaumaturgicTinkerer.MODID);
 
@@ -48,12 +51,12 @@ public final class TTSpellBehaviors {
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<EnderChestEffect>> ENDER_CHEST = effect("ender_chest",
             EnderChestEffect.CODEC);
     /** A rebounding ray of shadow (KAMI Shadowbeam). */
-    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<ShadowbeamEffect>> SHADOWBEAM = effect("shadowbeam",
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<ShadowbeamEffect>> SHADOWBEAM = kamiEffect("shadowbeam",
             ShadowbeamEffect.CODEC);
     /** Turns the caster's experience into wand vis (KAMI Experience Drain). */
-    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<XpDrainEffect>> XP_DRAIN = effect("xp_drain", XpDrainEffect.CODEC);
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<XpDrainEffect>> XP_DRAIN = kamiEffect("xp_drain", XpDrainEffect.CODEC);
     /** Returns the caster to the warp gate of a hotbar Sky Pearl (KAMI Recall). */
-    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<RecallEffect>> RECALL = effect("recall", RecallEffect.CODEC);
+    public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<RecallEffect>> RECALL = kamiEffect("recall", RecallEffect.CODEC);
 
     /** Strips harmful effects from allies, beneficial ones from foes. */
     public static final DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<DispelEffect>> DISPEL = effect("dispel", DispelEffect.CODEC);
@@ -75,6 +78,10 @@ public final class TTSpellBehaviors {
         return BEHAVIORS.register(name, () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, codec));
     }
 
+    private static <B extends SpellBehavior> DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<B>> kamiEffect(String name, MapCodec<B> codec) {
+        return KAMI_BEHAVIORS.register(name, () -> new SpellBehaviorType<>(SpellPartKind.EFFECT, codec));
+    }
+
     private static <B extends SpellBehavior> DeferredHolder<SpellBehaviorType<?>, SpellBehaviorType<B>> delivery(String name, MapCodec<B> codec) {
         return BEHAVIORS.register(name, () -> new SpellBehaviorType<>(SpellPartKind.DELIVERY, codec));
     }
@@ -82,5 +89,6 @@ public final class TTSpellBehaviors {
     public static void register(IEventBus bus) {
         BEHAVIORS.register(bus);
         ATTACHMENTS.register(bus);
+        if (com.thaumaturgictinkerer.TTConfig.kami()) KAMI_BEHAVIORS.register(bus);
     }
 }

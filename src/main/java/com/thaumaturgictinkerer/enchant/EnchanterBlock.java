@@ -47,6 +47,20 @@ public class EnchanterBlock extends DisplayBlock {
     }
 
     @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (player.isSecondaryUseActive() && player.getMainHandItem().isEmpty()
+                && level.getBlockEntity(pos) instanceof EnchanterBlockEntity enchanter) {
+            if (!level.isClientSide()) {
+                player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                        (id, inventory, user) -> new EnchantmentChoiceMenu(id, inventory, enchanter),
+                        net.minecraft.network.chat.Component.translatable("menu.thaumaturgictinkerer.enchanter")));
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return super.useWithoutItem(state, level, pos, player, hit);
+    }
+
+    @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
         if (stack.getItem() instanceof ItemWand && level.getBlockEntity(pos) instanceof EnchanterBlockEntity be) {

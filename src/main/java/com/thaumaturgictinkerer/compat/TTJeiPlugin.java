@@ -1,16 +1,12 @@
 package com.thaumaturgictinkerer.compat;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess;
 import com.thaumaturgictinkerer.TTDataMaps;
 import com.thaumaturgictinkerer.TTKRegistry;
 import com.thaumaturgictinkerer.ThaumaturgicTinkerer;
-import com.thaumaturgictinkerer.crops.CropGenes;
-import com.thaumaturgictinkerer.crops.InfusedSeedsItem;
 import com.thaumaturgictinkerer.summon.MobAspectItem;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -25,7 +21,6 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -44,8 +39,6 @@ import net.minecraft.world.level.block.Block;
 @JeiPlugin
 public final class TTJeiPlugin implements IModPlugin {
     public record FireTransmutation(Block from, String fire, Block into) {}
-
-    public record CropHarvest(ItemStack seeds, List<ItemStack> loot, List<Integer> weights) {}
 
     public record SoulSummoning(EntityType<?> entity, List<Item> aspects) {}
 
@@ -71,6 +64,8 @@ public final class TTJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         TTKRegistry.FIRE_ITEMS.values().forEach(fire -> registration.addCraftingStation(IMBUED_FIRE, fire.get()));
         registration.addCraftingStation(INFUSED_CROP, TTKRegistry.INFUSED_SEEDS.get());
+        if (com.thaumaturgictinkerer.TTConfig.kami())
+            registration.addCraftingStation(INFUSED_CROP, TTKRegistry.HARVESTER_SICKLE.get());
         registration.addCraftingStation(SOUL_SUMMONING, TTKRegistry.SUMMON.get(), TTKRegistry.BLOOD_SWORD.get());
     }
 
@@ -91,7 +86,7 @@ public final class TTJeiPlugin implements IModPlugin {
             level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).listElements().forEach(aspect -> {
                 List<TTDataMaps.CropLoot> loot = aspect.getData(TTDataMaps.CROP_LOOT);
                 if (loot != null && !loot.isEmpty()) {
-                    crops.add(harvest(level, aspect, loot));
+                    crops.addAll(CropHarvest.pages(level, aspect, loot));
                 }
             });
         }
@@ -115,24 +110,6 @@ public final class TTJeiPlugin implements IModPlugin {
 
     private static boolean knownKind(String kind) {
         return TTKRegistry.MOB_ASPECTS.containsKey(kind + "/" + MobAspectItem.Grade.PLAIN);
-    }
-
-    private static CropHarvest harvest(net.minecraft.world.level.Level level, Holder.Reference<IAspect> aspect,
-                                       List<TTDataMaps.CropLoot> loot) {
-        ItemStack seeds = InfusedSeedsItem.write(new ItemStack(TTKRegistry.INFUSED_SEEDS.get()), aspect.key().identifier(), Map.of());
-        List<ItemStack> stacks = new ArrayList<>();
-        List<Integer> weights = new ArrayList<>();
-        for (TTDataMaps.CropLoot entry : loot) {
-            ItemStack stack = entry.crystalAspect().isPresent()
-                    ? CropGenes.aspect(level, entry.crystalAspect().get())
-                            .map(a -> EssentiaCrystalAccess.create(a, entry.count())).orElse(ItemStack.EMPTY)
-                    : new ItemStack(entry.item(), entry.count());
-            if (!stack.isEmpty()) {
-                stacks.add(stack);
-                weights.add(entry.weight());
-            }
-        }
-        return new CropHarvest(seeds, stacks, weights);
     }
 
     /** The spawn egg for a creature, if it has one under the usual {@code <id>_spawn_egg} name. */
@@ -170,8 +147,8 @@ public final class TTJeiPlugin implements IModPlugin {
         @Override
         public void setRecipe(IRecipeLayoutBuilder builder, CropHarvest recipe, IFocusGroup focuses) {
             builder.addInputSlot(4, 5).setStandardSlotBackground().add(recipe.seeds());
-            int total = recipe.weights().stream().mapToInt(Integer::intValue).sum();
-            for (int i = 0; i < recipe.loot().size() && i < 5; i++) {
+            long total = recipe.totalWeight();
+            for (int i = 0; i < recipe.loot().size(); i++) {
                 int percent = Math.round(100f * recipe.weights().get(i) / Math.max(1, total));
                 builder.addOutputSlot(56 + i * 18, 5).setOutputSlotBackground().add(recipe.loot().get(i))
                         .addRichTooltipCallback((view, tooltip) ->

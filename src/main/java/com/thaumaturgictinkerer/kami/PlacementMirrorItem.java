@@ -6,7 +6,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,7 +22,6 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Placement Mirror (TT ItemPlacementMirror). Sneak-use a block to choose it, sneak-use the air to step the size
@@ -38,7 +40,8 @@ public class PlacementMirrorItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!player.isShiftKeyDown()) {
-            return InteractionResult.PASS;
+            if (!level.isClientSide()) PaletteMenu.open(player, hand);
+            return InteractionResult.SUCCESS;
         }
         ItemStack stack = player.getItemInHand(hand);
         int next = size(stack) >= 11 ? 3 : size(stack) + 2;
@@ -73,8 +76,10 @@ public class PlacementMirrorItem extends Item {
         Direction face = context.getClickedFace();
         BlockPos center = context.getClickedPos().relative(face);
         int r = size(stack) / 2;
-        BlockState state = block.defaultBlockState();
-        int placed = 0;
+        if (!(block.asItem() instanceof BlockItem item)) {
+            return InteractionResult.FAIL;
+        }
+        var banks = BlockTalismanItem.carried(player);
         for (int a = -r; a <= r; a++) {
             for (int b = -r; b <= r; b++) {
                 BlockPos at = switch (face.getAxis()) {
@@ -82,44 +87,44 @@ public class PlacementMirrorItem extends Item {
                     case X -> center.offset(0, a, b);
                     case Z -> center.offset(a, b, 0);
                 };
-                if (!server.getBlockState(at).canBeReplaced() || !state.canSurvive(server, at) || !server.mayInteract(player, at)
-                        || !server.isUnobstructed(state, at, net.minecraft.world.phys.shapes.CollisionContext.empty())) {
+                if (!server.getBlockState(at).canBeReplaced() || !server.mayInteract(player, at)) {
                     continue;
                 }
-                if (!take(player, block)) {
-                    break;
+                ItemStack source = material(player, block, banks);
+                if (source.isEmpty()) {
+                    return InteractionResult.SUCCESS;
                 }
-                server.setBlockAndUpdate(at, state);
-                placed++;
+                boolean fromTalisman = source.getItem() instanceof BlockTalismanItem;
+                ItemStack material = fromTalisman ? new ItemStack(item) : source;
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), face, at, false);
+                BlockPlaceContext placement = new BlockPlaceContext(server, player, context.getHand(), material, hit);
+                if (!placement.getClickedPos().equals(at) || !player.mayUseItemAt(at, face, material)) {
+                    continue;
+                }
+                InteractionResult placed = item.place(placement);
+                if (fromTalisman && placed.consumesAction()) {
+                    BlockTalismanItem.setCount(source, block, BlockTalismanItem.count(source, block) - 1);
+                }
             }
-        }
-        if (placed > 0) {
-            var sound = state.getSoundType();
-            server.playSound(null, center, sound.getPlaceSound(), SoundSource.BLOCKS, 1f, sound.getPitch());
         }
         return InteractionResult.SUCCESS;
     }
 
-    private static boolean take(Player player, Block block) {
+    private static ItemStack material(Player player, Block block, java.util.List<ItemStack> banks) {
         if (player.hasInfiniteMaterials()) {
-            return true;
+            return new ItemStack(block);
         }
         Inventory inv = player.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack talisman = inv.getItem(i);
-            if (talisman.getItem() instanceof BlockTalismanItem && BlockTalismanItem.bound(talisman) == block
-                    && BlockTalismanItem.take(talisman, 1, player) == 1) {
-                return true;
-            }
+        for (ItemStack stack : banks) {
+            if (BlockTalismanItem.count(stack, block) > 0) return stack;
         }
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack stack = inv.getItem(i);
             if (stack.is(block.asItem())) {
-                stack.shrink(1);
-                return true;
+                return stack;
             }
         }
-        return false;
+        return ItemStack.EMPTY;
     }
 
     @Override

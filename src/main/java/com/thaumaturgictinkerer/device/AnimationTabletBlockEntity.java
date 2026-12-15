@@ -1,7 +1,9 @@
 package com.thaumaturgictinkerer.device;
 
+import com.mojang.authlib.GameProfile;
 import com.thaumaturgictinkerer.TTKRegistry;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -61,6 +63,9 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
         }
     }
 
+    private static final GameProfile TABLET_PROFILE =
+            new GameProfile(UUID.fromString("4b7e2f40-3a61-4d8e-9b22-7c9f4e1a8d55"), "[DynamismTablet]");
+
     private Mode mode = Mode.LEFT_ALWAYS;
     /** Last redstone level seen; saved so a reload under a held signal is not taken as a new pulse. */
     private boolean wasPowered;
@@ -104,36 +109,40 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
 
     private void swing(ServerLevel level, Direction facing) {
         BlockPos front = worldPosition.relative(facing);
-        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        FakePlayer player = FakePlayerFactory.get(level, TABLET_PROFILE);
         player.setPos(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5 - player.getEyeHeight(), worldPosition.getZ() + 0.5);
         player.setYRot(facing.toYRot());
         player.setXRot(facing == Direction.UP ? -90 : facing == Direction.DOWN ? 90 : 0);
         player.setItemInHand(InteractionHand.MAIN_HAND, held.copy());
         boolean right = mode.right;
-        List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, new AABB(front), e -> e.isAlive() && !(e instanceof FakePlayer));
-        Entity target = targets.isEmpty() ? null : targets.getFirst();
-        if (target != null) {
-            if (right) {
-                player.interactOn(target, InteractionHand.MAIN_HAND, target.position());
-            } else {
-                player.attack(target);
+        ItemStack after = held;
+        try {
+            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, new AABB(front), e -> e.isAlive() && !(e instanceof FakePlayer));
+            Entity target = targets.isEmpty() ? null : targets.getFirst();
+            if (target != null) {
+                if (right) {
+                    player.interactOn(target, InteractionHand.MAIN_HAND, target.position());
+                } else {
+                    player.attack(target);
+                }
+            } else if (right) {
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(front).relative(facing.getOpposite(), 0.5), facing.getOpposite(), front, false);
+                player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+            } else if (!level.getBlockState(front).isAir() && level.getBlockState(front).getDestroySpeed(level, front) >= 0) {
+                player.gameMode.destroyBlock(front);
             }
-        } else if (right) {
-            BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(front).relative(facing.getOpposite(), 0.5), facing.getOpposite(), front, false);
-            player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
-        } else if (!level.getBlockState(front).isAir() && level.getBlockState(front).getDestroySpeed(level, front) >= 0) {
-            player.gameMode.destroyBlock(front);
-        }
-        ItemStack after = player.getMainHandItem();
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        // Anything the fake player picked up or was handed (a bucket of milk, a sheared wool) drops at the tablet.
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            ItemStack extra = player.getInventory().removeItemNoUpdate(i);
-            if (!extra.isEmpty()) {
-                net.minecraft.world.Containers.dropItemStack(level, front.getX() + 0.5, front.getY() + 0.5, front.getZ() + 0.5, extra);
+            after = player.getMainHandItem();
+        } finally {
+            player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            // Anything the fake player picked up or was handed (a bucket of milk, a sheared wool) drops at the tablet.
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack extra = player.getInventory().removeItemNoUpdate(i);
+                if (!extra.isEmpty()) {
+                    net.minecraft.world.Containers.dropItemStack(level, front.getX() + 0.5, front.getY() + 0.5, front.getZ() + 0.5, extra);
+                }
             }
+            setHeld(after);
         }
-        setHeld(after);
     }
 
     @Override

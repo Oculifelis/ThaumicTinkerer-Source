@@ -9,10 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/**
- * Ichor Pouch (TT ItemIchorPouch): 117 slots you carry in one hand. TT's pouch also fed foci to the wand; Thaumaturge's
- * focus switcher only reads its own (final) focus pouch, so this one is storage only.
- */
+/** A 117-slot belt pouch shared by its storage screen and the Thaumaturge focus wheel. */
 public class IchorPouchItem extends Item {
     public IchorPouchItem(Properties properties) {
         super(properties);

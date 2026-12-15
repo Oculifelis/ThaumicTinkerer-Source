@@ -4,13 +4,18 @@ import com.thaumaturgictinkerer.TTComponents;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -121,8 +126,14 @@ public final class TTEnchantEvents {
         if (shockwave <= 0 || event.getDistance() <= 3 || !(entity.level() instanceof ServerLevel level)) {
             return;
         }
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(10), e -> e != entity)) {
-            target.hurtServer(level, level.damageSources().fall(), (float) (0.1 * shockwave * event.getDistance()));
+        DamageSource source = entity instanceof Player p ? level.damageSources().playerAttack(p) : level.damageSources().mobAttack(entity);
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, entity.getBoundingBox().inflate(10), e -> e != entity && e.isAlive())) {
+            if (target.isSpectator() || entity.isAlliedTo(target) || target instanceof Merchant
+                    || (target instanceof TamableAnimal tame && tame.isTame())
+                    || (target instanceof Player other && (other.isCreative() || (entity instanceof ServerPlayer sp && !sp.canHarmPlayer(other))))) {
+                continue;
+            }
+            target.hurtServer(level, source, (float) (0.1 * shockwave * event.getDistance()));
         }
         level.sendParticles(ParticleTypes.EXPLOSION, entity.getX(), entity.getY(), entity.getZ(), 3, 1, 0, 1, 0);
     }
@@ -151,7 +162,7 @@ public final class TTEnchantEvents {
         int tunnel = TTEnchants.level(player, TTEnchants.TUNNEL, held);
         Float yaw = held.get(TTComponents.TUNNEL_YAW.get());
         if (tunnel > 0 && yaw != null) {
-            event.setNewSpeed(event.getNewSpeed() * (Math.abs(yaw - player.getYRot()) < 50 ? 1 + 0.2f * tunnel : 0.3f));
+            event.setNewSpeed(event.getNewSpeed() * (Mth.degreesDifferenceAbs(yaw, player.getYRot()) < 50 ? 1 + 0.2f * tunnel : 0.3f));
         }
         // Disintegrate breaks soft blocks (hardness 1.5 or less) at once and nothing else; Flaming Touch does the
         // same for wood. Both wear the tool by one for each block.

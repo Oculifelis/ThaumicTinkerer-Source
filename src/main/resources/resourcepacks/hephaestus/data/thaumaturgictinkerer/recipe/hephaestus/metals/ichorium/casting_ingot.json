@@ -1,0 +1,12 @@
+{
+  "type": "hephaestus:casting_table",
+  "cast": "hephaestus:ingot_cast",
+  "cooling_time": 100,
+  "fluid": {
+    "amount": 90,
+    "id": "thaumaturgictinkerer:molten_ichorium"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_ingot"
+  }
+}

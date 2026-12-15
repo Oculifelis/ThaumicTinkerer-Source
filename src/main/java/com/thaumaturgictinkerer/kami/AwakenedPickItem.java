@@ -37,12 +37,24 @@ public class AwakenedPickItem extends Item implements AwakenedTools.Awakened {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return InteractionResult.PASS;
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
-        return InteractionResult.SUCCESS;
+    public InteractionResult use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return AwakenedArts.use(player, hand, AwakenedArts.Art.PICK);
+    }
+
+    @Override
+    public void onUseTick(net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, ItemStack stack, int remaining) {
+        AwakenedArts.preview(stack, user, getUseDuration(stack, user) - remaining, AwakenedArts.Art.PICK);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user) { return 72000; }
+
+    @Override
+    public net.minecraft.world.item.ItemUseAnimation getUseAnimation(ItemStack stack) { return net.minecraft.world.item.ItemUseAnimation.BOW; }
+
+    @Override
+    public boolean releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, int remaining) {
+        return AwakenedArts.release(stack, user, getUseDuration(stack,user) - remaining, AwakenedArts.Art.PICK);
     }
 
     @Override
@@ -51,7 +63,11 @@ public class AwakenedPickItem extends Item implements AwakenedTools.Awakened {
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         if (player == null || !level.getBlockState(pos).is(Blocks.BEDROCK)) {
-            return player != null && player.isShiftKeyDown() ? use(level, player, context.getHand()) : InteractionResult.PASS;
+            if (player != null && player.isShiftKeyDown()) {
+                if (level instanceof ServerLevel) AwakenedTools.cycle(player, context.getItemInHand(), kind());
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
         }
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;
@@ -82,5 +98,6 @@ public class AwakenedPickItem extends Item implements AwakenedTools.Awakened {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {
         AwakenedTools.tooltip(stack, kind(), lines);
+        lines.accept(AwakenedArts.label(stack, AwakenedArts.Art.PICK));
     }
 }

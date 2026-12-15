@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgictinkerer.focus_heal.stage_1",
-      "recipes": [
-        "thaumaturgictinkerer:infusion/focus_heal"
-      ]
+      "recipes": []
     }
   ],
   "parents": [

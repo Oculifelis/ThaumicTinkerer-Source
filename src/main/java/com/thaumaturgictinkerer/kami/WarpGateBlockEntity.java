@@ -3,6 +3,7 @@ package com.thaumaturgictinkerer.kami;
 import com.thaumaturgictinkerer.TTKRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -40,6 +41,11 @@ public class WarpGateBlockEntity extends BlockEntity {
 
     public static boolean isPearl(ItemStack stack) {
         return stack.is(TTKRegistry.SKY_PEARL.get()) && stack.has(KamiGear.GATE_LINK.get());
+    }
+
+    public static boolean acceptsArrival(ServerLevel level, GlobalPos link) {
+        return link.dimension().equals(level.dimension()) && level.getBlockEntity(link.pos()) instanceof WarpGateBlockEntity gate
+                && !gate.locked();
     }
 
     public boolean locked() {

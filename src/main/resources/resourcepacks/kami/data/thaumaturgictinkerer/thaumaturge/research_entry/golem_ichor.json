@@ -1,0 +1,54 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.golem_ichor.title",
+  "column": 6,
+  "row": 11,
+  "icons": [
+    "thaumaturgictinkerer:ichorium_ingot"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.golem_ichor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:golemancy",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:golemancy",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.golem_ichor.stage_1",
+      "recipes": []
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor",
+    "thaumaturge:mat_stud_thaumium"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 6
+    }
+  ],
+  "complexity": 3
+}

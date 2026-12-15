@@ -42,7 +42,8 @@ public class WarpGateBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
-            open(sp, server, pos, false);
+            if (!sp.isShiftKeyDown() || !GatePassage.tryReturn(sp, net.minecraft.core.GlobalPos.of(level.dimension(), pos)))
+                open(sp, server, pos, false);
         }
         return InteractionResult.SUCCESS;
     }

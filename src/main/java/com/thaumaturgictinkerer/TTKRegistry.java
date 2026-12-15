@@ -110,13 +110,21 @@ public final class TTKRegistry {
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
 
+    // Kami (phases 7 and 8) has its own registers: with the kami switch off they never register.
+    public static final DeferredRegister.Blocks KAMI_BLOCKS = DeferredRegister.createBlocks(MODID);
+    public static final DeferredRegister.Items KAMI_ITEMS = DeferredRegister.createItems(MODID);
+    public static final DeferredRegister<BlockEntityType<?>> KAMI_BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+
     private static final List<Supplier<? extends Item>> TAB_ITEMS = new ArrayList<>();
+    private static final List<Supplier<? extends Item>> KAMI_TAB_ITEMS = new ArrayList<>();
 
     // Smokey Quartz: the vanilla quartz set in black (TC4 hardness 0.8, resistance 10).
     private static final UnaryOperator<BlockBehaviour.Properties> QUARTZ = p -> p.mapColor(MapColor.COLOR_BLACK)
             .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.8f, 10f);
 
     public static final DeferredItem<Item> DARK_QUARTZ = item("dark_quartz", Item::new, p -> p);
+    public static final DeferredBlock<Block> ICHOR_BLOCK = kBlock("ichor_block", Block::new, p -> p.strength(5, 8).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.METAL));
+    public static final DeferredBlock<Block> ICHORIUM_BLOCK = kBlock("ichorium_block", Block::new, p -> p.strength(5, 8).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.METAL));
     public static final DeferredBlock<Block> DARK_QUARTZ_BLOCK = block("dark_quartz_block", Block::new, QUARTZ);
     public static final DeferredBlock<Block> CHISELED_DARK_QUARTZ = block("chiseled_dark_quartz_block", Block::new, QUARTZ);
     public static final DeferredBlock<RotatedPillarBlock> DARK_QUARTZ_PILLAR = block("dark_quartz_pillar", RotatedPillarBlock::new, QUARTZ);
@@ -329,9 +337,9 @@ public final class TTKRegistry {
     /** Ichorium: netherite-class harvest, the original's high speed; KAMI tools are unbreakable anyway. */
     public static final ToolMaterial ICHORIUM = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2500, 10f, 4f, 25, ICHORIUM_REPAIR);
 
-    public static final DeferredItem<Item> ICHOR = item("ichor", Item::new, p -> p.rarity(Rarity.RARE));
-    public static final DeferredItem<Item> ICHORIUM_INGOT = item("ichorium_ingot", Item::new, p -> p.rarity(Rarity.RARE));
-    public static final DeferredItem<Item> ICHORIUM_NUGGET = item("ichorium_nugget", Item::new, p -> p.rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ICHOR = kItem("ichor", Item::new, p -> p.rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ICHORIUM_INGOT = kItem("ichorium_ingot", Item::new, p -> p.rarity(Rarity.RARE));
+    public static final DeferredItem<Item> ICHORIUM_NUGGET = kItem("ichorium_nugget", Item::new, p -> p.rarity(Rarity.RARE));
 
 
     // ---- KAMI (phase 7) ----
@@ -341,16 +349,18 @@ public final class TTKRegistry {
     /** TT's ichorium cap: 0.7 vis cost multiplier; the ichorcloth rod: 1000 vis, glowing. */
     public static final DeferredHolder<WandCap, WandCap> CAP_ICHORIUM = WAND_CAPS.register("ichorium",
             () -> new WandCap(0.7f, List.of(), 0f, 10, ThaumaturgicTinkerer.id("textures/models/wand_cap_ichorium.png")));
+    public static final DeferredHolder<WandCap, WandCap> ASCENDED_CAP = WAND_CAPS.register("ascended",
+            () -> new WandCap(0.6f, List.of(), 0f, 10, ThaumaturgicTinkerer.id("textures/models/wand_cap_ichorium.png")));
     public static final DeferredHolder<WandRod, WandRod> ROD_ICHORCLOTH = WAND_RODS.register("ichorcloth",
             () -> new WandRod(1000, 10, ThaumaturgicTinkerer.id("textures/models/wand_rod_ichorcloth.png"), null, true, false, false,
                     ThaumaturgicTinkerer.id("ichorcloth_rod")));
 
-    public static final DeferredItem<Item> ICHOR_CLOTH = item("ichor_cloth", Item::new, p -> p.rarity(Rarity.RARE));
-    public static final DeferredItem<Item> SHARD_NETHER = item("shard_nether", Item::new, p -> p.rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<Item> SHARD_END = item("shard_end", Item::new, p -> p.rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<ItemWandCap> ICHORIUM_CAP = item("ichorium_cap", p -> new ItemWandCap(p, CAP_ICHORIUM),
+    public static final DeferredItem<Item> ICHOR_CLOTH = kItem("ichor_cloth", Item::new, p -> p.rarity(Rarity.RARE));
+    public static final DeferredItem<Item> SHARD_NETHER = kItem("shard_nether", Item::new, p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> SHARD_END = kItem("shard_end", Item::new, p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<ItemWandCap> ICHORIUM_CAP = kItem("ichorium_cap", p -> new ItemWandCap(p, CAP_ICHORIUM),
             p -> p.rarity(Rarity.EPIC));
-    public static final DeferredItem<ItemWandRod> ICHORCLOTH_ROD = item("ichorcloth_rod", p -> new ItemWandRod(p, ROD_ICHORCLOTH),
+    public static final DeferredItem<ItemWandRod> ICHORCLOTH_ROD = kItem("ichorcloth_rod", p -> new ItemWandRod(p, ROD_ICHORCLOTH),
             p -> p.rarity(Rarity.EPIC));
 
     public static final TagKey<Item> ICHORCLOTH_REPAIR = TagKey.create(Registries.ITEM, ThaumaturgicTinkerer.id("ichorcloth_armor_materials"));
@@ -369,98 +379,109 @@ public final class TTKRegistry {
     public static final DeferredItem<IchorArmorItem> AWAKENED_ICHORCLOTH_LEGS = armor("awakened_ichorcloth_legs", ArmorType.LEGGINGS, true);
     public static final DeferredItem<IchorArmorItem> AWAKENED_ICHORCLOTH_BOOTS = armor("awakened_ichorcloth_boots", ArmorType.BOOTS, true);
 
-    public static final DeferredItem<Item> ICHORIUM_PICKAXE = item("ichorium_pickaxe", Item::new,
+    public static final DeferredItem<Item> ICHORIUM_PICKAXE = kItem("ichorium_pickaxe", Item::new,
             p -> unbreakable(p.pickaxe(ICHORIUM, 1f, -2.8f)));
-    public static final DeferredItem<ShovelItem> ICHORIUM_SHOVEL = item("ichorium_shovel", p -> new ShovelItem(ICHORIUM, 1.5f, -3f, p),
+    public static final DeferredItem<ShovelItem> ICHORIUM_SHOVEL = kItem("ichorium_shovel", p -> new ShovelItem(ICHORIUM, 1.5f, -3f, p),
             TTKRegistry::unbreakable);
-    public static final DeferredItem<AxeItem> ICHORIUM_AXE = item("ichorium_axe", p -> new AxeItem(ICHORIUM, 5f, -3f, p),
+    public static final DeferredItem<AxeItem> ICHORIUM_AXE = kItem("ichorium_axe", p -> new AxeItem(ICHORIUM, 5f, -3f, p),
             TTKRegistry::unbreakable);
-    public static final DeferredItem<Item> ICHORIUM_SWORD = item("ichorium_sword", Item::new,
+    public static final DeferredItem<Item> ICHORIUM_SWORD = kItem("ichorium_sword", Item::new,
             p -> unbreakable(p.sword(ICHORIUM, 3f, -2.4f)));
-    public static final DeferredItem<AwakenedPickItem> AWAKENED_ICHORIUM_PICKAXE = item("awakened_ichorium_pickaxe", AwakenedPickItem::new,
+    public static final DeferredItem<AwakenedPickItem> AWAKENED_ICHORIUM_PICKAXE = kItem("awakened_ichorium_pickaxe", AwakenedPickItem::new,
             p -> unbreakable(p.pickaxe(ICHORIUM, 1f, -2.8f)));
-    public static final DeferredItem<AwakenedShovelItem> AWAKENED_ICHORIUM_SHOVEL = item("awakened_ichorium_shovel",
+    public static final DeferredItem<AwakenedShovelItem> AWAKENED_ICHORIUM_SHOVEL = kItem("awakened_ichorium_shovel",
             p -> new AwakenedShovelItem(ICHORIUM, 1.5f, -3f, p), TTKRegistry::unbreakable);
-    public static final DeferredItem<AwakenedAxeItem> AWAKENED_ICHORIUM_AXE = item("awakened_ichorium_axe",
+    public static final DeferredItem<AwakenedAxeItem> AWAKENED_ICHORIUM_AXE = kItem("awakened_ichorium_axe",
             p -> new AwakenedAxeItem(ICHORIUM, 5f, -3f, p), TTKRegistry::unbreakable);
-    public static final DeferredItem<AwakenedSwordItem> AWAKENED_ICHORIUM_SWORD = item("awakened_ichorium_sword", AwakenedSwordItem::new,
+    public static final DeferredItem<AwakenedSwordItem> AWAKENED_ICHORIUM_SWORD = kItem("awakened_ichorium_sword", AwakenedSwordItem::new,
             p -> unbreakable(p.sword(ICHORIUM, 3f, -2.4f).attributes(awakenedSwordAttributes())));
 
-    public static final DeferredItem<Item> CAT_AMULET = item("cat_amulet", Item::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<Item> PROTOCLAY = item("protoclay", Item::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<IchorPouchItem> ICHOR_POUCH = item("ichor_pouch", IchorPouchItem::new,
+    public static final DeferredItem<Item> CAT_AMULET = kItem("cat_amulet", Item::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> PROTOCLAY = kItem("protoclay", Item::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
+    public static final DeferredItem<IchorPouchItem> ICHOR_POUCH = kItem("ichor_pouch", IchorPouchItem::new,
             p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<BlockTalismanItem> BLOCK_TALISMAN = item("block_talisman", BlockTalismanItem::new,
+    public static final DeferredItem<BlockTalismanItem> BLOCK_TALISMAN = kItem("block_talisman", BlockTalismanItem::new,
             p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<PlacementMirrorItem> PLACEMENT_MIRROR = item("placement_mirror", PlacementMirrorItem::new,
+    public static final DeferredItem<PlacementMirrorItem> PLACEMENT_MIRROR = kItem("placement_mirror", PlacementMirrorItem::new,
             p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<SkyPearlItem> SKY_PEARL = item("sky_pearl", SkyPearlItem::new, p -> p.stacksTo(16).rarity(Rarity.RARE));
+    public static final DeferredItem<SkyPearlItem> SKY_PEARL = kItem("sky_pearl", SkyPearlItem::new, p -> p.stacksTo(16).rarity(Rarity.RARE));
 
-    public static final DeferredBlock<WarpGateBlock> WARP_GATE = block("warp_gate", WarpGateBlock::new,
+    public static final DeferredBlock<WarpGateBlock> WARP_GATE = kBlock("warp_gate", WarpGateBlock::new,
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(5f, 1200f).sound(SoundType.METAL).lightLevel(s -> 9));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpGateBlockEntity>> WARP_GATE_BE =
-            BLOCK_ENTITIES.register("warp_gate", () -> new BlockEntityType<>(WarpGateBlockEntity::new, WARP_GATE.get()));
+            KAMI_BLOCK_ENTITIES.register("warp_gate", () -> new BlockEntityType<>(WarpGateBlockEntity::new, WARP_GATE.get()));
     // The bedrock portal has no item: the awakened pick makes it.
-    public static final DeferredBlock<BedrockPortalBlock> BEDROCK_PORTAL = BLOCKS.registerBlock("bedrock_portal", BedrockPortalBlock::new,
+    public static final DeferredBlock<BedrockPortalBlock> BEDROCK_PORTAL = KAMI_BLOCKS.registerBlock("bedrock_portal", BedrockPortalBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(-1f, 3600000f).noCollision().noLootTable().lightLevel(s -> 11)
                     .pushReaction(PushReaction.BLOCK));
 
     // ---- Kamitesque (phase 8) ----
 
-    public static final DeferredItem<Item> PURE_SHARD = item("pure_shard", Item::new, p -> p);
-    public static final DeferredItem<Item> CRYSTAL_CLUSTER = item("crystal_cluster", Item::new, p -> p);
-    public static final DeferredItem<Item> ROOT_SEED = item("root_seed", Item::new, p -> p.rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<VoidbanisherClawItem> ICHORIUM_CLAW = item("ichorium_claw", VoidbanisherClawItem::new,
+    public static final DeferredItem<Item> PURE_SHARD = kItem("pure_shard", Item::new, p -> p);
+    public static final DeferredItem<Item> CRYSTAL_CLUSTER = kItem("crystal_cluster", Item::new, p -> p);
+    public static final DeferredItem<Item> ROOT_SEED = kItem("root_seed", Item::new, p -> p.rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<VoidbanisherClawItem> ICHORIUM_CLAW = kItem("ichorium_claw", VoidbanisherClawItem::new,
             p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<PersistenceSealItem> PERSISTENCE_SEAL = item("persistence_seal", PersistenceSealItem::new,
+    public static final DeferredItem<PersistenceSealItem> PERSISTENCE_SEAL = kItem("persistence_seal", PersistenceSealItem::new,
             p -> p.stacksTo(16).rarity(Rarity.EPIC));
-    public static final DeferredItem<HoeItem> ICHORIUM_HOE = item("ichorium_hoe", p -> new HoeItem(ICHORIUM, -4f, 0f, p),
+    public static final DeferredItem<HoeItem> ICHORIUM_HOE = kItem("ichorium_hoe", p -> new HoeItem(ICHORIUM, -4f, 0f, p),
             p -> p.rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
-    public static final DeferredItem<ConjurerHoeItem> AWAKENED_ICHORIUM_HOE = item("awakened_ichorium_hoe",
+    public static final DeferredItem<ConjurerHoeItem> AWAKENED_ICHORIUM_HOE = kItem("awakened_ichorium_hoe",
             p -> new ConjurerHoeItem(ICHORIUM, -4f, 0f, p),
             p -> p.rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.AscendedGauntletItem> ASCENDED_GAUNTLET = kItem("ascended_gauntlet",
+            com.thaumaturgictinkerer.kami.AscendedGauntletItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
 
-    public static final DeferredBlock<NichorBlock> NICHOR = block("ichorflame_nitor", NichorBlock::new,
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.CastingShieldItem> CASTING_SHIELD = kItem("casting_shield",
+            com.thaumaturgictinkerer.kami.CastingShieldItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC)
+                    .component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.HarvesterSickleItem> HARVESTER_SICKLE = kItem("harvester_sickle",
+            p -> new com.thaumaturgictinkerer.kami.HarvesterSickleItem(ICHORIUM, -4f, 0f, p),
+            p -> p.rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+
+    public static final DeferredBlock<NichorBlock> NICHOR = kBlock("ichorflame_nitor", NichorBlock::new,
             p -> p.mapColor(MapColor.COLOR_MAGENTA).lightLevel(s -> 15).instabreak().noCollision().noOcclusion().sound(SoundType.AMETHYST));
-    public static final DeferredBlock<RootCrystalBlock> ROOT_CRYSTAL = block("root_crystal", RootCrystalBlock::new,
+    public static final DeferredBlock<RootCrystalBlock> ROOT_CRYSTAL = kBlock("root_crystal", RootCrystalBlock::new,
             p -> p.mapColor(MapColor.COLOR_RED).strength(0.25f).sound(SoundType.AMETHYST_CLUSTER).noOcclusion().lightLevel(s -> 5));
-    public static final DeferredBlock<RawBedrockBlock> RAW_BEDROCK = BLOCKS.registerBlock("bedrock_raw", RawBedrockBlock::new,
+    public static final DeferredBlock<RawBedrockBlock> RAW_BEDROCK = KAMI_BLOCKS.registerBlock("bedrock_raw", RawBedrockBlock::new,
             p -> p.mapColor(MapColor.STONE).strength(-1f, 3600000f).noLootTable().randomTicks());
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RootCrystalBlockEntity>> ROOT_CRYSTAL_BE =
-            BLOCK_ENTITIES.register("root_crystal", () -> new BlockEntityType<>(RootCrystalBlockEntity::new, ROOT_CRYSTAL.get()));
+            KAMI_BLOCK_ENTITIES.register("root_crystal", () -> new BlockEntityType<>(RootCrystalBlockEntity::new, ROOT_CRYSTAL.get()));
 
     // ---- Kamitesque 8b: Dimensional Cutter, phials, localized portals, lost knowledge ----
 
-    public static final DeferredItem<Item> AIDED_EYE = item("augment_eye", Item::new, p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
-    public static final DeferredItem<com.thaumaturgictinkerer.kami.GlyphTabletItem> GLYPH_TABLET = item("glyph_tablet",
+    public static final DeferredItem<Item> AIDED_EYE = kItem("augment_eye", Item::new, p -> p.stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.GlyphTabletItem> GLYPH_TABLET = kItem("glyph_tablet",
             com.thaumaturgictinkerer.kami.GlyphTabletItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
-    public static final DeferredItem<com.thaumaturgictinkerer.kami.DimensionalCutterItem> DIMENSIONAL_CUTTER = item("dimensional_cutter",
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.DimensionalCutterItem> DIMENSIONAL_CUTTER = kItem("dimensional_cutter",
             com.thaumaturgictinkerer.kami.DimensionalCutterItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC));
     public static final DeferredItem<com.thaumaturgictinkerer.kami.ReinforcedPhialItem> REINFORCED_PHIAL = phial("reinforced_phial", null);
     public static final DeferredItem<com.thaumaturgictinkerer.kami.ReinforcedPhialItem> REINFORCED_PHIAL_NETHER =
             phial("reinforced_phial_nether", com.thaumaturgictinkerer.kami.DimensionHop.Kind.NETHER);
     public static final DeferredItem<com.thaumaturgictinkerer.kami.ReinforcedPhialItem> REINFORCED_PHIAL_END =
             phial("reinforced_phial_end", com.thaumaturgictinkerer.kami.DimensionHop.Kind.END);
-    public static final DeferredItem<com.thaumaturgictinkerer.kami.UnstablePhialItem> UNSTABLE_PHIAL_NETHER = item("unstable_phial_nether",
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.UnstablePhialItem> UNSTABLE_PHIAL_NETHER = kItem("unstable_phial_nether",
             p -> new com.thaumaturgictinkerer.kami.UnstablePhialItem(p, com.thaumaturgictinkerer.kami.DimensionHop.Kind.NETHER), p -> p.rarity(Rarity.RARE));
-    public static final DeferredItem<com.thaumaturgictinkerer.kami.UnstablePhialItem> UNSTABLE_PHIAL_END = item("unstable_phial_end",
+    public static final DeferredItem<com.thaumaturgictinkerer.kami.UnstablePhialItem> UNSTABLE_PHIAL_END = kItem("unstable_phial_end",
             p -> new com.thaumaturgictinkerer.kami.UnstablePhialItem(p, com.thaumaturgictinkerer.kami.DimensionHop.Kind.END), p -> p.rarity(Rarity.RARE));
-    public static final DeferredBlock<com.thaumaturgictinkerer.kami.CutPortalBlock> PORTAL_NETHER_CUT = block("portal_nether_cut",
+    public static final DeferredBlock<com.thaumaturgictinkerer.kami.CutPortalBlock> PORTAL_NETHER_CUT = kBlock("portal_nether_cut",
             p -> new com.thaumaturgictinkerer.kami.CutPortalBlock(p, com.thaumaturgictinkerer.kami.DimensionHop.Kind.NETHER),
             p -> p.mapColor(MapColor.COLOR_PURPLE).instabreak().noCollision().noOcclusion().noLootTable().randomTicks()
                     .lightLevel(s -> 11).sound(SoundType.GLASS).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
-    public static final DeferredBlock<com.thaumaturgictinkerer.kami.CutPortalBlock> PORTAL_END_CUT = block("portal_end_cut",
+    public static final DeferredBlock<com.thaumaturgictinkerer.kami.CutPortalBlock> PORTAL_END_CUT = kBlock("portal_end_cut",
             p -> new com.thaumaturgictinkerer.kami.CutPortalBlock(p, com.thaumaturgictinkerer.kami.DimensionHop.Kind.END),
             p -> p.mapColor(MapColor.COLOR_BLACK).instabreak().noCollision().noOcclusion().noLootTable()
                     .lightLevel(s -> 15).sound(SoundType.GLASS).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
     /** Raw Bedrock's block item, so the block has the item definition and model every block gets. */
-    public static final DeferredItem<net.minecraft.world.item.BlockItem> RAW_BEDROCK_ITEM = ITEMS.registerSimpleBlockItem(RAW_BEDROCK);
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> RAW_BEDROCK_ITEM = KAMI_ITEMS.registerSimpleBlockItem(RAW_BEDROCK);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.thaumaturgictinkerer"))
             .icon(() -> new ItemStack(DARK_QUARTZ.get()))
             .displayItems((params, out) -> {
                 TAB_ITEMS.forEach(i -> out.accept(i.get()));
+                if (TTConfig.kami()) KAMI_TAB_ITEMS.forEach(i -> out.accept(i.get()));
                 for (String primal : com.thaumaturgictinkerer.crops.CropGenes.PRIMALS) {
                     out.accept(com.thaumaturgictinkerer.crops.InfusedSeedsItem.write(new ItemStack(INFUSED_SEEDS.get()),
                             net.minecraft.resources.Identifier.fromNamespaceAndPath("thaumaturge", primal), Map.of()));
@@ -483,11 +504,11 @@ public final class TTKRegistry {
     }
 
     private static DeferredItem<com.thaumaturgictinkerer.kami.ReinforcedPhialItem> phial(String name, com.thaumaturgictinkerer.kami.DimensionHop.Kind kind) {
-        return item(name, p -> new com.thaumaturgictinkerer.kami.ReinforcedPhialItem(p, kind), p -> kind == null ? p : p.rarity(Rarity.UNCOMMON));
+        return kItem(name, p -> new com.thaumaturgictinkerer.kami.ReinforcedPhialItem(p, kind), p -> kind == null ? p : p.rarity(Rarity.UNCOMMON));
     }
 
     private static DeferredItem<IchorArmorItem> armor(String name, ArmorType type, boolean awakened) {
-        return item(name, p -> new IchorArmorItem(p, type, awakened), p -> {
+        return kItem(name, p -> new IchorArmorItem(p, type, awakened), p -> {
             Item.Properties props = unbreakable(p.humanoidArmor(awakened ? ICHORCLOTH_AWAKENED : ICHORCLOTH, type));
             // The awakened helm doubles as Goggles of Revealing, as TT's did.
             return awakened && type == ArmorType.HELMET ? props.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE) : props;
@@ -513,6 +534,10 @@ public final class TTKRegistry {
                 .build();
     }
 
+    public static void addTabItem(Supplier<? extends Item> item) {
+        TAB_ITEMS.add(item);
+    }
+
     private static <I extends Item> DeferredItem<I> item(String name, Function<Item.Properties, I> factory,
                                                          UnaryOperator<Item.Properties> props) {
         DeferredItem<I> item = ITEMS.registerItem(name, factory, props);
@@ -527,15 +552,34 @@ public final class TTKRegistry {
         return block;
     }
 
+    private static <I extends Item> DeferredItem<I> kItem(String name, Function<Item.Properties, I> factory,
+                                                          UnaryOperator<Item.Properties> props) {
+        DeferredItem<I> item = KAMI_ITEMS.registerItem(name, factory, props);
+        KAMI_TAB_ITEMS.add(item);
+        return item;
+    }
+
+    private static <B extends Block> DeferredBlock<B> kBlock(String name, Function<BlockBehaviour.Properties, B> factory,
+                                                            UnaryOperator<BlockBehaviour.Properties> props) {
+        DeferredBlock<B> block = KAMI_BLOCKS.registerBlock(name, factory, props);
+        KAMI_TAB_ITEMS.add(KAMI_ITEMS.registerSimpleBlockItem(block));
+        return block;
+    }
+
     static void register(IEventBus bus) {
         bus.addListener(TTKRegistry::registerCapabilities);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
-        WAND_CAPS.register(bus);
-        WAND_RODS.register(bus);
         SERIALIZERS.register(bus);
         EFFECTS.register(bus);
         TABS.register(bus);
+        if (TTConfig.kami()) {
+            KAMI_BLOCKS.register(bus);
+            KAMI_ITEMS.register(bus);
+            KAMI_BLOCK_ENTITIES.register(bus);
+            WAND_CAPS.register(bus);
+            WAND_RODS.register(bus);
+        }
     }
 }

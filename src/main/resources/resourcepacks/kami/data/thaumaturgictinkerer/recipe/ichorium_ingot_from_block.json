@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "thaumaturgictinkerer:ichorium_block"
+  ],
+  "result": {
+    "id": "thaumaturgictinkerer:ichorium_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "thaumaturgictinkerer:item/ascended_gauntlet",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -8753522
+      }
+    ]
+  }
+}

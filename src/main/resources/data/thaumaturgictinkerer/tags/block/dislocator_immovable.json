@@ -1,6 +1,19 @@
 {
   "values": [
+    "#minecraft:beds",
+    "#minecraft:doors",
+    {
+      "id": "#minecraft:tall_flowers",
+      "required": false
+    },
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:rose_bush",
+    "minecraft:peony",
+    "minecraft:pitcher_plant",
     "minecraft:bedrock",
+    "minecraft:piston_head",
+    "minecraft:moving_piston",
     "minecraft:end_portal_frame",
     "minecraft:end_portal",
     "minecraft:nether_portal",
@@ -14,7 +27,6 @@
     "minecraft:reinforced_deepslate",
     "minecraft:spawner",
     "minecraft:trial_spawner",
-    "minecraft:vault",
-    "thaumaturgictinkerer:bedrock_raw"
+    "minecraft:vault"
   ]
 }

@@ -87,7 +87,7 @@ public final class DislocateEffect extends AbstractEffectBehavior {
     private void lift(CastContext ctx, LivingEntity caster, BlockPos pos) {
         ServerLevel level = ctx.level();
         BlockState state = level.getBlockState(pos);
-        if (state.isAir() || state.getDestroySpeed(level, pos) < 0 || state.is(DislocatorBlockEntity.IMMOVABLE)
+        if (state.isAir() || DislocatorBlockEntity.isImmovable(level, pos, state)
                 || caster instanceof Player player && !level.mayInteract(player, pos)) {
             return;
         }

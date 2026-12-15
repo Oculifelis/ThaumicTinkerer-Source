@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": "thaumaturgictinkerer:ichor"
+  },
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "result": {
+    "id": "thaumaturgictinkerer:ichor_block",
+    "count": 1
+  }
+}

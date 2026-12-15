@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumaturgictinkerer:item/ichorcloth_chest"
+    "model": "thaumaturgictinkerer:item/ichorcloth_chest",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1
+      }
+    ]
   }
 }

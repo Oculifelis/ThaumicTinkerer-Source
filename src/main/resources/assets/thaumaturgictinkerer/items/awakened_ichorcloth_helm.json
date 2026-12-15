@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumaturgictinkerer:item/awakened_ichorcloth_helm"
+    "model": "thaumaturgictinkerer:item/awakened_ichorcloth_helm",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1
+      }
+    ]
   }
 }

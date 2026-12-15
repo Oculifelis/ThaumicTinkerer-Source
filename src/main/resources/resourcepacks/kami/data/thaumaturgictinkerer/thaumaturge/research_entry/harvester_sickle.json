@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.harvester_sickle.title",
+  "column": 14,
+  "row": 15,
+  "icons": [
+    "thaumaturgictinkerer:harvester_sickle"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.harvester_sickle.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.harvester_sickle.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/harvester_sickle"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_tools"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

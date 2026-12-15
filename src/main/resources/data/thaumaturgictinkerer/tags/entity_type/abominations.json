@@ -1,0 +1,44 @@
+{
+  "values": [
+    {
+      "id": "thaumaturge:eldritch_guardian",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_warden",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_golem",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_hierophant",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_crab",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle_giant",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taintacle_small",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_sheep",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint_swarm",
+      "required": false
+    }
+  ]
+}

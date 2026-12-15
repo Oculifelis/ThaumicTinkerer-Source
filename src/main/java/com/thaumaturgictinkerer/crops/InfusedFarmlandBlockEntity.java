@@ -32,12 +32,12 @@ public class InfusedFarmlandBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        residue = new HashMap<>(input.read("residue", CropGenes.TENDENCIES_CODEC).orElse(Map.of()));
+        residue = new HashMap<>(input.read("residue", CropGenes.RESIDUE_CODEC).orElse(Map.of()));
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        output.store("residue", CropGenes.TENDENCIES_CODEC, residue);
+        output.store("residue", CropGenes.RESIDUE_CODEC, residue);
     }
 }

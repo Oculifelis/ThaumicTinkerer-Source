@@ -3,12 +3,15 @@ package com.thaumaturgictinkerer.kami;
 import com.thaumaturgictinkerer.TTKRegistry;
 import com.thaumaturgictinkerer.ThaumaturgicTinkerer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -38,28 +41,71 @@ public final class BedrockDimension {
                 return;
             }
             RandomSource random = player.getRandom();
-            int x = player.getBlockX() + random.nextInt(101) - 50;
-            int z = player.getBlockZ() + random.nextInt(101) - 50;
-            int y = Math.min(home.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), 120) + 3;
-            go(player, home, new Vec3(x + 0.5, y, z + 0.5));
+            for (int attempt = 0; attempt < 32; attempt++) {
+                int x = player.getBlockX() + random.nextInt(101) - 50;
+                int z = player.getBlockZ() + random.nextInt(101) - 50;
+                BlockPos at = surfaceLanding(home, x, z);
+                if (at != null) {
+                    go(player, home, Vec3.atBottomCenterOf(at));
+                    return;
+                }
+            }
             return;
         }
         ServerLevel bedrock = from.getServer().getLevel(LEVEL);
         if (bedrock == null) {
             return;
         }
-        BlockPos at = new BlockPos(player.getBlockX(), ARRIVAL, player.getBlockZ());
-        // A pocket two wide, stone underfoot, the portal home overhead, in reach of a jump.
-        for (int dx = 0; dx <= 1; dx++) {
-            for (int dz = 0; dz <= 1; dz++) {
-                for (int dy = -1; dy <= 2; dy++) {
-                    BlockPos p = at.offset(dx, dy, dz);
-                    bedrock.setBlockAndUpdate(p, dy == -1 ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        BlockPos origin = new BlockPos(player.getBlockX(), ARRIVAL, player.getBlockZ());
+        BlockPos entry = entryLanding(bedrock, origin);
+        if (entry != null) {
+            go(player, bedrock, Vec3.atBottomCenterOf(entry));
+        }
+    }
+
+    private static @Nullable BlockPos surfaceLanding(ServerLevel home, int x, int z) {
+        BlockPos at = home.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
+        BlockPos floor = at.below();
+        var state = home.getBlockState(floor);
+        if (!home.getWorldBorder().isWithinBounds(at) || home.isOutsideBuildHeight(at.above())
+                || !home.isEmptyBlock(at) || !home.isEmptyBlock(at.above())
+                || net.minecraft.world.entity.EntityType.PLAYER.isBlockDangerous(state)) {
+            return null;
+        }
+        return state.isFaceSturdy(home, floor, Direction.UP) || home.getFluidState(floor).is(FluidTags.WATER) ? at : null;
+    }
+
+    private static @Nullable BlockPos entryLanding(ServerLevel bedrock, BlockPos origin) {
+        // Reuse an existing chamber before excavating another column of native bedrock.
+        for (boolean existing : new boolean[] {true, false}) {
+            for (BlockPos cursor : BlockPos.withinManhattan(origin, 8, 0, 8)) {
+                BlockPos at = cursor.immutable();
+                BlockPos roof = at.above(2);
+                if (!bedrock.getWorldBorder().isWithinBounds(at) || !bedrock.getBlockState(at.below()).isFaceSturdy(bedrock, at.below(), Direction.UP)) {
+                    continue;
                 }
+                if (existing) {
+                    if (!bedrock.getBlockState(roof).is(TTKRegistry.BEDROCK_PORTAL.get())
+                            || !bedrock.isEmptyBlock(at) || !bedrock.isEmptyBlock(at.above())) {
+                        continue;
+                    }
+                } else {
+                    if (!bedrock.getBlockState(roof).is(Blocks.BEDROCK)
+                            || !excavatable(bedrock, at) || !excavatable(bedrock, at.above())) {
+                        continue;
+                    }
+                    bedrock.setBlockAndUpdate(at, Blocks.AIR.defaultBlockState());
+                    bedrock.setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState());
+                    bedrock.setBlockAndUpdate(roof, TTKRegistry.BEDROCK_PORTAL.get().defaultBlockState());
+                }
+                return at;
             }
         }
-        bedrock.setBlockAndUpdate(at.above(2), TTKRegistry.BEDROCK_PORTAL.get().defaultBlockState());
-        go(player, bedrock, Vec3.atBottomCenterOf(at));
+        return null;
+    }
+
+    private static boolean excavatable(ServerLevel level, BlockPos at) {
+        return level.isEmptyBlock(at) || level.getBlockState(at).is(Blocks.BEDROCK);
     }
 
     private static void go(ServerPlayer player, ServerLevel to, Vec3 pos) {

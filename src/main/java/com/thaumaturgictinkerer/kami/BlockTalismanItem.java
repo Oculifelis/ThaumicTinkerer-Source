@@ -4,6 +4,8 @@ import com.thaumaturgictinkerer.TTComponents;
 import com.thaumaturgictinkerer.TTCurios;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -28,8 +30,8 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemUtil;
 
 /**
- * Talisman of Remedium / Block Talisman (TT ItemBlockTalisman): a bottomless bag for one kind of block. Use it on a
- * block to bind it (once), then use it to place that block, or on a chest to empty it there. Sneak-use toggles it;
+ * Black Hole Ring / Block Talisman (TT ItemBlockTalisman): a five-material construction stockpile. Use it on a
+ * block to select a material, then use it to place that block, or on a chest to empty it there. Sneak-use toggles it;
  * while on, it soaks up every stack of its block in your inventory except one, which it keeps full.
  */
 public class BlockTalismanItem extends Item {
@@ -45,6 +47,46 @@ public class BlockTalismanItem extends Item {
         return stack.getOrDefault(KamiGear.STORED.get(), 0);
     }
 
+    static Map<Block, Integer> reserves(ItemStack stack) {
+        return stack.getOrDefault(KamiGear.PALETTE.get(), Map.of());
+    }
+
+    static int count(ItemStack stack, Block block) {
+        return block == bound(stack) ? stored(stack) : reserves(stack).getOrDefault(block, 0);
+    }
+
+    static void setCount(ItemStack stack, Block block, int count) {
+        if (block == bound(stack)) {
+            stack.set(KamiGear.STORED.get(), count);
+        } else {
+            var values = new LinkedHashMap<>(reserves(stack));
+            values.put(block, count);
+            stack.set(KamiGear.PALETTE.get(), Map.copyOf(values));
+        }
+    }
+
+    static boolean select(ItemStack stack, Block block) {
+        Block current = bound(stack);
+        if (current == block) return true;
+        var other = new LinkedHashMap<>(reserves(stack));
+        if (!other.containsKey(block) && other.size() >= 4 && current != null && stored(stack) > 0) return false;
+        int amount = other.getOrDefault(block, 0);
+        other.remove(block);
+        // When all slots are bound, an empty selected slot can be rebound.
+        if (current != null && other.size() < 4) other.put(current, stored(stack));
+        stack.set(KamiGear.BOUND_BLOCK.get(), block);
+        stack.set(KamiGear.STORED.get(), amount);
+        stack.set(KamiGear.PALETTE.get(), Map.copyOf(other));
+        return true;
+    }
+
+    static List<ItemStack> carried(Player player) {
+        List<ItemStack> result = new ArrayList<>(TTCurios.worn(player));
+        Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) result.add(inv.getItem(i));
+        return result.stream().filter(s -> s.getItem() instanceof BlockTalismanItem).toList();
+    }
+
     /** Takes up to {@code count} of the bound block out (creative players take for free). */
     public static int take(ItemStack talisman, int count, Player player) {
         if (player.hasInfiniteMaterials()) {
@@ -58,7 +100,8 @@ public class BlockTalismanItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!player.isShiftKeyDown()) {
-            return InteractionResult.PASS;
+            if (!level.isClientSide()) PaletteMenu.open(player, hand);
+            return InteractionResult.SUCCESS;
         }
         ItemStack stack = player.getItemInHand(hand);
         boolean on = !stack.getOrDefault(TTComponents.ACTIVE.get(), false);
@@ -70,19 +113,21 @@ public class BlockTalismanItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        if (player == null || player.isShiftKeyDown()) {
+        if (player == null) {
             return InteractionResult.PASS;
         }
         Level level = context.getLevel();
         ItemStack stack = context.getItemInHand();
         BlockPos pos = context.getClickedPos();
         Block block = bound(stack);
-        if (block == null) {
+        if (block == null || player.isShiftKeyDown()) {
             Block clicked = level.getBlockState(pos).getBlock();
-            if (clicked.asItem() == Items.AIR) {
+            if (!(clicked.asItem() instanceof BlockItem)) {
                 return InteractionResult.FAIL;
             }
-            stack.set(KamiGear.BOUND_BLOCK.get(), clicked);
+            if (!level.isClientSide() && !select(stack, clicked)) {
+                player.sendOverlayMessage(Component.translatable("message.thaumaturgictinkerer.palette.full"));
+            }
             return InteractionResult.SUCCESS;
         }
         if (level.isClientSide()) {
@@ -117,35 +162,38 @@ public class BlockTalismanItem extends Item {
     /** Every 20 ticks: active talismans soak up their block, keeping one stack in the inventory full. */
     static void tickInventory(Player player) {
         Inventory inv = player.getInventory();
-        List<ItemStack> talismans = new ArrayList<>(TTCurios.worn(player));
-        for (int t = 0; t < inv.getContainerSize(); t++) {
-            talismans.add(inv.getItem(t));
+        for (ItemStack talisman : carried(player)) {
+            if (bound(talisman) == null || !talisman.getOrDefault(TTComponents.ACTIVE.get(), false)) continue;
+            absorb(inv, talisman, bound(talisman));
+            for (Block block : reserves(talisman).keySet()) absorb(inv, talisman, block);
         }
-        for (ItemStack talisman : talismans) {
-            Block block = talisman.getItem() instanceof BlockTalismanItem ? bound(talisman) : null;
-            if (block == null || !talisman.getOrDefault(TTComponents.ACTIVE.get(), false)) {
+    }
+
+    private static void absorb(Inventory inv, ItemStack talisman, Block block) {
+        Item item = block.asItem();
+        ItemStack keep = null;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack stack = inv.getItem(i);
+            if (!stack.is(item) || !stack.isComponentsPatchEmpty()) {
                 continue;
             }
-            Item item = block.asItem();
-            ItemStack keep = null;
-            for (int i = 0; i < inv.getContainerSize(); i++) {
-                ItemStack stack = inv.getItem(i);
-                if (!stack.is(item) || !stack.isComponentsPatchEmpty()) {
-                    continue;
-                }
-                if (keep == null) {
-                    keep = stack;
-                } else {
-                    talisman.set(KamiGear.STORED.get(), stored(talisman) + stack.getCount());
-                    inv.setItem(i, ItemStack.EMPTY);
+            if (keep == null) {
+                keep = stack;
+            } else {
+                int moved = Math.min(stack.getCount(), Integer.MAX_VALUE - count(talisman, block));
+                if (moved > 0) {
+                    setCount(talisman, block, count(talisman, block) + moved);
+                    stack.shrink(moved);
+                    inv.setChanged();
                 }
             }
-            if (keep != null) {
-                int want = keep.getMaxStackSize() - keep.getCount();
-                int got = Math.min(want, stored(talisman));
-                talisman.set(KamiGear.STORED.get(), stored(talisman) - got);
-                keep.grow(got);
-            }
+        }
+        if (keep != null) {
+            int want = keep.getMaxStackSize() - keep.getCount();
+            int got = Math.min(want, count(talisman, block));
+            if (got == 0) return;
+            setCount(talisman, block, count(talisman, block) - got);
+            keep.grow(got);
         }
     }
 

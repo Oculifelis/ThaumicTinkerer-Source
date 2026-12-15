@@ -49,7 +49,12 @@
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "thaumaturgictinkerer:item/infused_seeds_generic"
+      "model": "thaumaturgictinkerer:item/infused_seeds_generic",
+      "tints": [
+        {
+          "type": "thaumaturgictinkerer:crop_aspect"
+        }
+      ]
     }
   }
 }

@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "thaumaturgictinkerer:item/ichorcloth_boots"
+    "model": "thaumaturgictinkerer:item/ichorcloth_boots",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1
+      }
+    ]
   }
 }

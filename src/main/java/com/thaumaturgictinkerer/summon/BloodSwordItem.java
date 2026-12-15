@@ -6,6 +6,7 @@ import com.thaumaturgictinkerer.TTKRegistry;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,7 +80,9 @@ public class BloodSwordItem extends Item {
                 return;
             }
             LivingEntity target = event.getEntity();
-            if (target.isUsingItem() && target.getUseItem().getItem() instanceof BloodSwordItem) {
+            if (target.isUsingItem() && target.getUseItem().getItem() instanceof BloodSwordItem
+                    && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
+                    && !event.getSource().is(DamageTypeTags.BYPASSES_SHIELD)) {
                 event.setCanceled(true);
                 selfHarm(target, 3);
                 return;

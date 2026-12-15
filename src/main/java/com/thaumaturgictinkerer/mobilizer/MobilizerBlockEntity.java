@@ -3,6 +3,7 @@ package com.thaumaturgictinkerer.mobilizer;
 import com.thaumaturgictinkerer.TTKRegistry;
 import com.thaumaturgictinkerer.device.BlockMover;
 import com.thaumaturgictinkerer.device.DisplayBlockEntity;
+import com.thaumaturgictinkerer.transvector.DislocatorBlockEntity;
 import com.thaumaturgictinkerer.transvector.Linkable;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -74,20 +75,23 @@ public class MobilizerBlockEntity extends DisplayBlockEntity implements Linkable
                 || !(level instanceof ServerLevel server)) {
             return;
         }
+        BlockPos cargoAt = pos.above();
+        BlockState load = level.getBlockState(cargoAt);
+        boolean carry = !load.isAir();
+        if (carry && DislocatorBlockEntity.isImmovable(server, cargoAt, load)) {
+            return;
+        }
+        List<Entity> riders = level.getEntitiesOfClass(Entity.class, new AABB(cargoAt).expandTowards(0, 1, 0));
         BlockPos next = pos.relative(be.heading);
-        if (!between(be.relayA, be.relayB, next) || !level.getBlockState(next).canBeReplaced()
-                || !level.getBlockState(next.above()).canBeReplaced() && !level.getBlockState(pos.above()).isAir()) {
-            be.heading = be.heading.getOpposite();
-            be.setChanged();
-            next = pos.relative(be.heading);
-            if (!between(be.relayA, be.relayB, next) || !level.getBlockState(next).canBeReplaced()) {
+        if (!be.canMove(server, next, carry, riders)) {
+            Direction reverse = be.heading.getOpposite();
+            next = pos.relative(reverse);
+            if (!be.canMove(server, next, carry, riders)) {
                 return;
             }
+            be.heading = reverse;
+            be.setChanged();
         }
-        BlockPos cargoAt = pos.above();
-        boolean carry = !level.getBlockState(cargoAt).isAir() && level.getBlockState(next.above()).canBeReplaced()
-                && level.getBlockState(cargoAt).getDestroySpeed(level, cargoAt) >= 0;
-        List<Entity> riders = level.getEntitiesOfClass(Entity.class, new AABB(cargoAt).expandTowards(0, 1, 0));
         BlockMover self = BlockMover.take(server, pos);
         BlockMover cargo = carry ? BlockMover.take(server, cargoAt) : null;
         if (cargo != null) {
@@ -102,6 +106,21 @@ public class MobilizerBlockEntity extends DisplayBlockEntity implements Linkable
         int dz = next.getZ() - pos.getZ();
         riders.forEach(e -> e.teleportTo(e.getX() + dx, e.getY(), e.getZ() + dz));
         level.playSound(null, next, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.4f, 1.3f);
+    }
+
+    private boolean canMove(ServerLevel level, BlockPos next, boolean carry, List<Entity> riders) {
+        if (!between(relayA, relayB, next) || !level.getBlockState(next).canBeReplaced()
+                || (carry && !level.getBlockState(next.above()).canBeReplaced())) {
+            return false;
+        }
+        int dx = next.getX() - worldPosition.getX();
+        int dz = next.getZ() - worldPosition.getZ();
+        for (Entity rider : riders) {
+            if (level.getBlockCollisions(rider, rider.getBoundingBox().move(dx, 0, dz)).iterator().hasNext()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override

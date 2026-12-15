@@ -2,12 +2,18 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "thaumaturgictinkerer:ichorcloth_awakened"
+        "texture": "thaumaturgictinkerer:ichorcloth_awakened",
+        "dyeable": {
+          "color_when_undyed": 16777215
+        }
       }
     ],
     "humanoid_leggings": [
       {
-        "texture": "thaumaturgictinkerer:ichorcloth_awakened"
+        "texture": "thaumaturgictinkerer:ichorcloth_awakened",
+        "dyeable": {
+          "color_when_undyed": 16777215
+        }
       }
     ]
   }

@@ -1,0 +1,23 @@
+{
+  "type": "hephaestus:melting",
+  "fuel": {
+    "amount": 50,
+    "id": "hephaestus:molten_blaze"
+  },
+  "ingredient": "#c:ingots/ichorium",
+  "result": {
+    "amount": 90,
+    "id": "thaumaturgictinkerer:molten_ichorium"
+  },
+  "temperature": 1900,
+  "time": 100,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/ichorium"
+      }
+    }
+  ]
+}

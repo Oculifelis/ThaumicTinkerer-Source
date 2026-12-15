@@ -31,6 +31,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Kamitesque phase 8b glue: the Portal Rift entity type and the Aided Eye's gaze. */
 public final class KamiRifts {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, ThaumaturgicTinkerer.MODID);
+    public static final DeferredHolder<EntityType<?>, EntityType<StormbreakerEntity>> STORMBREAKER = ENTITY_TYPES.register("stormbreaker",
+            () -> EntityType.Builder.<StormbreakerEntity>of(StormbreakerEntity::new, MobCategory.MISC).sized(0.35f, 0.35f)
+                    .noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(1)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ThaumaturgicTinkerer.id("stormbreaker"))));
+
     public static final DeferredHolder<EntityType<?>, EntityType<PortalRiftEntity>> PORTAL_RIFT = ENTITY_TYPES.register("portal_rift",
             () -> EntityType.Builder.<PortalRiftEntity>of(PortalRiftEntity::new, MobCategory.MISC).sized(1f, 1.5f).fireImmune()
                     .clientTrackingRange(8).build(ResourceKey.create(Registries.ENTITY_TYPE, ThaumaturgicTinkerer.id("portal_rift"))));
