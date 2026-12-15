@@ -41,8 +41,11 @@ public class InfusedSeedsItem extends Item {
 
     public static ItemStack write(ItemStack stack, ResourceLocation aspect, Map<String, Integer> tendencies) {
         stack.set(TTComponents.CROP_ASPECT.get(), aspect);
-        if (!tendencies.isEmpty()) {
-            stack.set(TTComponents.TENDENCIES.get(), Map.copyOf(tendencies));
+        Map<String, Integer> normalized = CropGenes.normalizeGenes(tendencies);
+        if (normalized.isEmpty()) {
+            stack.remove(TTComponents.TENDENCIES.get());
+        } else {
+            stack.set(TTComponents.TENDENCIES.get(), Map.copyOf(normalized));
         }
         return stack;
     }

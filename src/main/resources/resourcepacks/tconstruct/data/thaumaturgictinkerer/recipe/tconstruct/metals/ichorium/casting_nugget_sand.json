@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/ichorium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "fluid": {
+    "tag": "c:molten_ichorium",
+    "amount": 10
+  },
+  "result": {
+    "tag": "c:nuggets/ichorium"
+  },
+  "cooling_time": 20,
+  "cast": {
+    "tag": "tconstruct:casts/single_use/nugget"
+  },
+  "cast_consumed": true
+}

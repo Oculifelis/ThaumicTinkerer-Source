@@ -1,0 +1,10 @@
+{
+  "type": "modernfoundry:material_melting",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/part_melting",
+  "input": "thaumaturgictinkerer:ichorium",
+  "result": {
+    "tag": "c:molten_ichorium",
+    "amount": 90
+  },
+  "temperature": 1900
+}

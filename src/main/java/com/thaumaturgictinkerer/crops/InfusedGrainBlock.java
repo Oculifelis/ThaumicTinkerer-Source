@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -96,6 +97,20 @@ public class InfusedGrainBlock extends CropBlock implements EntityBlock {
                 : (l, p, s, be) -> InfusedGrainBlockEntity.serverTick(l, p, s, (InfusedGrainBlockEntity) be);
     }
 
+    public static void onHarvest(BlockDropsEvent event) {
+        if (!(event.getBlockEntity() instanceof InfusedGrainBlockEntity grain) || event.getState().getValue(AGE) < 7
+                || !(event.getLevel().getBlockEntity(event.getPos().below()) instanceof InfusedFarmlandBlockEntity soil)) {
+            return;
+        }
+        int earth = CropGenes.get(grain.tendencies(), "terra");
+        for (int added = 1; added <= CropGenes.MAX_RESIDUE; added++) {
+            soil.add(grain.aspect().toString());
+            if (event.getLevel().getRandom().nextInt(55) >= earth) {
+                break;
+            }
+        }
+    }
+
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         List<ItemStack> drops = new ArrayList<>();
@@ -127,25 +142,21 @@ public class InfusedGrainBlock extends CropBlock implements EntityBlock {
         ItemStack seed = new ItemStack(TTKRegistry.INFUSED_SEEDS.get());
         InfusedSeedsItem.write(seed, seedAspect, genes);
         int entropy = CropGenes.get(genes, "perditio");
-        while (random.nextInt(10000) < entropy * entropy) {
+        while (seed.getCount() < seed.getMaxStackSize() && random.nextInt(10000) < entropy * entropy) {
             seed.grow(1);
         }
         drops.add(seed);
 
         if (ripe) {
-            if (soil != null) {
-                do {
-                    soil.add(grain.aspect().toString());
-                } while (random.nextInt(55) < CropGenes.get(genes, "terra"));
-            }
             var loot = CropGenes.aspect(level, grain.aspect()).map(h -> h.getData(TTDataMaps.CROP_LOOT)).orElse(null);
             if (loot != null && !loot.isEmpty()) {
+                int rolls = 0;
                 do {
                     ItemStack harvest = TTDataMaps.CropLoot.pick(loot, level, random);
                     if (!harvest.isEmpty()) {
                         drops.add(harvest);
                     }
-                } while (random.nextInt(75) < CropGenes.get(genes, "ordo"));
+                } while (++rolls < 64 && random.nextInt(75) < CropGenes.get(genes, "ordo"));
             }
         }
         return drops;

@@ -1,0 +1,51 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.eternal.title",
+  "column": 20,
+  "row": 15,
+  "icons": [
+    "minecraft:netherite_pickaxe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.eternal.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:infusion",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        },
+        {
+          "type": "theory",
+          "category": "thaumaturge:eldritch",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.eternal.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:infusion/eternal"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:ichor_tools"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

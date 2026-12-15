@@ -27,6 +27,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Configurable {
     private int reach = 1;
     private boolean wasPowered;
+    private boolean samplePowerOnLoad;
 
     public RemotePlacerBlockEntity(BlockPos pos, BlockState state) {
         super(TTKRegistry.REMOTE_PLACER_BE.get(), pos, state);
@@ -51,10 +52,14 @@ public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Confi
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RemotePlacerBlockEntity be) {
         boolean powered = level.hasNeighborSignal(pos);
-        if (powered && !be.wasPowered && level instanceof ServerLevel server && !be.held.isEmpty()) {
+        if (!be.samplePowerOnLoad && powered && !be.wasPowered && level instanceof ServerLevel server && !be.held.isEmpty()) {
             be.place(server, state.getValue(DeviceBlock.FACING));
         }
-        be.wasPowered = powered;
+        if (be.wasPowered != powered || be.samplePowerOnLoad) {
+            be.wasPowered = powered;
+            be.samplePowerOnLoad = false;
+            be.setChanged();
+        }
     }
 
     private void place(ServerLevel level, Direction facing) {
@@ -78,7 +83,10 @@ public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Confi
     protected void loadAdditional(CompoundTag ttTag, HolderLookup.Provider ttRegs) {
         super.loadAdditional(ttTag, ttRegs);
         ValueInput input = new ValueInput(ttTag, ttRegs);
-        reach = Math.max(1, input.getIntOr("reach", 1));
+        reach = Math.clamp(input.getIntOr("reach", 1), 1, 16);
+        var saved = input.read("powered", com.mojang.serialization.Codec.BOOL);
+        samplePowerOnLoad = saved.isEmpty();
+        wasPowered = saved.orElse(false);
     }
 
     @Override
@@ -86,5 +94,8 @@ public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Confi
         super.saveAdditional(ttTag, ttRegs);
         ValueOutput output = new ValueOutput(ttTag, ttRegs);
         output.putInt("reach", reach);
+        if (!samplePowerOnLoad) {
+            output.putBoolean("powered", wasPowered);
+        }
     }
 }

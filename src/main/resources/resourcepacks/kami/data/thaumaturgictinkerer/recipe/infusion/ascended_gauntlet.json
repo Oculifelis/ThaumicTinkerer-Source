@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichorcloth_rod"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichorium_cap"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_cap"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturgictinkerer:ascended_gauntlet"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:ascended_gauntlet",
+    "count": 1
+  }
+}

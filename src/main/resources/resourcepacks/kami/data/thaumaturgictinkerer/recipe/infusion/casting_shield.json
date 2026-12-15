@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:shield"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturgictinkerer:casting_shield"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:casting_shield",
+    "count": 1
+  }
+}

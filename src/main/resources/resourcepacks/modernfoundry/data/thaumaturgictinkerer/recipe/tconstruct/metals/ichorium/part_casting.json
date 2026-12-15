@@ -1,0 +1,10 @@
+{
+  "type": "modernfoundry:material_fluid",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/part_casting",
+  "fluid": {
+    "tag": "thaumaturgictinkerer:molten/ichorium",
+    "amount": 90
+  },
+  "output": "thaumaturgictinkerer:ichorium",
+  "temperature": 1900
+}

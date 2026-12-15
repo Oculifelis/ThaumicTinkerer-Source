@@ -1,0 +1,19 @@
+{
+  "type": "modernfoundry:melting",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/melting_block",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:storage_blocks/ichorium"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:storage_blocks/ichorium"
+  },
+  "result": {
+    "tag": "c:molten_ichorium",
+    "amount": 810
+  },
+  "temperature": 1900,
+  "time": 136
+}

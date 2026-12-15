@@ -38,16 +38,24 @@ public class AwakenedPickItem extends net.minecraft.world.item.PickaxeItem imple
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        return new InteractionResultHolder<>(use0(level, player, hand), player.getItemInHand(hand));
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return new net.minecraft.world.InteractionResultHolder<>(AwakenedArts.use(player, hand, AwakenedArts.Art.PICK), player.getItemInHand(hand));
     }
 
-    private InteractionResult use0(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return InteractionResult.PASS;
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
-        return InteractionResult.SUCCESS;
+    @Override
+    public void onUseTick(net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, ItemStack stack, int remaining) {
+        AwakenedArts.preview(stack, user, getUseDuration(stack, user) - remaining, AwakenedArts.Art.PICK);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user) { return 72000; }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) { return net.minecraft.world.item.UseAnim.BOW; }
+
+    @Override
+    public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, int remaining) {
+        AwakenedArts.release(stack, user, getUseDuration(stack,user) - remaining, AwakenedArts.Art.PICK);
     }
 
     @Override
@@ -56,7 +64,11 @@ public class AwakenedPickItem extends net.minecraft.world.item.PickaxeItem imple
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         if (player == null || !level.getBlockState(pos).is(Blocks.BEDROCK)) {
-            return player != null && player.isShiftKeyDown() ? use0(level, player, context.getHand()) : InteractionResult.PASS;
+            if (player != null && player.isShiftKeyDown()) {
+                if (level instanceof ServerLevel) AwakenedTools.cycle(player, context.getItemInHand(), kind());
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
         }
         if (!(level instanceof ServerLevel server)) {
             return InteractionResult.SUCCESS;

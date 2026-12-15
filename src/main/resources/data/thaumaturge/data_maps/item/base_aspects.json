@@ -1,92 +1,6 @@
 {
   "replace": false,
   "values": {
-    "thaumaturgictinkerer:bedrock_raw": [
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:shard_nether": [
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:shard_end": [
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:reinforced_phial_nether": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:reinforced_phial_end": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:portal_nether_cut": [
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:portal_end_cut": [
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 4
-      }
-    ],
     "thaumaturgictinkerer:infused_grain_aer": [
       {
         "aspect": "thaumaturge:herba",
@@ -295,24 +209,6 @@
       {
         "aspect": "thaumaturge:herba",
         "amount": 2
-      }
-    ],
-    "thaumaturgictinkerer:ichorium_nugget": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 1
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 1
       }
     ]
   }

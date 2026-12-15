@@ -1,0 +1,21 @@
+{
+  "type": "modernfoundry:casting_table",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/casting_ingot",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:ingots/ichorium"
+    }
+  ],
+  "fluid": {
+    "tag": "c:molten_ichorium",
+    "amount": 90
+  },
+  "result": {
+    "tag": "c:ingots/ichorium"
+  },
+  "cooling_time": 65,
+  "cast": {
+    "tag": "modernfoundry:casts/multi_use/ingot"
+  }
+}

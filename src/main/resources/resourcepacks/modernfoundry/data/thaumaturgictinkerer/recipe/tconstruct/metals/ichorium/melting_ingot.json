@@ -1,0 +1,19 @@
+{
+  "type": "modernfoundry:melting",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/melting_ingot",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:ingots/ichorium"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:ingots/ichorium"
+  },
+  "result": {
+    "tag": "c:molten_ichorium",
+    "amount": 90
+  },
+  "temperature": 1900,
+  "time": 65
+}

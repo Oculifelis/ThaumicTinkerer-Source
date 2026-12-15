@@ -31,19 +31,14 @@ public class AwakenedSwordItem extends SwordItem implements AwakenedTools.Awaken
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        return new InteractionResultHolder<>(use0(level, player, hand), player.getItemInHand(hand));
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return new net.minecraft.world.InteractionResultHolder<>(AwakenedArts.use(player, hand, AwakenedArts.Art.SWORD), player.getItemInHand(hand));
     }
 
-    private InteractionResult superUse(Level level, Player player, InteractionHand hand) {
-        return super.use(level, player, hand).getResult();
-    }
-
-    private InteractionResult use0(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return superUse(level, player, hand);
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        if (context.getPlayer() == null || !context.getPlayer().isShiftKeyDown()) return super.useOn(context);
+        if (context.getLevel() instanceof net.minecraft.server.level.ServerLevel) AwakenedTools.cycle(context.getPlayer(), context.getItemInHand(), kind());
         return InteractionResult.SUCCESS;
     }
 

@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgictinkerer.focus_ender_chest.stage_1",
-      "recipes": [
-        "thaumaturgictinkerer:arcane/focus_ender_chest"
-      ]
+      "recipes": []
     }
   ],
   "parents": [

@@ -24,9 +24,7 @@
     },
     {
       "text": "research.thaumaturgictinkerer.focus_flight.stage_1",
-      "recipes": [
-        "thaumaturgictinkerer:infusion/focus_flight"
-      ]
+      "recipes": []
     }
   ],
   "parents": [

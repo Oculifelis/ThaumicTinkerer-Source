@@ -4,6 +4,12 @@ import com.thaumaturgictinkerer.TTComponents;
 import com.thaumaturgictinkerer.TTKRegistry;
 import com.thaumaturgictinkerer.device.DisplayBlockEntity;
 import java.util.List;
+import java.util.Optional;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +31,23 @@ import net.minecraft.world.phys.Vec3;
  * put into a Mob Magnet limits it to that one kind of creature; it also picks adults or young.
  */
 public class MagnetBlockEntity extends DisplayBlockEntity {
+    static final int FILTER_SIZE = 12;
+    record Sample(ItemStack stack, Optional<TagKey<Item>> tag) {
+        static final Codec<Sample> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                ItemStack.CODEC.fieldOf("stack").forGetter(Sample::stack),
+                TagKey.codec(Registries.ITEM).optionalFieldOf("tag").forGetter(Sample::tag)
+        ).apply(instance, Sample::new));
+
+        boolean matches(ItemStack drop, boolean exact) {
+            if (tag.isPresent()) return drop.is(tag.get());
+            return exact ? ItemStack.isSameItemSameComponents(drop, stack) : drop.is(stack.getItem());
+        }
+    }
+
+    private static final Codec<List<Sample>> SAMPLES = Sample.CODEC.listOf(0, FILTER_SIZE);
+    private final java.util.ArrayList<Sample> samples = new java.util.ArrayList<>();
+    private boolean deny;
+    private boolean exact;
     private final boolean mobs;
 
     public MagnetBlockEntity(BlockPos pos, BlockState state) {
@@ -47,9 +70,76 @@ public class MagnetBlockEntity extends DisplayBlockEntity {
         return 0.4f;
     }
 
+    boolean acceptsDrop(ItemStack stack) {
+        if (samples.isEmpty()) return true;
+        for (Sample sample : samples) {
+            if (sample.matches(stack, exact)) {
+                return !deny;
+            }
+        }
+        return deny;
+    }
+
+    List<Sample> samples() {
+        return java.util.Collections.unmodifiableList(samples);
+    }
+
+    void addSample(ItemStack stack) {
+        if (stack.isEmpty() || samples.size() == FILTER_SIZE
+                || samples.stream().anyMatch(s -> ItemStack.isSameItemSameComponents(s.stack(), stack))) return;
+        samples.add(new Sample(stack.copyWithCount(1), Optional.empty()));
+        setChanged();
+    }
+
+    void removeSample(Sample shown) {
+        if (samples.remove(shown)) setChanged();
+    }
+
+    void setTag(Sample shown, Optional<TagKey<Item>> tag) {
+        int index = samples.indexOf(shown);
+        if (index >= 0 && (tag.isEmpty() || shown.stack().is(tag.get()))) {
+            samples.set(index, new Sample(shown.stack(), tag));
+            setChanged();
+        }
+    }
+
+    boolean deny() { return deny; }
+    boolean exact() { return exact; }
+
+    void setDeny(boolean value) {
+        deny = value;
+        setChanged();
+    }
+
+    void setExact(boolean value) {
+        exact = value;
+        setChanged();
+    }
+
+    @Override
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+        super.loadAdditional(tag, regs);
+        var input = new com.thaumaturgictinkerer.compat.ValueInput(tag, regs);
+        samples.clear();
+        samples.addAll(input.read("filter_samples", SAMPLES).orElse(List.of()));
+        deny = input.getBooleanOr("filter_deny", false);
+        exact = input.getBooleanOr("filter_exact", false);
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider regs) {
+        super.saveAdditional(tag, regs);
+        var output = new com.thaumaturgictinkerer.compat.ValueOutput(tag, regs);
+        if (!mobs) {
+            output.store("filter_samples", SAMPLES, samples);
+            output.putBoolean("filter_deny", deny);
+            output.putBoolean("filter_exact", exact);
+        }
+    }
+
     private boolean wants(Entity entity, boolean young) {
         if (!mobs) {
-            return entity instanceof ItemEntity;
+            return entity instanceof ItemEntity item && acceptsDrop(item.getItem());
         }
         if (!(entity instanceof LivingEntity) || entity instanceof Player) {
             return false;

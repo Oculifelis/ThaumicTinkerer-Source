@@ -35,13 +35,13 @@ public class InfusedFarmlandBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag ttTag, HolderLookup.Provider ttRegs) {
         super.loadAdditional(ttTag, ttRegs);
         ValueInput input = new ValueInput(ttTag, ttRegs);
-        residue = new HashMap<>(input.read("residue", CropGenes.TENDENCIES_CODEC).orElse(Map.of()));
+        residue = new HashMap<>(input.read("residue", CropGenes.RESIDUE_CODEC).orElse(Map.of()));
     }
 
     @Override
     protected void saveAdditional(CompoundTag ttTag, HolderLookup.Provider ttRegs) {
         super.saveAdditional(ttTag, ttRegs);
         ValueOutput output = new ValueOutput(ttTag, ttRegs);
-        output.store("residue", CropGenes.TENDENCIES_CODEC, residue);
+        output.store("residue", CropGenes.RESIDUE_CODEC, residue);
     }
 }

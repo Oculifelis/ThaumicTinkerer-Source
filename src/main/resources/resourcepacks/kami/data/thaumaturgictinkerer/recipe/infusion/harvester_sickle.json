@@ -1,0 +1,44 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 80
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 64
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturgictinkerer:ichorium_hoe"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichor"
+    },
+    {
+      "item": "minecraft:shears"
+    },
+    {
+      "item": "thaumaturgictinkerer:infused_seeds"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "thaumaturgictinkerer:infused_seeds"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturgictinkerer:harvester_sickle"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:harvester_sickle",
+    "count": 1
+  }
+}

@@ -34,12 +34,14 @@ public final class KamiEvents {
 
     public static void register(IEventBus modBus) {
         modBus.addListener((RegisterPayloadHandlersEvent e) ->
-                e.registrar("1").playToServer(KamiSwingPayload.TYPE, KamiSwingPayload.CODEC, KamiSwingPayload::handle));
+                e.registrar("1").playToServer(KamiSwingPayload.TYPE, KamiSwingPayload.CODEC, KamiSwingPayload::handle)
+                        .playToServer(KamiJumpPayload.TYPE, KamiJumpPayload.CODEC, KamiJumpPayload::handle));
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener(KamiEvents::onEntityTick);
         game.addListener(KamiEvents::onJoin);
         game.addListener(KamiEvents::onPickup);
         game.addListener(KamiEvents::onBlockDrops);
+        game.addListener(net.neoforged.bus.api.EventPriority.LOWEST, HarvesterSickleItem::recordDrops);
         game.addListener(KamiEvents::onTooltip);
         game.addListener(KamiCombat::onAttack);
         game.addListener(KamiCombat::onDamage);

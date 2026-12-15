@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/ichorium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "c:nuggets/ichorium"
+  },
+  "material": "thaumaturgictinkerer:ichorium",
+  "needed": 9,
+  "value": 1
+}

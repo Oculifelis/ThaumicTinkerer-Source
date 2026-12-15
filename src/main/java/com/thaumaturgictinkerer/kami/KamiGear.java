@@ -59,6 +59,12 @@ public final class KamiGear {
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ThaumaturgicTinkerer.MODID);
 
     /** Awakened tool mode, 0-2 (TT kept it in the item damage). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SPECIAL_MODE =
+            COMPONENTS.registerComponentType("special_mode", b -> b.persistent(Codec.intRange(0, 4)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> AXE_IMPACT =
+            COMPONENTS.registerComponentType("axe_impact", b -> b.persistent(Codec.intRange(0, 3)).networkSynchronized(ByteBufCodecs.VAR_INT));
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TOOL_MODE =
             COMPONENTS.registerComponentType("tool_mode", b -> b.persistent(Codec.intRange(0, 2)).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** Sky Pearl: the warp gate it is bound to. */
@@ -68,6 +74,10 @@ public final class KamiGear {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Block>> BOUND_BLOCK =
             COMPONENTS.registerComponentType("bound_block", b -> b.persistent(BuiltInRegistries.BLOCK.byNameCodec())
                     .networkSynchronized(ByteBufCodecs.registry(Registries.BLOCK)));
+    // The selected material stays in BOUND_BLOCK/STORED so single-material talismans migrate without conversion.
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<Block, Integer>>> PALETTE =
+            COMPONENTS.registerComponentType("palette", b -> b.persistent(
+                    Codec.unboundedMap(BuiltInRegistries.BLOCK.byNameCodec(), ExtraCodecs.NON_NEGATIVE_INT)));
     /** Block Talisman: how many of the bound block it holds. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED =
             COMPONENTS.registerComponentType("stored", b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
@@ -104,8 +114,13 @@ public final class KamiGear {
         modBus.addListener((RegisterDataMapTypesEvent e) -> e.register(DIMENSION_SHARD));
         IEventBus game = NeoForge.EVENT_BUS;
         game.addListener(KamiGear::onPlayerTick);
+        game.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent event) ->
+                event.getEntity().removeData(KamiData.EXPEDITION.get()));
         game.addListener(KamiGear::onLeftClick);
         game.addListener(KamiGear::onFall);
+        game.addListener(IchorArmorItem::rejectDebuff);
+        game.addListener(AwakenedArts::incoming);
+        game.addListener(AwakenedArts::swing);
         game.addListener(KamiGear::onChangeTarget);
         game.addListener(KamiGear::onDrops);
     }
@@ -129,6 +144,8 @@ public final class KamiGear {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
+        com.thaumaturgictinkerer.spell.Expedition.tick(player, level);
+        if (player instanceof ServerPlayer owner) AxeFlight.recover(owner, level);
         IchorArmorItem.tick(player, level);
         if (player.tickCount % 10 == 0 && has(player, TTKRegistry.CAT_AMULET.get())) {
             calm(player, level);
@@ -186,7 +203,8 @@ public final class KamiGear {
 
     /** Awakened boots: no fall damage while active. */
     private static void onFall(LivingFallEvent event) {
-        if (event.getEntity() instanceof Player player && IchorArmorItem.activeIn(player, net.minecraft.world.entity.EquipmentSlot.FEET)) {
+        if (event.getEntity() instanceof Player player && (IchorArmorItem.activeIn(player, net.minecraft.world.entity.EquipmentSlot.FEET)
+                || IchorArmorItem.activeIn(player, net.minecraft.world.entity.EquipmentSlot.CHEST))) {
             event.setDistance(0);
             event.setCanceled(true);
         }

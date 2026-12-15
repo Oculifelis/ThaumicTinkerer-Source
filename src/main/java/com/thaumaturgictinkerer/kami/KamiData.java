@@ -116,6 +116,19 @@ public final class KamiData {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Banished>> BANISHED = ATTACHMENTS.register("banished",
             () -> AttachmentType.builder(() -> new Banished(0)).serialize(Banished.CODEC.codec()).build());
 
+    /** The thrown axe remains recoverable across player saves and respawns. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<AxeFlight>> AXE_FLIGHT =
+            ATTACHMENTS.register("axe_flight", () -> AttachmentType.builder(() -> AxeFlight.EMPTY)
+                    .serialize(AxeFlight.CODEC.codec()).copyOnDeath().build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<com.thaumaturgictinkerer.spell.Expedition>> EXPEDITION =
+            ATTACHMENTS.register("expedition", () -> AttachmentType.builder(() -> com.thaumaturgictinkerer.spell.Expedition.EMPTY)
+                    .serialize(com.thaumaturgictinkerer.spell.Expedition.CODEC.codec()).build());
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<GatePassage>> GATE_PASSAGE =
+            ATTACHMENTS.register("gate_passage", () -> AttachmentType.builder(() -> GatePassage.EMPTY)
+                    .serialize(GatePassage.CODEC.codec()).build());
+
     /** Game time until which a creature carries a Sharp Eye mark (0 = unmarked); not saved. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> SHARP_EYE_MARK = ATTACHMENTS.register("sharp_eye_mark",
             () -> AttachmentType.builder(() -> 0L).build());

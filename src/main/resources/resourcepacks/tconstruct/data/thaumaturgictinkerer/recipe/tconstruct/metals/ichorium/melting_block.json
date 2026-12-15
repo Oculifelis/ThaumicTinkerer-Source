@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/ichorium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "c:storage_blocks/ichorium"
+  },
+  "result": {
+    "tag": "c:molten_ichorium",
+    "amount": 810
+  },
+  "temperature": 1900,
+  "time": 136
+}

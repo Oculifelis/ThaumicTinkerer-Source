@@ -49,18 +49,26 @@ public final class TTDataMaps {
                 ExtraCodecs.POSITIVE_INT.optionalFieldOf("weight", 1).forGetter(CropLoot::weight),
                 ResourceLocation.CODEC.optionalFieldOf("crystal_aspect").forGetter(CropLoot::crystalAspect)).apply(i, CropLoot::new));
 
+        public net.minecraft.world.item.ItemStack stack(net.minecraft.world.level.Level level) {
+            if (crystalAspect.isPresent()) {
+                return com.thaumaturgictinkerer.crops.CropGenes.aspect(level, crystalAspect.get())
+                        .map(a -> com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess.create(a, count))
+                        .orElse(net.minecraft.world.item.ItemStack.EMPTY);
+            }
+            return new net.minecraft.world.item.ItemStack(item, count);
+        }
+
         public static net.minecraft.world.item.ItemStack pick(java.util.List<CropLoot> loot, net.minecraft.world.level.Level level,
                                                               net.minecraft.util.RandomSource random) {
-            int total = loot.stream().mapToInt(CropLoot::weight).sum();
-            int roll = random.nextInt(Math.max(1, total));
+            long total = loot.stream().mapToLong(CropLoot::weight).sum();
+            if (total == 0) {
+                return net.minecraft.world.item.ItemStack.EMPTY;
+            }
+            java.util.random.RandomGenerator generator = random::nextLong;
+            long roll = total <= Integer.MAX_VALUE ? random.nextInt((int) total) : generator.nextLong(total);
             for (CropLoot entry : loot) {
                 if (roll < entry.weight()) {
-                    if (entry.crystalAspect().isPresent()) {
-                        return com.thaumaturgictinkerer.crops.CropGenes.aspect(level, entry.crystalAspect().get())
-                                .map(a -> com.leclowndu93150.thaumaturge.api.essentia.EssentiaCrystalAccess.create(a, entry.count()))
-                                .orElse(net.minecraft.world.item.ItemStack.EMPTY);
-                    }
-                    return new net.minecraft.world.item.ItemStack(entry.item(), entry.count());
+                    return entry.stack(level);
                 }
                 roll -= entry.weight();
             }

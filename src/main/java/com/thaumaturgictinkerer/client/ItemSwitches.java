@@ -17,21 +17,23 @@ public final class ItemSwitches {
     }
 
     public static void register() {
-        select("awakened_ichorium_axe", "tool_mode", "1", "2");
-        select("awakened_ichorium_pickaxe", "tool_mode", "1", "2");
-        select("awakened_ichorium_shovel", "tool_mode", "1", "2");
-        select("awakened_ichorium_sword", "tool_mode", "1", "2");
-        select("awakened_ichorium_hoe", "hoe_mode", "\"mutate\"", "\"galvanize\"", "\"eliminate\"");
-        select("block_talisman", "active", "true");
         select("blood_sword", "active", "true");
         select("cleansing_talisman", "active", "true");
         select("infused_seeds", "crop_aspect", "\"thaumaturge:aer\"", "\"thaumaturge:ignis\"", "\"thaumaturge:aqua\"",
                 "\"thaumaturge:terra\"", "\"thaumaturge:ordo\"", "\"thaumaturge:perditio\"");
-        ItemProperties.register(item("dimensional_cutter"), ThaumaturgicTinkerer.id("using"),
-                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1f : 0f);
-        DataComponentType<?> bound = component("bound_block");
-        ItemProperties.register(item("placement_mirror"), ThaumaturgicTinkerer.id("has_bound_block"),
-                (stack, level, entity, seed) -> stack.has(bound) ? 1f : 0f);
+        if (com.thaumaturgictinkerer.TTConfig.kami()) {
+            select("awakened_ichorium_axe", "tool_mode", "1", "2");
+            select("awakened_ichorium_pickaxe", "tool_mode", "1", "2");
+            select("awakened_ichorium_shovel", "tool_mode", "1", "2");
+            select("awakened_ichorium_sword", "tool_mode", "1", "2");
+            select("awakened_ichorium_hoe", "hoe_mode", "\"mutate\"", "\"galvanize\"", "\"eliminate\"");
+            select("block_talisman", "active", "true");
+            ItemProperties.register(item("dimensional_cutter"), ThaumaturgicTinkerer.id("using"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1f : 0f);
+            DataComponentType<?> bound = component("bound_block");
+            ItemProperties.register(item("placement_mirror"), ThaumaturgicTinkerer.id("has_bound_block"),
+                    (stack, level, entity, seed) -> stack.has(bound) ? 1f : 0f);
+        }
     }
 
     /** The property is 1 + the index of the case the component's value matches, or 0 for the fallback model. */

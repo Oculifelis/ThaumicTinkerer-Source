@@ -1,0 +1,16 @@
+{
+  "type": "modernfoundry:material",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/material_ingot",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:ingots/ichorium"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:ingots/ichorium"
+  },
+  "material": "thaumaturgictinkerer:ichorium",
+  "needed": 1,
+  "value": 1
+}

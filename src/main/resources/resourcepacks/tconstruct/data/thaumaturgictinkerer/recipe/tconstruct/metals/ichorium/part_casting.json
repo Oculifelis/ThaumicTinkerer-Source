@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "tag": "thaumaturgictinkerer:molten/ichorium",
+    "amount": 90
+  },
+  "output": "thaumaturgictinkerer:ichorium",
+  "temperature": 1900
+}

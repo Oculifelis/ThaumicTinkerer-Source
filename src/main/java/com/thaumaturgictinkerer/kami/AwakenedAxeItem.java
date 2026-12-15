@@ -35,24 +35,51 @@ public class AwakenedAxeItem extends AxeItem implements AwakenedTools.Awakened {
         return new InteractionResultHolder<>(use0(level, player, hand), player.getItemInHand(hand));
     }
 
-    private InteractionResult superUse(Level level, Player player, InteractionHand hand) {
-        return super.use(level, player, hand).getResult();
-    }
-
     private InteractionResult use0(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return superUse(level, player, hand);
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.isShiftKeyDown()) {
+            if (level instanceof net.minecraft.server.level.ServerLevel) {
+                int impact = (stack.getOrDefault(KamiGear.AXE_IMPACT.get(), 0) + 1) % 4;
+                stack.set(KamiGear.AXE_IMPACT.get(), impact);
+                player.displayClientMessage(impactName(impact), true);
+            }
+            return InteractionResult.SUCCESS;
         }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
+        if (hand != InteractionHand.MAIN_HAND || player.hasData(KamiData.AXE_FLIGHT.get())) return InteractionResult.PASS;
+        player.startUsingItem(hand);
         return InteractionResult.SUCCESS;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
-            return use0(context.getLevel(), context.getPlayer(), context.getHand());
+            if (context.getLevel() instanceof net.minecraft.server.level.ServerLevel) {
+                AwakenedTools.cycle(context.getPlayer(), context.getItemInHand(), kind());
+            }
+            return InteractionResult.SUCCESS;
         }
         return super.useOn(context);
+    }
+
+    private static Component impactName(int impact) {
+        return Component.translatable("tooltip.thaumaturgictinkerer.stormbreaker." + impact);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
+        return 72000;
+    }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) {
+        return net.minecraft.world.item.UseAnim.SPEAR;
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int remaining) {
+        if (user instanceof net.minecraft.server.level.ServerPlayer owner && level instanceof net.minecraft.server.level.ServerLevel server) {
+            AxeFlight.launch(owner, server, stack, getUseDuration(stack, user) - remaining);
+        }
     }
 
     @Override

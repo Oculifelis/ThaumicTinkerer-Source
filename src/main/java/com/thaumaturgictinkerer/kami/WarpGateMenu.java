@@ -92,7 +92,7 @@ public class WarpGateMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (gate == null || !(player instanceof ServerPlayer sp)) {
+        if (gate == null || !stillValid(player) || !(player instanceof ServerPlayer sp)) {
             return false;
         }
         if (id == LOCK_BUTTON && !travel) {
@@ -103,21 +103,8 @@ public class WarpGateMenu extends AbstractContainerMenu {
             return false;
         }
         GlobalPos to = gate.destination(id);
-        ServerLevel level = sp.serverLevel();
-        if (to == null || !to.dimension().equals(level.dimension())) {
-            sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.thaumaturgictinkerer.warp_gate.other_world"), true);
-            return false;
-        }
-        if (!(level.getBlockEntity(to.pos()) instanceof WarpGateBlockEntity target) || target.locked()) {
-            sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.thaumaturgictinkerer.warp_gate.refused"), true);
-            return false;
-        }
-        Vec3 arrive = Vec3.atBottomCenterOf(to.pos().above());
-        sp.closeContainer();
-        level.playSound(null, sp.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
-        sp.teleportTo(arrive.x, arrive.y, arrive.z);
-        level.playSound(null, to.pos(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1f, 1f);
-        return true;
+        if (!stillValid(player) || to == null) return false;
+        return GatePassage.enter(sp, to);
     }
 
     @Override

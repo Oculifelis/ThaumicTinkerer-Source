@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:ender_dragon",
+    {
+      "id": "#c:dragons",
+      "required": false
+    }
+  ]
+}

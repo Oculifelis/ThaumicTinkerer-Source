@@ -1,0 +1,16 @@
+{
+  "type": "modernfoundry:material",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/material_block",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:storage_blocks/ichorium"
+    }
+  ],
+  "ingredient": {
+    "tag": "c:storage_blocks/ichorium"
+  },
+  "material": "thaumaturgictinkerer:ichorium",
+  "needed": 1,
+  "value": 9
+}

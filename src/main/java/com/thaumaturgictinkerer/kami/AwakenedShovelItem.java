@@ -31,26 +31,31 @@ public class AwakenedShovelItem extends ShovelItem implements AwakenedTools.Awak
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        return new InteractionResultHolder<>(use0(level, player, hand), player.getItemInHand(hand));
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        return new net.minecraft.world.InteractionResultHolder<>(AwakenedArts.use(player, hand, AwakenedArts.Art.SHOVEL), player.getItemInHand(hand));
     }
 
-    private InteractionResult superUse(Level level, Player player, InteractionHand hand) {
-        return super.use(level, player, hand).getResult();
+    @Override
+    public void onUseTick(net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, ItemStack stack, int remaining) {
+        AwakenedArts.preview(stack, user, getUseDuration(stack, user) - remaining, AwakenedArts.Art.SHOVEL);
     }
 
-    private InteractionResult use0(Level level, Player player, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) {
-            return superUse(level, player, hand);
-        }
-        AwakenedTools.cycle(player, player.getItemInHand(hand), kind());
-        return InteractionResult.SUCCESS;
+    @Override
+    public int getUseDuration(ItemStack stack, net.minecraft.world.entity.LivingEntity user) { return 72000; }
+
+    @Override
+    public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack stack) { return net.minecraft.world.item.UseAnim.BOW; }
+
+    @Override
+    public void releaseUsing(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.LivingEntity user, int remaining) {
+        AwakenedArts.release(stack, user, getUseDuration(stack,user) - remaining, AwakenedArts.Art.SHOVEL);
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
-            return use0(context.getLevel(), context.getPlayer(), context.getHand());
+            if (context.getLevel() instanceof net.minecraft.server.level.ServerLevel) AwakenedTools.cycle(context.getPlayer(), context.getItemInHand(), kind());
+            return InteractionResult.SUCCESS;
         }
         return super.useOn(context);
     }

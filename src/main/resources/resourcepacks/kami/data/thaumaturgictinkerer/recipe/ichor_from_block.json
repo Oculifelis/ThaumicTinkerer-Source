@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumaturgictinkerer:ichor_block"
+    }
+  ],
+  "result": {
+    "id": "thaumaturgictinkerer:ichor",
+    "count": 9
+  }
+}

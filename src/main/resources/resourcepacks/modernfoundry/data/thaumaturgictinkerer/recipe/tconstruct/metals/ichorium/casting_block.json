@@ -1,0 +1,18 @@
+{
+  "type": "modernfoundry:casting_basin",
+  "id": "thaumaturgictinkerer:tconstruct/metals/ichorium/casting_block",
+  "neoforge:conditions": [
+    {
+      "type": "hilt:tag_filled",
+      "tag": "c:storage_blocks/ichorium"
+    }
+  ],
+  "fluid": {
+    "tag": "c:molten_ichorium",
+    "amount": 810
+  },
+  "result": {
+    "tag": "c:storage_blocks/ichorium"
+  },
+  "cooling_time": 194
+}

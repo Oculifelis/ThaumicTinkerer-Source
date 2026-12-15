@@ -22,10 +22,36 @@ import net.minecraft.world.level.Level;
  * a compound aspect, terra leaves more residue in the soil, ordo gives more harvest, perditio more seeds.
  */
 public final class CropGenes {
-    public static final Codec<Map<String, Integer>> TENDENCIES_CODEC = Codec.unboundedMap(Codec.STRING, Codec.INT);
     public static final String[] PRIMALS = {"aer", "ignis", "aqua", "terra", "ordo", "perditio"};
     public static final int MAX_TENDENCIES = 50;
     public static final int MAX_RESIDUE = 20;
+
+    private static final Codec<Map<String, Integer>> POINTS = Codec.unboundedMap(Codec.STRING, Codec.INT);
+    public static final Codec<Map<String, Integer>> TENDENCIES_CODEC = POINTS.xmap(CropGenes::normalizeGenes, CropGenes::normalizeGenes);
+    public static final Codec<Map<String, Integer>> RESIDUE_CODEC = POINTS.xmap(CropGenes::normalizeResidue, CropGenes::normalizeResidue);
+
+    static Map<String, Integer> normalizeGenes(Map<String, Integer> values) {
+        return bounded(values, List.of(PRIMALS), MAX_TENDENCIES);
+    }
+
+    private static Map<String, Integer> normalizeResidue(Map<String, Integer> values) {
+        return bounded(values, values.keySet(), MAX_RESIDUE);
+    }
+
+    private static Map<String, Integer> bounded(Map<String, Integer> values, Iterable<String> keys, int budget) {
+        Map<String, Integer> out = new HashMap<>();
+        for (String key : keys) {
+            int value = Math.min(values.getOrDefault(key, 0), budget);
+            if (value > 0) {
+                out.put(key, value);
+                budget -= value;
+                if (budget == 0) {
+                    break;
+                }
+            }
+        }
+        return out;
+    }
 
     /** Which crop and seed texture an aspect uses: its own for a primal, the generic one otherwise. */
     public enum Look implements StringRepresentable {
@@ -57,6 +83,14 @@ public final class CropGenes {
 
     public static Optional<Holder.Reference<IAspect>> aspect(Level level, ResourceLocation id) {
         return level.registryAccess().lookupOrThrow(IAspect.REGISTRY_KEY).get(ResourceKey.create(IAspect.REGISTRY_KEY, id));
+    }
+
+    public static int seedColor(Level level, net.minecraft.world.item.ItemStack stack) {
+        var aspect = InfusedSeedsItem.aspect(stack);
+        if (level == null || Look.of(aspect) != Look.GENERIC) {
+            return -1;
+        }
+        return aspect(level, aspect).map(h -> 0xff000000 | h.value().color()).orElse(-1);
     }
 
     public static boolean isPrimal(Level level, ResourceLocation id) {

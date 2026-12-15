@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    }
+  ],
+  "catalyst": {
+    "tag": "thaumaturgictinkerer:eternal_equipment"
+  },
+  "components": [
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichorium_ingot"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturgictinkerer:ichor_cloth"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturgictinkerer:eternal"
+  },
+  "catalyst_patch": {
+    "minecraft:unbreakable": {},
+    "minecraft:damage": 0
+  }
+}

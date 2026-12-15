@@ -29,9 +29,7 @@
     },
     {
       "text": "research.thaumaturgictinkerer.focus_dislocation.stage_1",
-      "recipes": [
-        "thaumaturgictinkerer:infusion/focus_dislocation"
-      ]
+      "recipes": []
     }
   ],
   "parents": [

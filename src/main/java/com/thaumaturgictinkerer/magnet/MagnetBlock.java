@@ -52,6 +52,15 @@ public class MagnetBlock extends DisplayBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isSecondaryUseActive()) {
+            if (state.is(TTKRegistry.MAGNET.get()) && player.getMainHandItem().isEmpty()
+                    && level.getBlockEntity(pos) instanceof MagnetBlockEntity magnet) {
+                if (!level.isClientSide()) {
+                    player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                            (id, inventory, user) -> new MagnetFilterMenu(id, inventory, magnet),
+                            Component.translatable("menu.thaumaturgictinkerer.filter")));
+                }
+                return InteractionResult.SUCCESS;
+            }
             return super.useWithoutItem(state, level, pos, player, hit);
         }
         if (!level.isClientSide()) {

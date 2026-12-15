@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/ichorium"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "tag": "c:molten_ichorium",
+    "amount": 810
+  },
+  "result": {
+    "tag": "c:storage_blocks/ichorium"
+  },
+  "cooling_time": 194
+}

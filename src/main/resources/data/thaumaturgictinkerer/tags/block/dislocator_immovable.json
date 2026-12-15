@@ -1,6 +1,11 @@
 {
   "values": [
+    "#minecraft:beds",
+    "#minecraft:doors",
+    "#minecraft:tall_flowers",
     "minecraft:bedrock",
+    "minecraft:piston_head",
+    "minecraft:moving_piston",
     "minecraft:end_portal_frame",
     "minecraft:end_portal",
     "minecraft:nether_portal",
@@ -14,7 +19,6 @@
     "minecraft:reinforced_deepslate",
     "minecraft:spawner",
     "minecraft:trial_spawner",
-    "minecraft:vault",
-    "thaumaturgictinkerer:bedrock_raw"
+    "minecraft:vault"
   ]
 }
