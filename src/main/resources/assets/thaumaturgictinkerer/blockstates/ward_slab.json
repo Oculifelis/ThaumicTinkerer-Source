@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thaumaturgictinkerer:block/ward_slab"
+    },
+    "type=top": {
+      "model": "thaumaturgictinkerer:block/ward_slab_top"
+    },
+    "type=double": {
+      "model": "thaumaturge:block/paving_stone_barrier"
+    }
+  }
+}

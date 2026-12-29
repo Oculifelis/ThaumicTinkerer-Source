@@ -36,7 +36,10 @@ final class PaletteMenu extends DeviceChoiceMenu {
 
     private Map<Block, Long> materials(Player player) {
         Map<Block, Long> materials = new LinkedHashMap<>();
-        for (ItemStack bank : mirror ? BlockTalismanItem.carried(player) : List.of(tool)) {
+        var banks = new ArrayList<ItemStack>();
+        banks.add(tool);
+        if (mirror) banks.addAll(BlockTalismanItem.carried(player));
+        for (ItemStack bank : banks) {
             if (BlockTalismanItem.bound(bank) != null)
                 materials.merge(BlockTalismanItem.bound(bank), (long) BlockTalismanItem.stored(bank), Long::sum);
             BlockTalismanItem.reserves(bank).forEach((block, n) -> materials.merge(block, n.longValue(), Long::sum));

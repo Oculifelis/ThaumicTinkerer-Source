@@ -83,6 +83,19 @@ final class IchorGolemSelfTest {
         check("ichor_pack_117", empty == 117 * 64 && left.getCount() == 64 && full == 0 && out.getCount() == 10
                 && IchorPack.room(pouch, cobble) == 10 && refuses,
                 "empty=" + empty + " left=" + left.getCount() + " full=" + full + " out=" + out.getCount());
+
+        ItemStack mixed = new ItemStack(TTKRegistry.ICHOR_POUCH.get());
+        IchorPack.insert(mixed, new ItemStack(Items.IRON_PICKAXE));
+        IchorPack.insert(mixed, new ItemStack(Items.IRON_PICKAXE));
+        ItemStack pick = IchorPack.extract(mixed, ItemStack.EMPTY, 64);
+        ItemStack second = IchorPack.extract(mixed, ItemStack.EMPTY, 64);
+        IchorPack.insert(mixed, new ItemStack(Items.ENDER_PEARL, 16));
+        IchorPack.insert(mixed, new ItemStack(Items.ENDER_PEARL, 16));
+        ItemStack pearls = IchorPack.extract(mixed, new ItemStack(Items.ENDER_PEARL), 64);
+        ItemStack rest = IchorPack.extract(mixed, new ItemStack(Items.ENDER_PEARL), 64);
+        check("ichor_pack_stack_sizes", pick.getCount() == 1 && second.getCount() == 1 && pearls.getCount() == 16 && rest.getCount() == 16
+                && !IchorPack.holds(mixed, new ItemStack(Items.ENDER_PEARL)),
+                "picks=" + pick.getCount() + "+" + second.getCount() + " pearls=" + pearls.getCount() + "+" + rest.getCount());
     }
 
     private static void golems(ServerLevel level) {
@@ -106,6 +119,17 @@ final class IchorGolemSelfTest {
         ItemStack got = g.hands().release(new ItemStack(Items.DIRT, 10));
         check("paragon_pack_hands", a.isEmpty() && b.isEmpty() && room >= 116 * 64 && holds && got.is(Items.DIRT) && got.getCount() == 10,
                 "room=" + room + " holds=" + holds + " got=" + got);
+
+        EntityThaumaturgeGolem carrier = golem(level, IchorGolems.ICHOR.get());
+        ItemStack pearlPouch = new ItemStack(TTKRegistry.ICHOR_POUCH.get());
+        IchorPack.insert(pearlPouch, new ItemStack(Items.ENDER_PEARL, 16));
+        IchorPack.insert(pearlPouch, new ItemStack(Items.ENDER_PEARL, 16));
+        carrier.setData(IchorGolems.PACK, pearlPouch);
+        ItemStack handed = IchorPackHands.release(carrier, new ItemStack(Items.ENDER_PEARL, 32), new ItemStack(Items.ENDER_PEARL, 10));
+        ItemStack hand = carrier.getMainHandItem();
+        ItemStack back1 = IchorPack.extract(carrier.getData(IchorGolems.PACK), new ItemStack(Items.ENDER_PEARL), 64);
+        check("paragon_refill_stack_sizes", handed.getCount() == 16 && hand.getCount() == 16 && back1.getCount() == 10,
+                "handed=" + handed.getCount() + " hand=" + hand.getCount() + " pouch=" + back1.getCount() + " of 42");
 
         IchorGolems.setMode(g, IchorGolems.Mode.CHAMPION);
         EntityThaumaturgeGolem back = reload(level, g);

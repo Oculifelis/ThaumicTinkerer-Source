@@ -44,6 +44,20 @@ public class RemotePlacerBlockEntity extends DisplayBlockEntity implements Confi
     }
 
     @Override
+    public DeviceMenu.Kind menuKind() {
+        return DeviceMenu.Kind.REMOTE_PLACER;
+    }
+
+    public int reach() {
+        return reach;
+    }
+
+    public void setReach(int distance) {
+        reach = Math.clamp(distance, 1, 16);
+        setChanged();
+    }
+
+    @Override
     public Component cycle() {
         reach = reach % 16 + 1;
         setChanged();

@@ -57,7 +57,8 @@ public final class TTJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new FireCategory(gui), new CropCategory(gui), new SummonCategory(gui));
+        if (com.thaumaturgictinkerer.TTConfig.fires()) registration.addRecipeCategories(new FireCategory(gui));
+        registration.addRecipeCategories(new CropCategory(gui), new SummonCategory(gui));
     }
 
     @Override
@@ -78,7 +79,7 @@ public final class TTJeiPlugin implements IModPlugin {
                         fires.add(new FireTransmutation(from, fire, into));
                     }
                 })));
-        registration.addRecipes(IMBUED_FIRE, fires);
+        if (com.thaumaturgictinkerer.TTConfig.fires()) registration.addRecipes(IMBUED_FIRE, fires);
 
         List<CropHarvest> crops = new ArrayList<>();
         var level = Minecraft.getInstance().level;
@@ -95,7 +96,7 @@ public final class TTJeiPlugin implements IModPlugin {
         List<SoulSummoning> souls = new ArrayList<>();
         BuiltInRegistries.ENTITY_TYPE.getDataMap(TTDataMaps.MOB_ASPECTS).forEach((key, kinds) ->
                 BuiltInRegistries.ENTITY_TYPE.getOptional(key).ifPresent(type -> {
-                    if (kinds.stream().allMatch(TTJeiPlugin::knownKind)) {
+                    if (MobAspectItem.validKinds(kinds)) {
                         souls.add(new SoulSummoning(type, kinds.stream()
                                 .map(kind -> TTKRegistry.mobAspect(kind, MobAspectItem.Grade.PLAIN)).toList()));
                     }
@@ -106,10 +107,6 @@ public final class TTJeiPlugin implements IModPlugin {
             BuiltInRegistries.ITEM.getOptional(ThaumaturgicTinkerer.id(name)).ifPresent(item ->
                     registration.addIngredientInfo(item, Component.translatable("jei.thaumaturgictinkerer.info." + name)));
         }
-    }
-
-    private static boolean knownKind(String kind) {
-        return TTKRegistry.MOB_ASPECTS.containsKey(kind + "/" + MobAspectItem.Grade.PLAIN);
     }
 
     /** The spawn egg for a creature, if it has one under the usual {@code <id>_spawn_egg} name. */

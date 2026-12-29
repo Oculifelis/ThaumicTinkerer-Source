@@ -2,6 +2,7 @@ package com.thaumaturgictinkerer.kami;
 
 import net.minecraft.world.InteractionResultHolder;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -26,8 +27,8 @@ import net.minecraft.world.level.block.Block;
 
 /**
  * Placement Mirror (TT ItemPlacementMirror). Sneak-use a block to choose it, sneak-use the air to step the size
- * through 3, 5, 7, 9 and 11; then use it on a face to lay a square of that block against it. Blocks come from a Block
- * Talisman bound to the same block first, then from the inventory.
+ * through 3, 5, 7, 9 and 11; then use it on a face to lay a square of that block against it. Blocks come from its infused stock first, then
+ * from carried Block Talismans and the inventory.
  */
 public class PlacementMirrorItem extends Item {
     public PlacementMirrorItem(Properties properties) {
@@ -84,7 +85,9 @@ public class PlacementMirrorItem extends Item {
         if (!(block.asItem() instanceof BlockItem item)) {
             return InteractionResult.FAIL;
         }
-        var banks = BlockTalismanItem.carried(player);
+        var banks = new ArrayList<ItemStack>();
+        banks.add(stack);
+        banks.addAll(BlockTalismanItem.carried(player));
         for (int a = -r; a <= r; a++) {
             for (int b = -r; b <= r; b++) {
                 BlockPos at = switch (face.getAxis()) {
@@ -99,15 +102,15 @@ public class PlacementMirrorItem extends Item {
                 if (source.isEmpty()) {
                     return InteractionResult.SUCCESS;
                 }
-                boolean fromTalisman = source.getItem() instanceof BlockTalismanItem;
-                ItemStack material = fromTalisman ? new ItemStack(item) : source;
+                boolean fromBank = source == stack || source.getItem() instanceof BlockTalismanItem;
+                ItemStack material = fromBank ? new ItemStack(item) : source;
                 BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(at), face, at, false);
                 BlockPlaceContext placement = new BlockPlaceContext(server, player, context.getHand(), material, hit);
                 if (!placement.getClickedPos().equals(at) || !player.mayUseItemAt(at, face, material)) {
                     continue;
                 }
                 InteractionResult placed = item.place(placement);
-                if (fromTalisman && placed.consumesAction()) {
+                if (fromBank && placed.consumesAction()) {
                     BlockTalismanItem.setCount(source, block, BlockTalismanItem.count(source, block) - 1);
                 }
             }

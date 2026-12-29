@@ -41,7 +41,8 @@ public final class FlingEffect extends AbstractEffectBehavior {
 
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
-        if (!(target.entity().orElse(null) instanceof LivingEntity living)) {
+        // The flight switch (TT modFlight): off, the Updraft does nothing.
+        if (!com.thaumaturgictinkerer.TTConfig.flight() || !(target.entity().orElse(null) instanceof LivingEntity living)) {
             return;
         }
         Vec3 dir = SpellUtil.onCaster(ctx, target) ? living.getLookAngle() : target.direction().normalize();

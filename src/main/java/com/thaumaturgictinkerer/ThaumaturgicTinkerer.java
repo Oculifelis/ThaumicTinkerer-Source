@@ -28,15 +28,17 @@ public final class ThaumaturgicTinkerer {
         if (TTConfig.kami()) {
             // KAMI content: registries, events and its data pack. With the switch off none of these classes load.
             KamiData.register(modBus);
-            com.thaumaturgictinkerer.compat.IchoriumFoundry.register(modBus);
+            if (TTConfig.ichoriumCasting()) com.thaumaturgictinkerer.compat.IchoriumFoundry.register(modBus);
+            com.thaumaturgictinkerer.compat.IchoriumTraits.register();
             com.thaumaturgictinkerer.golem.IchorGolems.register(modBus);
             KamiEvents.register(modBus);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.thaumaturgictinkerer.kami.KamiInfusions::onCrafted);
             com.thaumaturgictinkerer.kami.KamiGear.register(modBus);
             com.thaumaturgictinkerer.kami.KamiRifts.register(modBus);
-            modBus.addListener(ThaumaturgicTinkerer::kamiPack);
         } else {
             LOG.info("KAMI content is off (config/{})", TTConfig.FILE);
         }
+        modBus.addListener(ThaumaturgicTinkerer::groupPacks);
         com.thaumaturgictinkerer.enchant.TTEnchantEvents.register();
         com.thaumaturgictinkerer.item.XpTalismanItem.register();
         com.thaumaturgictinkerer.summon.BloodSwordItem.register();
@@ -45,14 +47,27 @@ public final class ThaumaturgicTinkerer {
         LegacyIds.register(modBus);
     }
 
-    /** KAMI recipes, research, loot, tags, data maps, foci and the Bedrock dimension live in their own built-in pack. */
-    private static void kamiPack(net.neoforged.neoforge.event.AddPackFindersEvent event) {
-        if (event.getPackType() == net.minecraft.server.packs.PackType.SERVER_DATA) {
-            event.addPackFinders(id("resourcepacks/kami"), net.minecraft.server.packs.PackType.SERVER_DATA,
-                    net.minecraft.network.chat.Component.literal("Thaumaturgic Tinkerer KAMI"),
-                    net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
-                    net.minecraft.server.packs.repository.Pack.Position.TOP);
+    /**
+     * Each content group keeps its recipes, research, loot, tags and data maps in its own built-in pack, offered only
+     * while the group is on. Research that names another group's entries comes in two copies, one per state of that group,
+     * so exactly one copy of every file is ever loaded.
+     */
+    private static void groupPacks(net.neoforged.neoforge.event.AddPackFindersEvent event) {
+        if (event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
+        pack(event, TTConfig.fires() ? "fires" : "nofires", "fires");
+        if (TTConfig.kami()) {
+            pack(event, "kami", "KAMI");
+            pack(event, TTConfig.fires() ? "kami_fires" : "kami_nofires", "KAMI gate");
+            if (TTConfig.ichoriumCasting()) pack(event, "ichorium_casting", "Molten Ichorium");
         }
+        if (TTConfig.computerCraft()) pack(event, "computercraft", "ComputerCraft");
+    }
+
+    private static void pack(net.neoforged.neoforge.event.AddPackFindersEvent event, String folder, String title) {
+        event.addPackFinders(id("resourcepacks/" + folder), event.getPackType(),
+                net.minecraft.network.chat.Component.literal("Thaumaturgic Tinkerer " + title),
+                net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
+                net.minecraft.server.packs.repository.Pack.Position.TOP);
     }
 
     public static ResourceLocation id(String path) {

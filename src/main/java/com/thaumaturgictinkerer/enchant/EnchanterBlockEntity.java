@@ -93,13 +93,27 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
 
     /** Enchantments that could take one more level on the held item. */
     List<Holder.Reference<Enchantment>> options() {
+        return options(null);
+    }
+
+    /**
+     * TT gates each of its own enchantments behind its own research (TTENCH_*): with a player given, an enchantment of
+     * this mod only shows once that player has finished {@code thaumaturgictinkerer:enchant_<name>}.
+     */
+    public static boolean researched(Holder.Reference<Enchantment> h, @Nullable Player player) {
+        if (player == null || !ThaumaturgicTinkerer.LEGACY_MODID.equals(h.key().location().getNamespace())) return true;
+        return com.leclowndu93150.thaumaturge.api.capability.KnowledgeAccess.of(player)
+                .isResearchComplete(ThaumaturgicTinkerer.id("enchant_" + h.key().location().getPath()));
+    }
+
+    List<Holder.Reference<Enchantment>> options(@Nullable Player player) {
         List<Holder.Reference<Enchantment>> out = new ArrayList<>();
         if (level == null || held.isEmpty()) {
             return out;
         }
         var current = EnchantmentHelper.getEnchantmentsForCrafting(held);
         level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(h -> {
-            if (h.getData(TTDataMaps.ENCHANTER_COST) == null || !h.value().isSupportedItem(held)) {
+            if (h.getData(TTDataMaps.ENCHANTER_COST) == null || !h.value().isSupportedItem(held) || !researched(h, player)) {
                 return;
             }
             int lvl = current.getLevel(h);
@@ -116,16 +130,19 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
     }
 
     /** Vis (centivis, as wands store it) for taking the enchantment from level - 1 to level: TT's l(1 + l/5) curve. */
-    private static Map<ResourceKey<IAspect>, Integer> cost(Map<String, Integer> base, int level) {
+    private static Map<ResourceKey<IAspect>, Integer> cost(Map<ResourceKey<IAspect>, Integer> base, int level) {
         Map<ResourceKey<IAspect>, Integer> out = new LinkedHashMap<>();
         double step = level * (1 + level * 0.2) - (level - 1) * (1 + (level - 1) * 0.2);
-        base.forEach((aspect, amount) -> out.put(ResourceKey.create(IAspect.REGISTRY_KEY,
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("thaumaturge", aspect)), (int) Math.round(amount * step * 100)));
+        base.forEach((aspect, amount) -> out.put(aspect, (int) Math.round(amount * step * 100)));
         return out;
     }
 
     @Nullable private Holder.Reference<Enchantment> choice() {
-        List<Holder.Reference<Enchantment>> options = options();
+        return choice(null);
+    }
+
+    @Nullable private Holder.Reference<Enchantment> choice(@Nullable Player player) {
+        List<Holder.Reference<Enchantment>> options = options(player);
         if (selectedKey != null) {
             return options.stream().filter(h -> h.key().equals(selectedKey)).findFirst().orElse(null);
         }
@@ -148,9 +165,9 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
         return describe(h);
     }
 
-    boolean select(ResourceKey<Enchantment> key) {
+    boolean select(ResourceKey<Enchantment> key, Player player) {
         if (phase != Phase.IDLE) return false;
-        var available = options();
+        var available = options(player);
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).key().equals(key)) {
                 selected = i;
@@ -175,9 +192,9 @@ public class EnchanterBlockEntity extends DisplayBlockEntity implements Configur
         if (!(level instanceof ServerLevel server) || phase == Phase.WORKING) {
             return;
         }
-        Holder.Reference<Enchantment> h = choice();
+        Holder.Reference<Enchantment> h = choice(player);
         if (h == null) {
-            player.displayClientMessage(Component.translatable(selectedKey != null && !options().isEmpty()
+            player.displayClientMessage(Component.translatable(selectedKey != null && !options(player).isEmpty()
                     ? "menu.thaumaturgictinkerer.enchanter" : "message.thaumaturgictinkerer.enchanter.nothing"), true);
             return;
         }

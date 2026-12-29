@@ -35,11 +35,9 @@ public final class IchoriumFoundry {
         return new BaseFlowingFluid.Properties(TYPE, STILL, FLOW).block(BLOCK).bucket(BUCKET).tickRate(20).explosionResistance(100);
     }
 
+    /** Only called while the ichorium_casting group is on: with it off the fluid, its block and bucket never register. */
     public static void register(IEventBus bus) {
         TTKRegistry.addTabItem(BUCKET);
-        var game = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
-        game.addListener(net.neoforged.bus.api.EventPriority.LOWEST, IchoriumTraits::harvest);
-        game.addListener(IchoriumTraits::speed);
         TYPES.register(bus);
         FLUIDS.register(bus);
         bus.addListener(IchoriumFoundry::packs);

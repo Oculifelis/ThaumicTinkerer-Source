@@ -1,5 +1,7 @@
 package com.thaumaturgictinkerer.summon;
 
+import java.util.List;
+import java.util.Set;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -13,6 +15,12 @@ public class MobAspectItem extends Item {
 
     public static final String[] KINDS = {"aqua", "humanus", "aer", "volatus", "ignis", "praecantatio", "exanimis", "corpus",
             "bestia", "venenum", "terra", "alienis", "iter", "metallum", "limus", "pannus", "messis"};
+
+    private static final Set<String> KNOWN_KINDS = Set.of(KINDS);
+
+    public static boolean validKinds(List<String> kinds) {
+        return kinds != null && !kinds.isEmpty() && KNOWN_KINDS.containsAll(kinds);
+    }
 
     private final String kind;
     private final Grade grade;

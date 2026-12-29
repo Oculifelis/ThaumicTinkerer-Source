@@ -14,7 +14,10 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 
-/** Ender Chest: the casting player's ender chest opens, wherever they are. Once per cast, whatever the targets. */
+/**
+ * Ender Chest: the casting player's ender chest opens, wherever they are. Once per cast, whatever the targets. With
+ * EnderStorage installed it can be tied to an EnderStorage chest instead ({@code EnderStorageHook}).
+ */
 public final class EnderChestEffect extends AbstractEffectBehavior {
     public static final MapCodec<EnderChestEffect> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             SpellUtil.SOUND.optionalFieldOf("sound").forGetter(e -> e.sound)).apply(i, EnderChestEffect::new));
@@ -38,6 +41,11 @@ public final class EnderChestEffect extends AbstractEffectBehavior {
     @Override
     protected void apply(CastContext ctx, SpellTarget target, float power, int index) {
         if (index > 0 || !(ctx.caster() instanceof Player player)) {
+            return;
+        }
+        if (com.thaumaturgictinkerer.TTConfig.enderStorage() && player instanceof net.minecraft.server.level.ServerPlayer sp
+                && com.thaumaturgictinkerer.compat.enderstorage.EnderStorageHook.cast(sp, target)) {
+            SpellUtil.play(ctx, sound, player.position(), 0.6F, 1.0F);
             return;
         }
         player.openMenu(new SimpleMenuProvider((id, inv, p) -> ChestMenu.threeRows(id, inv, p.getEnderChestInventory()),

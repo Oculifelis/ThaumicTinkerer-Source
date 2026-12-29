@@ -22,7 +22,12 @@ public class AspectAnalyzerBlockEntity extends DisplayBlockEntity implements Con
 
     @Override
     public boolean accepts(ItemStack stack) {
-        return true;
+        return DeviceMenu.Kind.ASPECT_ANALYZER.accepts(stack);
+    }
+
+    @Override
+    public DeviceMenu.Kind menuKind() {
+        return DeviceMenu.Kind.ASPECT_ANALYZER;
     }
 
     public AspectList aspects() {

@@ -161,4 +161,9 @@ public class InfusedGrainBlock extends CropBlock implements EntityBlock {
         }
         return drops;
     }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return com.thaumaturgictinkerer.TTConfig.cropsAllowBonemeal() && super.isValidBonemealTarget(level, pos, state);
+    }
 }

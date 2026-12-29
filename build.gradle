@@ -39,6 +39,14 @@ dependencies {
     // JEI is optional: compat/TTJeiPlugin only loads when JEI finds it.
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // Optional: Jade tooltips, CC: Tweaked peripherals and the EnderStorage hook only load when those mods are present.
+    compileOnly files('libs/Jade-1.21.1-NeoForge-15.10.6.jar')
+    compileOnly files('libs/cc-tweaked-1.21.1-forge-1.116.1.jar')
+    // -PwithCC puts CC: Tweaked in the dev runs so the self test calls the peripherals; without it the run checks that nothing loads.
+    if (project.hasProperty('withCC')) {
+        runtimeOnly files('libs/cc-tweaked-1.21.1-forge-1.116.1.jar')
+    }
+    compileOnly files('libs/EnderStorage-1.21.1-2.13.0.191.jar', 'libs/CodeChickenLib-1.21.1-4.6.1.526.jar')
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     runtimeOnly "maven.modrinth:lithostitched:${lithostitched_version}"
 }

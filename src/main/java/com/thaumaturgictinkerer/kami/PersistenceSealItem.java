@@ -64,8 +64,9 @@ public class PersistenceSealItem extends Item {
         if (!player.isCreative()) {
             ItemStack totem = ItemStack.EMPTY;
             for (int i = 0; i < player.getInventory().getContainerSize() && totem.isEmpty(); i++) {
-                if (player.getInventory().getItem(i).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING)) {
-                    totem = player.getInventory().getItem(i);
+                ItemStack candidate = player.getInventory().getItem(i);
+                if (candidate != target && candidate.is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING)) {
+                    totem = candidate;
                 }
             }
             if (totem.isEmpty()) {

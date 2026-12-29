@@ -1,6 +1,26 @@
 {
   "replace": false,
   "values": {
+    "thaumaturgictinkerer:travel_slab": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
+    "thaumaturgictinkerer:ward_slab": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 1
+      }
+    ],
     "thaumaturgictinkerer:infused_grain_aer": [
       {
         "aspect": "thaumaturge:herba",

@@ -90,6 +90,15 @@ public class ImbuedFireBlock extends BaseFireBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        // TT imbuedFireSpread: off, the fire stays as it is and changes nothing.
+        if (!com.thaumaturgictinkerer.TTConfig.fireSpread()) {
+            return;
+        }
+        // TT checked doFireTick: with fire ticks off the fire neither spreads, changes blocks nor burns out.
+        if (!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK)) {
+            level.scheduleTick(pos, this, 30 + random.nextInt(10));
+            return;
+        }
         if (level.isRainingAt(pos)) {
             level.removeBlock(pos, false);
             return;

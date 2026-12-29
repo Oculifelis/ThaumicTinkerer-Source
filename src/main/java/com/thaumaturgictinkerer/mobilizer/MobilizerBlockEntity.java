@@ -68,7 +68,9 @@ public class MobilizerBlockEntity extends DisplayBlockEntity implements Linkable
     }
 
     private boolean onTrack() {
-        return relayA != null && relayB != null && level != null && level.getBlockEntity(relayA) instanceof RelayBlockEntity r
+        // An unloaded relay chunk stops the mobilizer instead of loading that chunk.
+        return relayA != null && relayB != null && level != null && level.isLoaded(relayA) && level.isLoaded(relayB)
+                && level.getBlockEntity(relayA) instanceof RelayBlockEntity r
                 && relayB.equals(r.partner());
     }
 
