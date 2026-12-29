@@ -114,9 +114,14 @@ public final class TTKRegistry {
     public static final DeferredRegister.Blocks KAMI_BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items KAMI_ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<BlockEntityType<?>> KAMI_BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    /** ComputerCraft content: registered only with CC: Tweaked installed and its switch on. */
+    public static final DeferredRegister.Blocks CC_BLOCKS = DeferredRegister.createBlocks(MODID);
+    public static final DeferredRegister.Items CC_ITEMS = DeferredRegister.createItems(MODID);
+    public static final DeferredRegister<BlockEntityType<?>> CC_BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
 
     private static final List<Supplier<? extends Item>> TAB_ITEMS = new ArrayList<>();
     private static final List<Supplier<? extends Item>> KAMI_TAB_ITEMS = new ArrayList<>();
+    private static final List<Supplier<? extends Item>> CC_TAB_ITEMS = new ArrayList<>();
 
     // Smokey Quartz: the vanilla quartz set in black (TC4 hardness 0.8, resistance 10).
     private static final UnaryOperator<BlockBehaviour.Properties> QUARTZ = p -> p.mapColor(MapColor.COLOR_BLACK)
@@ -131,6 +136,31 @@ public final class TTKRegistry {
     public static final DeferredBlock<SlabBlock> DARK_QUARTZ_SLAB = block("dark_quartz_slab", SlabBlock::new, QUARTZ);
     public static final DeferredBlock<StairBlock> DARK_QUARTZ_STAIRS = block("dark_quartz_stairs",
             p -> new StairBlock(DARK_QUARTZ_BLOCK.get().defaultBlockState(), p), QUARTZ);
+
+    public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, ThaumaturgicTinkerer.MODID);
+    /** TT's device GUIs: Animation Tablet, Remote Placer, Aspect Analyzer and Mob Magnet. */
+    public static final java.util.function.Supplier<net.minecraft.world.inventory.MenuType<com.thaumaturgictinkerer.device.DeviceMenu>> DEVICE_MENU =
+            MENUS.register("device", () -> net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(com.thaumaturgictinkerer.device.DeviceMenu::client));
+
+    // TT's Golem Connector (BlockGolemConnector): wood, only with ComputerCraft.
+    public static final DeferredBlock<com.thaumaturgictinkerer.device.GolemConnectorBlock> GOLEM_CONNECTOR = ccBlock("golem_connector",
+            com.thaumaturgictinkerer.device.GolemConnectorBlock::new, p -> p.mapColor(MapColor.WOOD).strength(2f).sound(SoundType.WOOD));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.thaumaturgictinkerer.device.GolemConnectorBlockEntity>> GOLEM_CONNECTOR_BE =
+            CC_BLOCK_ENTITIES.register("golem_connector", () -> new BlockEntityType<>(com.thaumaturgictinkerer.device.GolemConnectorBlockEntity::new, GOLEM_CONNECTOR.get()));
+
+    // TT's paving slabs and stairs (BlockTravelSlab, BlockTravelStairs, BlockWardSlab): rock, hardness 0.8, resistance 10.
+    private static final UnaryOperator<BlockBehaviour.Properties> PAVING = p -> p.mapColor(MapColor.STONE)
+            .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.8f, 10f).sound(SoundType.STONE);
+    public static final DeferredBlock<com.thaumaturgictinkerer.block.PavingSlabBlock> TRAVEL_SLAB = block("travel_slab",
+            p -> new com.thaumaturgictinkerer.block.PavingSlabBlock(false, p), PAVING);
+    public static final DeferredBlock<com.thaumaturgictinkerer.block.TravelStairsBlock> TRAVEL_STAIRS = block("travel_stairs",
+            p -> new com.thaumaturgictinkerer.block.TravelStairsBlock(
+                    com.leclowndu93150.thaumaturge.registry.TTBlocks.PAVING_STONE_TRAVEL.get().defaultBlockState(), p), PAVING);
+    public static final DeferredBlock<com.thaumaturgictinkerer.block.PavingSlabBlock> WARD_SLAB = block("ward_slab",
+            p -> new com.thaumaturgictinkerer.block.PavingSlabBlock(true, p), PAVING);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.thaumaturgictinkerer.block.WardSlabBlockEntity>> WARD_SLAB_BE =
+            BLOCK_ENTITIES.register("ward_slab", () -> new BlockEntityType<>(com.thaumaturgictinkerer.block.WardSlabBlockEntity::new, WARD_SLAB.get()));
 
     // Gases have no block item: their phials place them.
     public static final DeferredBlock<GasBlock> GASEOUS_LIGHT = BLOCKS.registerBlock("gaseous_light",
@@ -156,7 +186,8 @@ public final class TTKRegistry {
     public static final Map<String, DeferredItem<ImbuedFireItem>> FIRE_ITEMS = new LinkedHashMap<>();
 
     static {
-        for (String aspect : FIRE_ASPECTS) {
+        // The fires group: off, no fire block or bottle registers (its data lives in resourcepacks/fires).
+        for (String aspect : TTConfig.fires() ? FIRE_ASPECTS : new String[0]) {
             DeferredBlock<ImbuedFireBlock> fire = BLOCKS.registerBlock("fire_" + aspect, p -> new ImbuedFireBlock(p, aspect),
                     p -> p.mapColor(MapColor.FIRE).replaceable().noCollision().instabreak().lightLevel(s -> 15)
                             .sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY).noLootTable());
@@ -482,6 +513,7 @@ public final class TTKRegistry {
             .displayItems((params, out) -> {
                 TAB_ITEMS.forEach(i -> out.accept(i.get()));
                 if (TTConfig.kami()) KAMI_TAB_ITEMS.forEach(i -> out.accept(i.get()));
+                if (TTConfig.computerCraft()) CC_TAB_ITEMS.forEach(i -> out.accept(i.get()));
                 for (String primal : com.thaumaturgictinkerer.crops.CropGenes.PRIMALS) {
                     out.accept(com.thaumaturgictinkerer.crops.InfusedSeedsItem.write(new ItemStack(INFUSED_SEEDS.get()),
                             net.minecraft.resources.Identifier.fromNamespaceAndPath("thaumaturge", primal), Map.of()));
@@ -552,6 +584,13 @@ public final class TTKRegistry {
         return block;
     }
 
+    private static <B extends Block> DeferredBlock<B> ccBlock(String name, Function<BlockBehaviour.Properties, B> factory,
+                                                             UnaryOperator<BlockBehaviour.Properties> props) {
+        DeferredBlock<B> block = CC_BLOCKS.registerBlock(name, factory, props);
+        CC_TAB_ITEMS.add(CC_ITEMS.registerSimpleBlockItem(block));
+        return block;
+    }
+
     private static <I extends Item> DeferredItem<I> kItem(String name, Function<Item.Properties, I> factory,
                                                           UnaryOperator<Item.Properties> props) {
         DeferredItem<I> item = KAMI_ITEMS.registerItem(name, factory, props);
@@ -571,6 +610,7 @@ public final class TTKRegistry {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
         SERIALIZERS.register(bus);
         EFFECTS.register(bus);
         TABS.register(bus);
@@ -580,6 +620,12 @@ public final class TTKRegistry {
             KAMI_BLOCK_ENTITIES.register(bus);
             WAND_CAPS.register(bus);
             WAND_RODS.register(bus);
+        }
+        if (TTConfig.computerCraft()) {
+            CC_BLOCKS.register(bus);
+            CC_ITEMS.register(bus);
+            CC_BLOCK_ENTITIES.register(bus);
+            com.thaumaturgictinkerer.compat.cc.TTComputerCraft.init(bus);
         }
     }
 }

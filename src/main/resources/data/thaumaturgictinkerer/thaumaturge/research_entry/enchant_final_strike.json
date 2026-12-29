@@ -1,0 +1,47 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.enchant_final_strike.title",
+  "column": -6,
+  "row": 14,
+  "icons": [
+    "minecraft:enchanted_book"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.enchant_final_strike.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:infusion",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.enchant_final_strike.stage_1"
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:enchant_focused_strike",
+    "thaumaturgictinkerer:enchant_dispersed_strike"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Dislocation: with nothing carried, the block hit is lifted out of the world, contents and all, and carried by the
@@ -76,11 +77,13 @@ public final class DislocateEffect extends AbstractEffectBehavior {
         if (hit.isEmpty()) {
             return;
         }
-        List<BlockMover> held = caster.getData(TTSpellBehaviors.DISLOCATED);
-        if (held.isEmpty()) {
+        if (caster.getData(TTSpellBehaviors.DISLOCATED).isEmpty()) {
             lift(ctx, caster, hit.get().getBlockPos());
         } else {
-            place(ctx, caster, held.getFirst(), hit.get());
+            BlockPos placed = placeCarried(ctx.level(), caster, hit.get());
+            if (placed != null) {
+                effects(ctx, placed, 0.8F);
+            }
         }
     }
 
@@ -99,22 +102,29 @@ public final class DislocateEffect extends AbstractEffectBehavior {
                 return;
             }
         }
-        caster.setData(TTSpellBehaviors.DISLOCATED, List.of(BlockMover.take(level, pos)));
-        BlockMover.clear(level, pos);
+        BlockMover lifted = BlockMover.take(level, pos);
+        if (!BlockMover.clear(level, pos)) {
+            return;
+        }
+        caster.setData(TTSpellBehaviors.DISLOCATED, List.of(lifted));
         effects(ctx, pos, 1.4F);
     }
 
-    private void place(CastContext ctx, LivingEntity caster, BlockMover held, BlockHitResult hit) {
-        ServerLevel level = ctx.level();
+    /** Sets down the carried block, returning the position only after the write succeeds. */
+    public static @Nullable BlockPos placeCarried(ServerLevel level, LivingEntity caster, BlockHitResult hit) {
+        List<BlockMover> carrying = caster.getData(TTSpellBehaviors.DISLOCATED);
+        if (carrying.isEmpty()) {
+            return null;
+        }
+        BlockMover held = carrying.getFirst();
         BlockPos pos = hit.getBlockPos();
         BlockPos at = level.getBlockState(pos).canBeReplaced() ? pos : pos.relative(hit.getDirection());
         if (!level.getBlockState(at).canBeReplaced() || !held.state().canSurvive(level, at)
-                || caster instanceof Player player && !level.mayInteract(player, at)) {
-            return;
+                || caster instanceof Player player && !level.mayInteract(player, at) || !held.placeAt(level, at)) {
+            return null;
         }
-        held.placeAt(level, at);
         caster.setData(TTSpellBehaviors.DISLOCATED, List.of());
-        effects(ctx, at, 0.8F);
+        return at;
     }
 
     private void effects(CastContext ctx, BlockPos pos, float pitch) {

@@ -56,6 +56,11 @@ public class MagnetBlockEntity extends DisplayBlockEntity {
     }
 
     @Override
+    public com.thaumaturgictinkerer.device.DeviceMenu.Kind menuKind() {
+        return mobs ? com.thaumaturgictinkerer.device.DeviceMenu.Kind.MOB_MAGNET : null;
+    }
+
+    @Override
     public boolean accepts(ItemStack stack) {
         return mobs && stack.has(TTComponents.SOUL_PATTERN.get());
     }

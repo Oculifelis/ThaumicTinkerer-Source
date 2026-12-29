@@ -14,16 +14,18 @@ final class EnchantmentChoiceMenu extends DeviceChoiceMenu {
     private final EnchanterBlockEntity enchanter;
     private List<Holder.Reference<Enchantment>> visible;
     private int page;
+    private final Player viewer;
 
     EnchantmentChoiceMenu(int id, Inventory inventory, EnchanterBlockEntity enchanter) {
         super(id, inventory, enchanter, 3);
         this.enchanter = enchanter;
+        this.viewer = inventory.player;
         refresh();
     }
 
     private void refresh() {
         board.clearContent();
-        var options = enchanter.options();
+        var options = enchanter.options(viewer);
         int last = Math.max(0, options.size() - 1) / PER_PAGE;
         page = Math.clamp(page, 0, last);
         visible = options.subList(page * PER_PAGE, Math.min(options.size(), (page + 1) * PER_PAGE));
@@ -40,7 +42,7 @@ final class EnchantmentChoiceMenu extends DeviceChoiceMenu {
     protected void choose(int slot, Player player) {
         if (slot < visible.size()) {
             var choice = visible.get(slot);
-            if (enchanter.select(choice.key())) {
+            if (enchanter.select(choice.key(), player)) {
                 player.sendOverlayMessage(enchanter.describe(choice));
                 player.closeContainer();
                 return;

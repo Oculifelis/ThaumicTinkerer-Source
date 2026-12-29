@@ -2,10 +2,12 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.thaumaturgictinkerer.mixin",
+  "plugin": "com.thaumaturgictinkerer.mixin.OptionalMixinWarnings",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ExperienceOrbAccessor",
     "FocusStorageMixin",
+    "InfusionContentsMixin",
     "CasterPouchMixin",
     "PouchSizeMixin",
     "AscendedPartsMixin",

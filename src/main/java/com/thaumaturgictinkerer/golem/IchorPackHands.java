@@ -34,7 +34,8 @@ public final class IchorPackHands {
         if (result.isEmpty()) {
             result = IchorPack.extract(pack, wanted, wanted.isEmpty() ? 64 : wanted.getCount());
         } else if (!wanted.isEmpty() && result.getCount() < wanted.getCount()) {
-            result.grow(IchorPack.extract(pack, result, wanted.getCount() - result.getCount()).getCount());
+            int missing = Math.min(wanted.getCount(), result.getMaxStackSize()) - result.getCount();
+            result.grow(IchorPack.extract(pack, result, missing).getCount());
         }
         if (golem.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty()) {
             ItemStack refill = IchorPack.extract(pack, ItemStack.EMPTY, 64);

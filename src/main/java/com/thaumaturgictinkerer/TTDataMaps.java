@@ -2,10 +2,12 @@ package com.thaumaturgictinkerer;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -27,10 +29,16 @@ public final class TTDataMaps {
     public static final DataMapType<IAspect, Integer> REPAIR_VALUE = DataMapType.builder(
             ThaumaturgicTinkerer.id("repair_value"), IAspect.REGISTRY_KEY, ExtraCodecs.POSITIVE_INT).synced(ExtraCodecs.POSITIVE_INT, false).build();
 
-    /** Osmotic Enchanter: level-1 vis cost of an enchantment, by primal aspect name; level n costs n(1 + n/5) times it. */
-    public static final DataMapType<net.minecraft.world.item.enchantment.Enchantment, Map<String, Integer>> ENCHANTER_COST = DataMapType.builder(
+    private static final Codec<ResourceKey<IAspect>> ENCHANTER_ASPECT = Codec.STRING.comapFlatMap(name -> {
+        var id = Identifier.tryParse(name.contains(":") ? name : "thaumaturge:" + name);
+        return id == null || id.getPath().isEmpty() ? DataResult.error(() -> "Invalid aspect ID: " + name)
+                : DataResult.success(ResourceKey.create(IAspect.REGISTRY_KEY, id));
+    }, key -> key.identifier().toString());
+
+    /** Osmotic Enchanter: level-1 vis cost by aspect ID; bare names use the thaumaturge namespace. */
+    public static final DataMapType<net.minecraft.world.item.enchantment.Enchantment, Map<ResourceKey<IAspect>, Integer>> ENCHANTER_COST = DataMapType.builder(
             ThaumaturgicTinkerer.id("enchanter_cost"), Registries.ENCHANTMENT,
-            Codec.unboundedMap(Codec.STRING, ExtraCodecs.POSITIVE_INT)).build();
+            Codec.unboundedMap(ENCHANTER_ASPECT, ExtraCodecs.POSITIVE_INT)).build();
 
     /** Necromancy: the three soul aspects (TT names) a creature drops and is summoned from. */
     public static final DataMapType<net.minecraft.world.entity.EntityType<?>, java.util.List<String>> MOB_ASPECTS = DataMapType.builder(
@@ -95,7 +103,7 @@ public final class TTDataMaps {
     }
 
     public static final DataMapType<net.minecraft.world.item.Item, Gaze> GAZE = DataMapType.builder(
-            ThaumaturgicTinkerer.id("gaze"), Registries.ITEM, Gaze.CODEC).build();
+            ThaumaturgicTinkerer.id("gaze"), Registries.ITEM, Gaze.CODEC).synced(Gaze.CODEC, false).build();
 
     private TTDataMaps() {
     }

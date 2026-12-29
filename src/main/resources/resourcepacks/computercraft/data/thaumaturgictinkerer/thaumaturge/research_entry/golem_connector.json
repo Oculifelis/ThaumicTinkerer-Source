@@ -1,0 +1,50 @@
+{
+  "category": "thaumaturgictinkerer:thaumaturgictinkerer",
+  "name": "research.thaumaturgictinkerer.golem_connector.title",
+  "column": -9,
+  "row": 6,
+  "icons": [
+    "thaumaturgictinkerer:golem_connector"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumaturgictinkerer.golem_connector.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumaturge:artifice",
+          "amount": 2
+        },
+        {
+          "type": "observation",
+          "category": "thaumaturge:artifice",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumaturgictinkerer.golem_connector.stage_1",
+      "recipes": [
+        "thaumaturgictinkerer:arcane/golem_connector"
+      ]
+    }
+  ],
+  "parents": [
+    "thaumaturgictinkerer:transvector_interface"
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

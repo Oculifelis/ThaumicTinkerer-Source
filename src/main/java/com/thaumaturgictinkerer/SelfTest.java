@@ -161,7 +161,7 @@ final class SelfTest {
         level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
     }
 
-    private static void check(String name, boolean ok, String detail) {
+    static void check(String name, boolean ok, String detail) {
         ThaumaturgicTinkerer.LOG.info("SELFTEST {} {}: {}", ok ? "PASS" : "FAIL", name, detail);
     }
 
@@ -235,6 +235,7 @@ final class SelfTest {
             legacy(registries);
             if (TTConfig.kami()) gaze();
             harvestAndAltar(level);
+            SelfTest171.run(level, SelfTest::check);
         } catch (Exception ex) {
             ThaumaturgicTinkerer.LOG.error("SELFTEST FAIL crashed", ex);
         }

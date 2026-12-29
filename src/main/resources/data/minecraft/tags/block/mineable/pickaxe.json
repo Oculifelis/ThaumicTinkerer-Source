@@ -13,6 +13,9 @@
     "thaumaturgictinkerer:repairer",
     "thaumaturgictinkerer:summon_tablet",
     "thaumaturgictinkerer:transvector_dislocator",
-    "thaumaturgictinkerer:transvector_interface"
+    "thaumaturgictinkerer:transvector_interface",
+    "thaumaturgictinkerer:travel_slab",
+    "thaumaturgictinkerer:ward_slab",
+    "thaumaturgictinkerer:travel_stairs"
   ]
 }

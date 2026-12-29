@@ -3,6 +3,7 @@ package com.thaumaturgictinkerer.client;
 import java.util.List;
 
 /**
+ * Shifts the research background to a target mean hue or maps sprites onto colour ramps.
  * Gradient-maps a texture onto colour ramps, keeping every pixel's place, alpha and light-to-dark structure.
  * Each pixel goes to the first band whose hue, saturation and value ranges hold it; its brightness, taken
  * between the darkest and brightest pixels of that band, picks a colour along the band's ramp. Nothing is
@@ -63,6 +64,55 @@ public final class Recolour {
         out[0] = h;
         out[1] = max == 0 ? 0 : (float) d / max;
         out[2] = max / 255f;
+    }
+
+    /** The average is weighted by saturation, so greys do not count. */
+    static void turnHue(int[] px, double target, double saturationScale) {
+        double[] c = new double[3];
+        double sin = 0, cos = 0;
+        for (int p : px) {
+            hsv(p, c);
+            sin += Math.sin(c[0] * 2 * Math.PI) * c[1];
+            cos += Math.cos(c[0] * 2 * Math.PI) * c[1];
+        }
+        double turn = target - Math.atan2(sin, cos) / (2 * Math.PI);
+        for (int i = 0; i < px.length; i++) {
+            hsv(px[i], c);
+            px[i] = px[i] & 0xFF000000 | rgb(c[0] + turn, c[1] * saturationScale, c[2]);
+        }
+    }
+
+    /** Hue, saturation and value, each 0 to 1. */
+    private static void hsv(int rgb, double[] out) {
+        double r = (rgb >> 16 & 0xFF) / 255.0, g = (rgb >> 8 & 0xFF) / 255.0, b = (rgb & 0xFF) / 255.0;
+        double max = Math.max(r, Math.max(g, b)), d = max - Math.min(r, Math.min(g, b));
+        out[2] = max;
+        if (d == 0) {
+            out[0] = out[1] = 0;
+            return;
+        }
+        double h = r == max ? (g - b) / d : g == max ? 2 + (b - r) / d : 4 + (r - g) / d;
+        h /= 6;
+        out[0] = h - Math.floor(h);
+        out[1] = d / max;
+    }
+
+    private static int rgb(double h, double s, double v) {
+        h = (h - Math.floor(h)) * 6;
+        int i = (int) h;
+        double f = h - i, p = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
+        return switch (i % 6) {
+            case 0 -> pack(v, t, p);
+            case 1 -> pack(q, v, p);
+            case 2 -> pack(p, v, t);
+            case 3 -> pack(p, q, v);
+            case 4 -> pack(t, p, v);
+            default -> pack(v, p, q);
+        };
+    }
+
+    private static int pack(double r, double g, double b) {
+        return (int) Math.rint(r * 255) << 16 | (int) Math.rint(g * 255) << 8 | (int) Math.rint(b * 255);
     }
 
     static double lum(int c) {

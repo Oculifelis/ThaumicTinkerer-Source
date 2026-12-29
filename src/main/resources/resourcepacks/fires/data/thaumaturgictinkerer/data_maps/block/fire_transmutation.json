@@ -22,7 +22,8 @@
       "ignis": "minecraft:glowstone"
     },
     "minecraft:water": {
-      "ignis": "minecraft:lava"
+      "ignis": "minecraft:lava",
+      "aer": "minecraft:cake"
     },
     "minecraft:wheat": {
       "ignis": "minecraft:nether_wart"

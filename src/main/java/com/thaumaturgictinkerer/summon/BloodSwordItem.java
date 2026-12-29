@@ -101,7 +101,7 @@ public class BloodSwordItem extends Item {
                 return;
             }
             List<String> kinds = mob.typeHolder().getData(TTDataMaps.MOB_ASPECTS);
-            if (kinds == null) {
+            if (!MobAspectItem.validKinds(kinds)) {
                 return;
             }
             event.getDrops().clear();

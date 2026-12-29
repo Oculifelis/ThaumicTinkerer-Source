@@ -66,6 +66,12 @@ public class InfusedGrainBlock extends CropBlock implements EntityBlock {
         return false;
     }
 
+    /** TT cancels bone meal on infused grain (config cropsAllowBonemeal, default false); only the Hoe of Growth hurries it. */
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return com.thaumaturgictinkerer.TTConfig.cropsAllowBonemeal() && super.isValidBonemealTarget(level, pos, state);
+    }
+
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
         int age = Math.min(getMaxAge(), getAge(state) + Math.max(1, random.nextInt(4)));

@@ -1,0 +1,32 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    },
+    {
+      "aspect": "thaumaturge:perditio"
+    }
+  ],
+  "key": {
+    "W": "thaumaturge:log_greatwood",
+    "F": "minecraft:redstone_block",
+    "s": "minecraft:ender_pearl",
+    "I": "thaumaturge:golem_bell"
+  },
+  "pattern": [
+    "WFW",
+    "sIs",
+    "WFW"
+  ],
+  "research": {
+    "entry": "thaumaturgictinkerer:golem_connector"
+  },
+  "result": {
+    "id": "thaumaturgictinkerer:golem_connector"
+  },
+  "vis": 40
+}

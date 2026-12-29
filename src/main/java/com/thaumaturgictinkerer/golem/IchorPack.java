@@ -57,7 +57,7 @@ public final class IchorPack {
         return left.isEmpty() ? ItemStack.EMPTY : left;
     }
 
-    /** Takes up to {@code wanted.getCount()} of that item (or the first stack when {@code wanted} is empty). */
+    /** Takes up to {@code max} of that item, limited to one legal stack (the first item kind when {@code wanted} is empty). */
     public static ItemStack extract(ItemStack pouch, ItemStack wanted, int max) {
         if (pouch.isEmpty() || max <= 0) {
             return ItemStack.EMPTY;
@@ -70,7 +70,8 @@ public final class IchorPack {
                 continue;
             }
             if (out.isEmpty() && (wanted.isEmpty() || ItemStack.isSameItemSameComponents(slot, wanted))) {
-                out = slot.split(Math.min(max, slot.getCount()));
+                max = Math.min(max, slot.getMaxStackSize());
+                out = slot.split(max);
             } else if (!out.isEmpty() && ItemStack.isSameItemSameComponents(slot, out) && out.getCount() < max) {
                 out.grow(slot.split(Math.min(max - out.getCount(), slot.getCount())).getCount());
             }

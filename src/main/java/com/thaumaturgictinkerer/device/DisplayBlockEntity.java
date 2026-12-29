@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /** A block entity holding one item that it shows on top of itself and syncs to clients (funnel, repairer, ...). */
 public abstract class DisplayBlockEntity extends BlockEntity {
@@ -33,6 +34,11 @@ public abstract class DisplayBlockEntity extends BlockEntity {
     }
 
     public abstract boolean accepts(ItemStack stack);
+
+    /** Which of TT's device GUIs plain use opens, or null for none. */
+    public DeviceMenu.@Nullable Kind menuKind() {
+        return null;
+    }
 
     /** How many of an item one right-click puts in. */
     public int insertLimit() {

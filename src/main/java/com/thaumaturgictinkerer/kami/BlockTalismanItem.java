@@ -52,11 +52,15 @@ public class BlockTalismanItem extends Item {
     }
 
     static int count(ItemStack stack, Block block) {
-        return block == bound(stack) ? stored(stack) : reserves(stack).getOrDefault(block, 0);
+        return selectedSlot(stack, block) ? stored(stack) : reserves(stack).getOrDefault(block, 0);
+    }
+
+    private static boolean selectedSlot(ItemStack stack, Block block) {
+        return stack.getItem() instanceof BlockTalismanItem && block == bound(stack);
     }
 
     static void setCount(ItemStack stack, Block block, int count) {
-        if (block == bound(stack)) {
+        if (selectedSlot(stack, block)) {
             stack.set(KamiGear.STORED.get(), count);
         } else {
             var values = new LinkedHashMap<>(reserves(stack));

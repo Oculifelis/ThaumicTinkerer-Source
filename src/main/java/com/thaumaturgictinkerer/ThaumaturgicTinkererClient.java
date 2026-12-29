@@ -1,6 +1,9 @@
 package com.thaumaturgictinkerer;
 
 import com.thaumaturgictinkerer.client.ItemDisplayRenderer;
+import com.thaumaturgictinkerer.client.ResearchBackground;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import com.thaumaturgictinkerer.kami.KamiData;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.thaumaturgictinkerer.kami.KamiSwingPayload;
@@ -18,17 +21,19 @@ public final class ThaumaturgicTinkererClient {
     private boolean jumpHeld;
 
     public ThaumaturgicTinkererClient(IEventBus modBus) {
+        modBus.addListener((AddClientReloadListenersEvent e) ->
+                ResearchBackground.register(Minecraft.getInstance().getTextureManager()));
         var still = net.minecraft.resources.Identifier.withDefaultNamespace("block/water_still");
         var flowing = net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow");
         modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> {
-            if (TTConfig.kami()) e.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            if (TTConfig.ichoriumCasting()) e.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
                     public net.minecraft.resources.Identifier getStillTexture() { return still; }
                     public net.minecraft.resources.Identifier getFlowingTexture() { return flowing; }
                     public int getTintColor() { return 0xffffbb36; }
                 }, com.thaumaturgictinkerer.compat.IchoriumFoundry.TYPE.get());
         });
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterFluidModelsEvent e) -> {
-            if (TTConfig.kami()) e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+            if (TTConfig.ichoriumCasting()) e.register(new net.minecraft.client.renderer.block.FluidModel.Unbaked(
                         new net.minecraft.client.resources.model.sprite.Material(still), new net.minecraft.client.resources.model.sprite.Material(flowing),
                         null, net.neoforged.neoforge.client.fluid.FluidTintSources.constant(0xffffbb36), null),
                         com.thaumaturgictinkerer.compat.IchoriumFoundry.STILL, com.thaumaturgictinkerer.compat.IchoriumFoundry.FLOW);
@@ -51,6 +56,7 @@ public final class ThaumaturgicTinkererClient {
                 net.minecraft.resources.Identifier.fromNamespaceAndPath(ThaumaturgicTinkerer.MODID, "recolour"),
                 com.thaumaturgictinkerer.client.RecolourSource.CODEC));
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> {
+            e.register(TTKRegistry.DEVICE_MENU.get(), com.thaumaturgictinkerer.client.DeviceScreen::new);
             if (!TTConfig.kami()) return;
             e.register(com.thaumaturgictinkerer.kami.KamiGear.POUCH_MENU.get(), com.thaumaturgictinkerer.client.IchorPouchScreen::new);
             e.register(com.thaumaturgictinkerer.kami.KamiGear.GATE_MENU.get(), com.thaumaturgictinkerer.client.WarpGateScreen::new);

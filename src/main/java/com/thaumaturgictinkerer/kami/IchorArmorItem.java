@@ -146,7 +146,7 @@ public class IchorArmorItem extends Item implements IVisDiscountGear, IWarpingGe
             }
         }
         modifier(player.getAttribute(net.neoforged.neoforge.common.NeoForgeMod.CREATIVE_FLIGHT), FLIGHT,
-                chest ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+                chest && com.thaumaturgictinkerer.TTConfig.flight() ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         if (chest) {
             deflect(player, level);
         }

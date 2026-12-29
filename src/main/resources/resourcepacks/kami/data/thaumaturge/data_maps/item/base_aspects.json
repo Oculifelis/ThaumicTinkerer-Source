@@ -121,24 +121,6 @@
         "aspect": "thaumaturge:desiderium",
         "amount": 9
       }
-    ],
-    "thaumaturgictinkerer:molten_ichorium_bucket": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:ignis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 4
-      }
     ]
   },
   "replace": false

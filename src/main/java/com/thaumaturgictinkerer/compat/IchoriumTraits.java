@@ -34,5 +34,12 @@ public final class IchoriumTraits {
             event.setNewSpeed(event.getNewSpeed() * 1000f);
     }
 
+    /** The ichorium tool traits stay on with KAMI, whether or not the casting group is on. */
+    public static void register() {
+        var game = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        game.addListener(net.neoforged.bus.api.EventPriority.LOWEST, IchoriumTraits::harvest);
+        game.addListener(IchoriumTraits::speed);
+    }
+
     private IchoriumTraits() {}
 }

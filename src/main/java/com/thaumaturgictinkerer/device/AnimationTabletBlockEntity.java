@@ -49,6 +49,18 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
             return serialName;
         }
 
+        public boolean right() {
+            return right;
+        }
+
+        public boolean redstoneOnly() {
+            return redstoneOnly;
+        }
+
+        static Mode of(boolean right, boolean redstoneOnly) {
+            return values()[(right ? 1 : 0) + (redstoneOnly ? 2 : 0)];
+        }
+
         Mode next() {
             return values()[(ordinal() + 1) % values().length];
         }
@@ -70,6 +82,7 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
     /** Last redstone level seen; saved so a reload under a held signal is not taken as a new pulse. */
     private boolean wasPowered;
     private int ticks;
+    private long lastSwing = Long.MIN_VALUE;
 
     public AnimationTabletBlockEntity(BlockPos pos, BlockState state) {
         super(TTKRegistry.ANIMATION_TABLET_BE.get(), pos, state);
@@ -84,6 +97,20 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
     public Vec3 displayOffset() {
         Direction f = getBlockState().getValue(DeviceBlock.FACING);
         return new Vec3(0.5 + f.getStepX() * 0.6, 0.5 + f.getStepY() * 0.6, 0.5 + f.getStepZ() * 0.6);
+    }
+
+    @Override
+    public DeviceMenu.Kind menuKind() {
+        return DeviceMenu.Kind.ANIMATION_TABLET;
+    }
+
+    public Mode mode() {
+        return mode;
+    }
+
+    public void setMode(boolean right, boolean redstoneOnly) {
+        mode = Mode.of(right, redstoneOnly);
+        setChanged();
     }
 
     @Override
@@ -107,7 +134,17 @@ public class AnimationTabletBlockEntity extends DisplayBlockEntity implements Co
         be.swing(server, state.getValue(DeviceBlock.FACING));
     }
 
+    /** Swings once now, as TT's ComputerCraft {@code trigger}; false with nothing held or after a swing this tick. */
+    public boolean trigger() {
+        if (held.isEmpty() || !(level instanceof ServerLevel server) || lastSwing == level.getGameTime()) {
+            return false;
+        }
+        swing(server, getBlockState().getValue(DeviceBlock.FACING));
+        return true;
+    }
+
     private void swing(ServerLevel level, Direction facing) {
+        lastSwing = level.getGameTime();
         BlockPos front = worldPosition.relative(facing);
         FakePlayer player = FakePlayerFactory.get(level, TABLET_PROFILE);
         player.setPos(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5 - player.getEyeHeight(), worldPosition.getZ() + 0.5);
