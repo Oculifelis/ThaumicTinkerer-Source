@@ -66,6 +66,7 @@ import com.thaumaturgictinkerer.item.GasItem;
 import com.thaumaturgictinkerer.item.GasRemoverItem;
 import com.thaumaturgictinkerer.kami.ConjurerHoeItem;
 import com.thaumaturgictinkerer.kami.NichorBlock;
+import com.thaumaturgictinkerer.kami.NichorBlockEntity;
 import com.thaumaturgictinkerer.kami.PersistenceSealItem;
 import com.thaumaturgictinkerer.kami.RawBedrockBlock;
 import com.thaumaturgictinkerer.kami.RootCrystalBlock;
@@ -481,7 +482,10 @@ public final class TTKRegistry {
             p -> p.attributes(net.minecraft.world.item.HoeItem.createAttributes(ICHORIUM, -4f, 0f)).rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, new Unbreakable(true)));
 
     public static final DeferredBlock<NichorBlock> NICHOR = kBlock("ichorflame_nitor", NichorBlock::new,
-            p -> p.mapColor(MapColor.COLOR_MAGENTA).lightLevel(s -> 15).instabreak().noCollission().noOcclusion().sound(SoundType.AMETHYST));
+            p -> p.mapColor(MapColor.COLOR_MAGENTA).lightLevel(s -> 15).instabreak().noCollission().noOcclusion()
+                    .pushReaction(PushReaction.DESTROY).sound(SoundType.AMETHYST));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NichorBlockEntity>> NICHOR_BE =
+            KAMI_BLOCK_ENTITIES.register("ichorflame_nitor", () -> BlockEntityType.Builder.of(NichorBlockEntity::new, NICHOR.get()).build(null));
     public static final DeferredBlock<RootCrystalBlock> ROOT_CRYSTAL = kBlock("root_crystal", RootCrystalBlock::new,
             p -> p.mapColor(MapColor.COLOR_RED).strength(0.25f).sound(SoundType.AMETHYST_CLUSTER).noOcclusion().lightLevel(s -> 5));
     public static final DeferredBlock<RawBedrockBlock> RAW_BEDROCK = kRawBlock("bedrock_raw", RawBedrockBlock::new,
@@ -550,7 +554,8 @@ public final class TTKRegistry {
 
     private static DeferredItem<IchorArmorItem> armor(String name, ArmorItem.Type type, boolean awakened) {
         return kItem(name, p -> new IchorArmorItem(awakened ? ICHORCLOTH_AWAKENED : ICHORCLOTH, p, type, awakened), p -> {
-            Item.Properties props = unbreakable(p).component(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xffffff, false));
+            // Durability only so vanilla counts it as enchantable, single-stack gear; it still never wears.
+            Item.Properties props = unbreakable(p.durability(type.getDurability(40))).component(DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xffffff, false));
             // The awakened helm doubles as Goggles of Revealing, as TT's did.
             return awakened && type == ArmorItem.Type.HELMET ? props.component(TTDataComponents.GOGGLES_UPGRADE.get(), Unit.INSTANCE) : props;
         });

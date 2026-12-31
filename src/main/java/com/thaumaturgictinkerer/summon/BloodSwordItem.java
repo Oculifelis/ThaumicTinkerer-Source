@@ -16,6 +16,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
@@ -27,11 +28,12 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
  * guard it takes 3 health instead of whatever hit you. Sneak-use toggles essence harvest: creatures it kills drop
  * their mob essence (see {@code thaumaturgictinkerer:mob_aspects}) instead of their loot.
  */
-public class BloodSwordItem extends Item {
+public class BloodSwordItem extends SwordItem {
     private static final ThreadLocal<Boolean> SELF_HARM = ThreadLocal.withInitial(() -> false);
 
     public BloodSwordItem(Properties properties) {
-        super(properties);
+        // gives the blade its 950 uses, repair material, enchantability and sweep attack
+        super(TTKRegistry.BLOOD, properties);
     }
 
     @Override

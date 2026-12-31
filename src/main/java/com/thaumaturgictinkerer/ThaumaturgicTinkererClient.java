@@ -31,6 +31,45 @@ public final class ThaumaturgicTinkererClient {
                     public int getTintColor() { return 0xffffbb36; }
                 }, com.thaumaturgictinkerer.compat.IchoriumFoundry.TYPE.get());
         });
+        // Washed Ichorcloth has no dye component, and the default for worn armour is leather brown.
+        class IchorclothLook implements net.neoforged.neoforge.client.extensions.common.IClientItemExtensions {
+            @Override
+            public int getDefaultDyeColor(ItemStack stack) {
+                return net.minecraft.util.FastColor.ARGB32.opaque(net.minecraft.world.item.component.DyedItemColor.getOrDefault(stack, -1));
+            }
+        }
+        modBus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) -> {
+            if (!TTConfig.kami()) return;
+            // Worn as a crystal cloak, its leggings and boots. The textures are picked in IchorArmorItem.
+            e.registerItem(new IchorclothLook() {
+                        @Override
+                        public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity wearer, ItemStack stack,
+                                net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
+                            return com.thaumaturgictinkerer.client.IchorCloakModel.of(slot, false);
+                        }
+
+                        @Override
+                        public void setupModelAnimations(net.minecraft.world.entity.LivingEntity wearer, ItemStack stack, net.minecraft.world.entity.EquipmentSlot slot,
+                                net.minecraft.client.model.Model model, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks,
+                                float netHeadYaw, float headPitch) {
+                            if (model instanceof com.thaumaturgictinkerer.client.IchorCloakModel cloak) cloak.swing(limbSwingAmount, ageInTicks);
+                        }
+                    },
+                    TTKRegistry.ICHORCLOTH_CHEST.get(),
+                    TTKRegistry.ICHORCLOTH_LEGS.get(),
+                    TTKRegistry.ICHORCLOTH_BOOTS.get(),
+                    TTKRegistry.AWAKENED_ICHORCLOTH_CHEST.get(),
+                    TTKRegistry.AWAKENED_ICHORCLOTH_LEGS.get(),
+                    TTKRegistry.AWAKENED_ICHORCLOTH_BOOTS.get());
+            // Both cowls are worn as a crystal circlet. Its textures are picked in IchorArmorItem.
+            e.registerItem(new IchorclothLook() {
+                @Override
+                public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity wearer, ItemStack stack,
+                        net.minecraft.world.entity.EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
+                    return com.thaumaturgictinkerer.client.CircletModel.WORN;
+                }
+            }, TTKRegistry.ICHORCLOTH_HELM.get(), TTKRegistry.AWAKENED_ICHORCLOTH_HELM.get());
+        });
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             com.thaumaturgictinkerer.client.ItemSwitches.register();
             ResearchBackground.register(Minecraft.getInstance().getTextureManager());
@@ -38,6 +77,18 @@ public final class ThaumaturgicTinkererClient {
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) ->
                 e.register((stack, layer) -> layer == 0 ? com.thaumaturgictinkerer.crops.CropGenes.seedColor(
                         net.minecraft.client.Minecraft.getInstance().level, stack) : -1, TTKRegistry.INFUSED_SEEDS.get()));
+        modBus.addListener((net.neoforged.neoforge.client.event.ModelEvent.RegisterGeometryLoaders e) ->
+                e.register(ThaumaturgicTinkerer.id("connected"), new com.thaumaturgictinkerer.client.ConnectedBlockModel.Loader()));
+        modBus.addListener((EntityRenderersEvent.AddLayers e) -> {
+            if (TTConfig.kami()) com.thaumaturgictinkerer.client.CircletGlowLayer.addTo(e);
+            if (TTConfig.kami()) com.thaumaturgictinkerer.client.IchorCloakGlowLayer.addTo(e);
+        });
+        // A player's own cape would hang through the cloak. The game shows it again at the start of every player it draws.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre e) -> {
+            ItemStack chest = e.getEntity().getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            if (TTConfig.kami() && (chest.is(TTKRegistry.ICHORCLOTH_CHEST.get()) || chest.is(TTKRegistry.AWAKENED_ICHORCLOTH_CHEST.get())))
+                e.getRenderer().getModel().cloak.visible = false;
+        });
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(TTKRegistry.FUNNEL_BE.get(), ItemDisplayRenderer::new);
             e.registerBlockEntityRenderer(TTKRegistry.REPAIRER_BE.get(), ItemDisplayRenderer::new);
@@ -47,6 +98,7 @@ public final class ThaumaturgicTinkererClient {
             e.registerBlockEntityRenderer(TTKRegistry.ASPECT_ANALYZER_BE.get(), ItemDisplayRenderer::new);
             e.registerBlockEntityRenderer(TTKRegistry.ENCHANTER_BE.get(), ItemDisplayRenderer::new);
             if (!TTConfig.kami()) return;
+            e.registerBlockEntityRenderer(TTKRegistry.NICHOR_BE.get(), com.thaumaturgictinkerer.client.NichorRenderer::new);
             e.registerEntityRenderer(com.thaumaturgictinkerer.kami.KamiRifts.STORMBREAKER.get(), com.thaumaturgictinkerer.client.StormbreakerRenderer::new);
             e.registerEntityRenderer(com.thaumaturgictinkerer.kami.KamiRifts.PORTAL_RIFT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         });
@@ -80,6 +132,10 @@ public final class ThaumaturgicTinkererClient {
                         TTKRegistry.AWAKENED_ICHORCLOTH_CHEST.get(),
                         TTKRegistry.AWAKENED_ICHORCLOTH_LEGS.get(),
                         TTKRegistry.AWAKENED_ICHORCLOTH_BOOTS.get());
+        });
+        // Registered only on the client; an integrated server's own chunks are left alone.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.ChunkEvent.Load e) -> {
+            if (TTConfig.kami() && e.getLevel().isClientSide() && e.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk chunk) com.thaumaturgictinkerer.kami.NichorBlock.addMissing(chunk);
         });
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.LeftClickEmpty e) -> {
             ItemStack stack = e.getItemStack();

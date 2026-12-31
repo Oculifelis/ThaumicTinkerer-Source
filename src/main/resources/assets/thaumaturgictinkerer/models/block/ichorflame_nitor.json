@@ -1,7 +1,5 @@
 {
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:translucent",
   "textures": {
-    "cross": "thaumaturgictinkerer:block/kamitesque/ichorflame_nitor"
+    "particle": "thaumaturgictinkerer:block/ichorium_block"
   }
 }

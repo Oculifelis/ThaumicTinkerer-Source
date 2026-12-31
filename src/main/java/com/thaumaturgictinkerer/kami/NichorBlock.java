@@ -1,21 +1,23 @@
 package com.thaumaturgictinkerer.kami;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
+import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Nichor (Kamitesque KT_ICHORFLAME): a Nitor twice the size, full light, shimmering and throwing small arcs.
- * The original drew it with a block-entity renderer; here it is a plain block whose look is its model plus
- * client particles, so it needs no ticking block entity.
+ * The block itself draws nothing. Its block entity never ticks and only carries the client renderer.
  */
-public class NichorBlock extends Block {
+public class NichorBlock extends Block implements EntityBlock {
     private static final VoxelShape SHAPE = Block.box(4, 4, 4, 12, 12, 12);
 
     public NichorBlock(Properties properties) {
@@ -28,13 +30,26 @@ public class NichorBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
-        level.addParticle(ParticleTypes.END_ROD, x + random.nextGaussian() * 0.15, y + random.nextGaussian() * 0.15,
-                z + random.nextGaussian() * 0.15, 0, 0.01, 0);
-        if (random.nextInt(4) == 0) {
-            level.addParticle(ParticleTypes.ELECTRIC_SPARK, x + random.nextGaussian() * 0.4, y + random.nextGaussian() * 0.4,
-                    z + random.nextGaussian() * 0.4, random.nextGaussian() * 0.1, random.nextGaussian() * 0.1, random.nextGaussian() * 0.1);
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new NichorBlockEntity(pos, state);
+    }
+
+    /** Nichors placed before the block had a block entity are saved without one, so the client adds the missing ones when a chunk arrives. */
+    public static void addMissing(LevelChunk chunk) {
+        LevelChunkSection[] sections = chunk.getSections();
+        for (int i = 0; i < sections.length; i++) {
+            if (sections[i].hasOnlyAir() || !sections[i].maybeHas(state -> state.getBlock() instanceof NichorBlock)) continue;
+            int bottom = SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(i));
+            for (BlockPos pos : BlockPos.betweenClosed(chunk.getPos().getMinBlockX(), bottom, chunk.getPos().getMinBlockZ(),
+                    chunk.getPos().getMaxBlockX(), bottom + 15, chunk.getPos().getMaxBlockZ())) {
+                if (chunk.getBlockState(pos).getBlock() instanceof NichorBlock)
+                    chunk.getBlockEntity(pos.immutable(), LevelChunk.EntityCreationType.IMMEDIATE);
+            }
         }
     }
 }

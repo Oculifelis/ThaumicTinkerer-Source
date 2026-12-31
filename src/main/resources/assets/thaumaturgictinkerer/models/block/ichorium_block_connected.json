@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "thaumaturgictinkerer:connected",
+  "textures": {
+    "particle": "thaumaturgictinkerer:block/ichorium_block",
+    "corner": "thaumaturgictinkerer:block/ichorium_block",
+    "edge_h": "thaumaturgictinkerer:block/ichorium_block/edge_h",
+    "edge_v": "thaumaturgictinkerer:block/ichorium_block/edge_v",
+    "inner": "thaumaturgictinkerer:block/ichorium_block/inner",
+    "fill": "thaumaturgictinkerer:block/ichorium_block/fill"
+  }
+}

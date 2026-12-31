@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "thaumaturgictinkerer:block/ichorium_block"
+      "model": "thaumaturgictinkerer:block/ichorium_block_connected"
     }
   }
 }

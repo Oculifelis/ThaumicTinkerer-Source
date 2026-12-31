@@ -97,6 +97,14 @@ public class IchorArmorItem extends ArmorItem implements IVisDiscountGear, IWarp
         return InteractionResult.SUCCESS;
     }
 
+    /** The cowls are worn as a circlet, the other pieces as a crystal cloak with leggings and boots. */
+    @Override
+    public ResourceLocation getArmorTexture(ItemStack stack, net.minecraft.world.entity.Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer,
+            boolean innerModel) {
+        String model = slot == EquipmentSlot.HEAD ? "circlet" : "cloak";
+        return ThaumaturgicTinkerer.id("textures/entity/ichorcloth_" + model + (awakened ? "_awakened.png" : ".png"));
+    }
+
     @Override
     public boolean isFoil(ItemStack stack) {
         return active(stack);
