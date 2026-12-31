@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "thaumaturgictinkerer:block/kamitesque/ichorflame_nitor"
+    "layer0": "thaumaturgictinkerer:item/nichor"
   }
 }

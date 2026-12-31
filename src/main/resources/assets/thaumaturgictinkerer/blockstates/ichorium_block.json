@@ -1,7 +1,12 @@
 {
   "variants": {
     "": {
-      "model": "thaumaturgictinkerer:block/ichorium_block"
+      "type": "thaumaturgictinkerer:connected",
+      "corner": "thaumaturgictinkerer:block/ichorium_block",
+      "edge_h": "thaumaturgictinkerer:block/ichorium_block/edge_h",
+      "edge_v": "thaumaturgictinkerer:block/ichorium_block/edge_v",
+      "inner": "thaumaturgictinkerer:block/ichorium_block/inner",
+      "fill": "thaumaturgictinkerer:block/ichorium_block/fill"
     }
   }
 }

@@ -60,6 +60,7 @@ import com.thaumaturgictinkerer.item.GasItem;
 import com.thaumaturgictinkerer.item.GasRemoverItem;
 import com.thaumaturgictinkerer.kami.ConjurerHoeItem;
 import com.thaumaturgictinkerer.kami.NichorBlock;
+import com.thaumaturgictinkerer.kami.NichorBlockEntity;
 import com.thaumaturgictinkerer.kami.PersistenceSealItem;
 import com.thaumaturgictinkerer.kami.RawBedrockBlock;
 import com.thaumaturgictinkerer.kami.RootCrystalBlock;
@@ -472,7 +473,10 @@ public final class TTKRegistry {
             p -> p.rarity(Rarity.EPIC).component(DataComponents.UNBREAKABLE, Unit.INSTANCE));
 
     public static final DeferredBlock<NichorBlock> NICHOR = kBlock("ichorflame_nitor", NichorBlock::new,
-            p -> p.mapColor(MapColor.COLOR_MAGENTA).lightLevel(s -> 15).instabreak().noCollision().noOcclusion().sound(SoundType.AMETHYST));
+            p -> p.mapColor(MapColor.COLOR_MAGENTA).lightLevel(s -> 15).instabreak().noCollision().noOcclusion()
+                    .pushReaction(PushReaction.DESTROY).sound(SoundType.AMETHYST));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NichorBlockEntity>> NICHOR_BE =
+            KAMI_BLOCK_ENTITIES.register("ichorflame_nitor", () -> new BlockEntityType<>(NichorBlockEntity::new, NICHOR.get()));
     public static final DeferredBlock<RootCrystalBlock> ROOT_CRYSTAL = kBlock("root_crystal", RootCrystalBlock::new,
             p -> p.mapColor(MapColor.COLOR_RED).strength(0.25f).sound(SoundType.AMETHYST_CLUSTER).noOcclusion().lightLevel(s -> 5));
     public static final DeferredBlock<RawBedrockBlock> RAW_BEDROCK = KAMI_BLOCKS.registerBlock("bedrock_raw", RawBedrockBlock::new,

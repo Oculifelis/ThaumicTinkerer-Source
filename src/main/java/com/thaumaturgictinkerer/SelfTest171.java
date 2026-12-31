@@ -62,6 +62,7 @@ final class SelfTest171 {
         queuedDislocator(level, out);
         failedDislocation(level, out);
         SelfTestMoves.run(level, out);
+        com.thaumaturgictinkerer.enchant.EnchantSelfTest.run(level, out::check);
         if (TTConfig.kami()) {
             infusionContents(level, out);
         }
